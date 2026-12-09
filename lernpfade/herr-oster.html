@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfad Herr Oster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: Kopfkarte mit Fall, darunter eine Lernroute in drei Abschnitten; Stationen öffnen sich als Arbeitsseite. */
+:root {
+  --bg: #f1f4f3;
+  --surface: #ffffff;
+  --ink: #17302e;
+  --muted: #566b6a;
+  --line: #d5dedc;
+  --mund: #0b6e6a;
+  --mund-soft: #d8ede9;
+  --dek: #3b4aa0;
+  --dek-soft: #dfe3f6;
+  --ok: #1b7a45;
+  --ok-soft: #dcf0e3;
+  --bad: #b3261e;
+  --bad-soft: #f8e1df;
+  --font-display: "Bitter", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101a19; --surface: #182524; --ink: #e4efed; --muted: #9db3b0; --line: #2c3f3d;
+    --mund: #4fc2ba; --mund-soft: #17413e; --dek: #9aa8f0; --dek-soft: #262d57;
+    --ok: #62c98b; --ok-soft: #173a27; --bad: #f08a82; --bad-soft: #432220;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101a19; --surface: #182524; --ink: #e4efed; --muted: #9db3b0; --line: #2c3f3d;
+  --mund: #4fc2ba; --mund-soft: #17413e; --dek: #9aa8f0; --dek-soft: #262d57;
+  --ok: #62c98b; --ok-soft: #173a27; --bad: #f08a82; --bad-soft: #432220;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 .6em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mund); outline-offset: 2px; border-radius: 4px; }
+
+.top { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+.eyebrow { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px; }
+.case dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; font-size: .95rem; }
+.case dt { color: var(--muted); }
+.case dd { margin: 0; }
+.progress { display: flex; align-items: center; gap: 12px; font-size: .95rem; color: var(--muted); }
+.bar { flex: 1; height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--mund); transition: width .3s; }
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+
+.section { margin-top: 26px; }
+.section > header { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.section.mund { --c: var(--mund); --cs: var(--mund-soft); }
+.section.dek { --c: var(--dek); --cs: var(--dek-soft); }
+.section.start, .section.ziel { --c: var(--ink); --cs: var(--line); }
+.section h2 { color: var(--c); }
+.route { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; position: relative; }
+.node { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 8px; padding: 12px 14px; }
+.node:hover { border-color: var(--c); }
+.badge { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--cs); color: var(--c); font-weight: 700; font-size: .9rem; }
+.node.done .badge { background: var(--ok); color: #fff; }
+.node .t { font-weight: 600; }
+.node .b { color: var(--muted); font-size: .92rem; }
+.node .st { font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.node.done .st { color: var(--ok); font-weight: 600; }
+
+.back { background: none; border: 0; color: var(--muted); padding: 6px 0; font-size: .95rem; }
+.back:hover { color: var(--ink); text-decoration: underline; }
+.stationhead { border-left: 6px solid var(--c); padding-left: 14px; margin: 6px 0 18px; }
+.stationhead .eyebrow { color: var(--c); }
+.know { background: var(--cs); border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; }
+.know h3 { margin-bottom: 6px; color: var(--c); }
+.know ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+.card.done { border-color: var(--ok); }
+.card > h3 { margin-bottom: 10px; display: flex; gap: 10px; align-items: baseline; }
+.card .num { color: var(--c); font-variant-numeric: tabular-nums; }
+.row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 9px 10px; border-radius: 8px; border: 1px solid transparent; }
+.row + .row { margin-top: 6px; }
+.row.right { background: var(--ok-soft); border-color: var(--ok); }
+.row.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.opts { display: flex; gap: 14px; flex-wrap: wrap; }
+.opt { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.opt input { margin-top: 5px; accent-color: var(--c); width: 18px; height: 18px; }
+.opt span { flex: 1; }
+.stack { display: grid; gap: 8px; }
+select, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; }
+textarea { min-height: 96px; resize: vertical; }
+.ord { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ord li { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.ord li.right { background: var(--ok-soft); border-color: var(--ok); }
+.ord li.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.mv { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.mv:hover { border-color: var(--c); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.btn { background: var(--c); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 600; min-height: 44px; }
+.section.start .btn, .section.ziel .btn { background: var(--mund); }
+.btn.ghost { background: transparent; color: var(--c); border: 1px solid var(--c); }
+.fb { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: .96rem; display: none; }
+.fb.show { display: block; }
+.fb.good { background: var(--ok-soft); color: var(--ink); border-left: 5px solid var(--ok); }
+.fb.try { background: var(--bad-soft); color: var(--ink); border-left: 5px solid var(--bad); }
+.nextrow { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.kann { display: grid; gap: 10px; }
+.kann .row { background: var(--surface); border: 1px solid var(--line); }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 12px; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: var(--mund); border-color: var(--mund); color: #fff; font-weight: 600; }
+.foot { margin-top: 36px; font-size: .85rem; color: var(--muted); display: grid; gap: 8px; }
+.foot button { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: var(--muted); justify-self: start; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.55rem; }
+  .node { grid-template-columns: 34px 1fr; }
+  .node .st { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ---------- Inhalte ---------- */
+var STATIONS = [
+{ id: "start", part: "start", title: "Ihr Fall: Herr Oster", blurb: "Fall lesen und Risiken einordnen", time: "5 Min.",
+  knowTitle: "Der Fall",
+  know: [
+    "Herr Oster ist 86 Jahre alt und lebt mit seiner Ehefrau in einer Zweizimmerwohnung. Vor 10 Jahren hatte er einen Schlaganfall, seitdem geht er mit dem Rollator.",
+    "In der Nacht ist er aus dem Bett gestürzt. Nichts ist gebrochen, aber er hat Angst vor einem erneuten Sturz und möchte nicht mehr aufstehen.",
+    "Er trinkt zu wenig, seine Haut ist sehr trocken, in den Leisten ist sie stark gerötet und juckt. Er hat noch alle eigenen Zähne, aber keine eigenen Pflegeutensilien dabei."
+  ],
+  tasks: [
+    { type: "tf", q: "Welche Aussagen zu Herrn Osters Risiken stimmen?", items: [
+      { t: "Durch die eingeschränkte Mobilität steigt sein Dekubitusrisiko.", a: true },
+      { t: "Durch Bettruhe sinkt sein Kontrakturrisiko.", a: false, e: "Bewegungsmangel erhöht das Risiko für Kontrakturen und Thrombosen." },
+      { t: "Nach dem Sturz besteht weiterhin ein erhöhtes Sturzrisiko.", a: true },
+      { t: "Weil er alle Zähne hat, braucht er keine Mundpflege.", a: false, e: "Auch eigene Zähne müssen gepflegt werden, und Herr Oster ist darauf angewiesen, dass man ihm die Pflege im Bett ermöglicht." }
+    ], expl: "Immobilität ist der gemeinsame Nenner: Dekubitus, Thrombose, Kontraktur und Sturz hängen alle mit ihr zusammen." }
+  ] },
+
+{ id: "mund-anatomie", part: "mund", title: "Anatomie von Mund und Zähnen", blurb: "Fachbegriffe, Speicheldrüsen, Aufbau des Zahns", time: "10 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Mundhöhle: Der Vorhof liegt zwischen Lippen und Wangen einerseits und den Zähnen andererseits, der Hauptraum innerhalb der Zahnreihen.",
+    "Zäpfchen (Uvula), Gaumenmandeln (Tonsilla palatina), Rachen (Pharynx), Zunge (Lingua) und Zungenbändchen (Frenulum linguae).",
+    "Die großen Mundspeicheldrüsen sind paarig: Ohrspeicheldrüse, Unterkieferspeicheldrüse und Unterzungendrüse. Sie bilden zusammen etwa 1 bis 1,5 Liter Speichel pro Tag.",
+    "Speichel befeuchtet die Schleimhaut, enthält Enzyme und antimikrobielle Stoffe und hilft beim Schlucken.",
+    "Zahn: Krone, Hals und Wurzel. Er besteht aus Zahnschmelz (härteste Substanz des Körpers), Zahnbein (Dentin) und Zahnzement. Im Inneren liegt die Zahnpulpa mit Gefäßen und Nerven.",
+    "Milchgebiss: 20 Zähne. Dauergebiss: 28 bis 32 Zähne."
+  ],
+  tasks: [
+    { type: "match", q: "Ordnen Sie den deutschen Begriffen die Fachbegriffe zu.", options: ["Uvula", "Tonsilla palatina", "Pharynx", "Lingua", "Frenulum linguae"], items: [
+      { t: "Zäpfchen", a: "Uvula" }, { t: "Gaumenmandel", a: "Tonsilla palatina" }, { t: "Rachen", a: "Pharynx" },
+      { t: "Zunge", a: "Lingua" }, { t: "Zungenbändchen", a: "Frenulum linguae" }
+    ], expl: "Diese Begriffe brauchen Sie für Dokumentation und Übergabe." },
+    { type: "tf", q: "Richtig oder falsch?", items: [
+      { t: "Pro Tag werden etwa 1 bis 1,5 Liter Speichel gebildet.", a: true },
+      { t: "Das Dauergebiss eines Erwachsenen hat immer genau 20 Zähne.", a: false, e: "Das Dauergebiss hat 28 bis 32 Zähne, 20 Zähne hat das Milchgebiss." },
+      { t: "Die Ohrspeicheldrüse gehört zu den großen Mundspeicheldrüsen.", a: true },
+      { t: "Zahnzement ist die härteste Substanz des Körpers.", a: false, e: "Das ist der Zahnschmelz." }
+    ], expl: "Zahnschmelz schützt die Krone, Zahnbein ist der Hauptteil des Zahns, die Pulpa liegt im Inneren." },
+    { type: "mc", q: "Welche Aufgabe hat der Speichel nicht?", options: ["Die Schleimhaut befeuchten", "Keime bekämpfen", "Beim Schlucken helfen", "Den Blutdruck regulieren"], a: 3, expl: "Speichel befeuchtet, wirkt antimikrobiell und unterstützt Schlucken und Vorverdauung. Mit dem Blutdruck hat er nichts zu tun." }
+  ] },
+
+{ id: "mund-zahnpflege", part: "mund", title: "Zahnpflege durchführen", blurb: "Ablauf, Technik und Hygiene bei Unterstützung im Bett", time: "10 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Dauer etwa 2 bis 3 Minuten, 2- bis 3-mal täglich und nach den Mahlzeiten.",
+    "Putzrichtung: von rot zu weiß, mit rotierenden Bewegungen, die Bürste im 45-Grad-Winkel ansetzen, von hinten nach vorne. Die Kauflächen kommen zuletzt. Der Anpressdruck beträgt etwa 200 Gramm.",
+    "Zahnpasta erbsengroß. Zahnbürste alle 6 bis 8 Wochen wechseln, nach Infekten im Mund oder einer Erkältung früher, nach Gebrauch gut reinigen und mit dem Borstenkopf nach oben trocknen.",
+    "Mundspülen nur bei wachen Patientinnen und Patienten, die mitwirken können. Niemals bei desorientierten Personen."
+  ],
+  tasks: [
+    { type: "order", q: "Bringen Sie die Schritte in die richtige Reihenfolge.", items: [
+      "Informieren, Material richten",
+      "Hände desinfizieren, Handschuhe anziehen",
+      "Oberkörper aufrichten, Handtuch umhängen",
+      "Zähne putzen: 45 Grad, von rot zu weiß, kreisend",
+      "Kauflächen zum Schluss putzen",
+      "Mund ausspülen lassen (Nierenschale)",
+      "Material aufbereiten, Zahnbürste mit dem Borstenkopf nach oben trocknen"
+    ], expl: "Informieren und Hygiene stehen am Anfang, die Kauflächen beenden das Putzen." },
+    { type: "tf", q: "Richtig oder falsch?", items: [
+      { t: "Es wird von vorne nach hinten geputzt.", a: false, e: "Es wird von hinten nach vorne geputzt." },
+      { t: "Die Zahnbürste wird etwa alle 6 bis 8 Wochen gewechselt.", a: true },
+      { t: "Mundspülen ist bei desorientierten Personen gut geeignet.", a: false, e: "Es besteht Aspirationsgefahr. Mundspülen nur bei wachen, mitwirkenden Personen." }
+    ], expl: "Technik und Sicherheit gehören zusammen." }
+  ] },
+
+{ id: "mund-prothese", part: "mund", title: "Prothesenpflege", blurb: "Entnehmen, reinigen, Sicherheit", time: "8 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Wenn möglich, lässt man die Patientin oder den Patienten die Prothese selbst entfernen. Handschuhe tragen.",
+    "Beim Herausnehmen zuerst die obere, dann die untere Prothese. Beide Zeigefinger benutzen.",
+    "Über dem Waschbecken arbeiten, Wasserspiegel bilden (Bruchgefahr), mit weicher Bürste reinigen, Zahnpasta nur sparsam, ggf. Reinigungstablette, mit klarem Wasser abspülen.",
+    "Vor dem Einsetzen die Mundhöhle inspizieren. Falsches Einsetzen oder Herausnehmen birgt Aspirationsgefahr."
+  ],
+  tasks: [
+    { type: "tf", q: "Richtig oder falsch?", items: [
+      { t: "Beim Herausnehmen kommt zuerst die untere Prothese.", a: false, e: "Zuerst die obere, dann die untere." },
+      { t: "Ein Wasserspiegel im Becken schützt die Prothese bei einem Sturz.", a: true },
+      { t: "Viel Zahnpasta reinigt besonders gründlich und ist deshalb gut.", a: false, e: "Putzkörper können die Prothese aufrauen. Zahnpasta nur sparsam." },
+      { t: "Vor dem Einsetzen wird die Mundhöhle inspiziert.", a: true }
+    ], expl: "Die Prothese ist empfindlich, die Mundschleimhaut auch." },
+    { type: "mc", q: "Warum ist beim Einsetzen und Herausnehmen Sorgfalt wichtig?", options: ["Die Prothese kann verrutschen und aspiriert werden", "Die Prothese färbt sich sonst", "Die Haftcreme geht sonst aus"], a: 0, expl: "Aspiration ist eine ernste Gefahr, besonders bei älteren Menschen." }
+  ] },
+
+{ id: "mund-erkrankungen", part: "mund", title: "Erkrankungen erkennen und vorbeugen", blurb: "Mundsoor, Parotitis und Karies", time: "10 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Mundsoor: Pilzinfektion der Mundschleimhaut mit grauweißem, haftendem Belag, der sich streifenförmig abziehen lässt.",
+    "Parotitis: Entzündung der Ohrspeicheldrüse. Druckschmerz vor und unter dem Ohr, Schmerzen beim Kauen, Schwellung, Rötung. Häufig bei wenig Speichelfluss, etwa durch Flüssigkeitsmangel und fehlende Kaubewegungen.",
+    "Karies: Erkrankung der Zahnhartsubstanz, von mehreren Faktoren abhängig. Typisch sind sichtbare Defekte und Heiß- und Kaltempfindlichkeit.",
+    "Mundpflege gibt es allgemein (tägliche Unterstützung), speziell (vorbeugend oder wenn die normale Pflege nicht reicht, z. B. Soor- und Parotitisprophylaxe) und therapeutisch (bei bestehenden Erkrankungen)."
+  ],
+  tasks: [
+    { type: "match", q: "Welche Erkrankung passt?", options: ["Mundsoor", "Parotitis", "Karies"], items: [
+      { t: "Grauweißer Belag, der sich streifenförmig abziehen lässt", a: "Mundsoor" },
+      { t: "Schwellung und Druckschmerz vor und unter dem Ohr, Schmerz beim Kauen", a: "Parotitis" },
+      { t: "Heiß- und Kaltempfindlichkeit, sichtbarer Defekt am Zahn", a: "Karies" },
+      { t: "Pilzinfektion der Mundschleimhaut", a: "Mundsoor" },
+      { t: "Entsteht häufig bei zu wenig Speichelfluss durch Flüssigkeitsmangel", a: "Parotitis" }
+    ], expl: "Beobachten Sie Belag, Schwellung und Schmerzen und geben Sie Auffälligkeiten weiter." },
+    { type: "mc", q: "Welche Maßnahme passt zur Parotitisprophylaxe?", options: ["Speichelfluss anregen: ausreichend trinken, Kauen fördern, Mundhygiene", "Den Mund bei Nahrungskarenz nicht beachten", "Die Zahnbürste seltener wechseln"], a: 0, expl: "Wer nicht kaut oder zu wenig trinkt, bildet weniger Speichel. Das begünstigt die Entzündung." },
+    { type: "mc", q: "Wann ist eine spezielle Mundpflege angezeigt?", options: ["Wenn die normale Mundpflege nicht ausreicht oder vorbeugend, z. B. gegen Soor", "Nur bei Kindern", "Nie in der Klinik"], a: 0, expl: "Spezielle Mundpflege ist vorbeugend oder ergänzt die normale Pflege. Im Video zur speziellen Mundpflege sehen Sie ein Beispiel." }
+  ] },
+
+{ id: "mund-fall", part: "mund", title: "Transfer: Herr Osters Mundpflege", blurb: "Anwenden und kurz reflektieren", time: "8 Min.",
+  knowTitle: "Der Fall im Detail",
+  know: [
+    "Herr Oster putzt zu Hause 2-mal täglich und ist stolz auf seine eigenen Zähne. Die Ausrüstung seiner Frau fehlt noch, die Pflegekraft gibt ihm eine Einmalzahnbürste und eine Nierenschale und bietet Wasser zum Spülen an."
+  ],
+  tasks: [
+    { type: "tf", q: "Welche Aussagen passen zu Herrn Oster?", items: [
+      { t: "Die Prothesenpflege entfällt, weil er alle eigenen Zähne hat.", a: true },
+      { t: "Zahnpflege im Bett ist mit aufgerichtetem Oberkörper und Nierenschale möglich.", a: true },
+      { t: "Weil er nicht aus dem Bett möchte, wird die Mundpflege ausgelassen.", a: false, e: "Die Mundpflege wird angepasst, aber nicht ausgelassen." },
+      { t: "Die Ehefrau kann gebeten werden, seine eigenen Pflegeutensilien mitzubringen.", a: true }
+    ], expl: "Vertraute Utensilien fördern seine Selbstständigkeit und sein Wohlbefinden." },
+    { type: "reflect", q: "Wie können Sie Herrn Oster so einbeziehen, dass er bei der Mundpflege möglichst viel selbst tut?", hint: "Notieren Sie 2 bis 3 Ideen." }
+  ] },
+
+{ id: "dek-entstehung", part: "dek", title: "Was ist ein Dekubitus?", blurb: "Definition, Druck, Scherkräfte, Gewebetoleranz", time: "10 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Ein Dekubitus ist eine lokal begrenzte Schädigung der Haut und/oder des darunterliegenden Gewebes („Druckgeschwür“). Sie schreitet fort, wenn die Pflege nicht eingreift.",
+    "Druck wirkt senkrecht auf das Gewebe. Scherkräfte wirken parallel und verschieben die Gewebeschichten gegeneinander, dabei können Gefäße gedehnt oder zerrissen werden.",
+    "Entscheidend sind außerdem die Druckdauer und die Gewebetoleranz, also wie gut Haut und Unterhautfettgewebe Druck ohne Schaden verarbeiten."
+  ],
+  tasks: [
+    { type: "match", q: "Ordnen Sie zu.", options: ["Druck", "Scherkraft", "Druckdauer", "Gewebetoleranz"], items: [
+      { t: "Wirkt senkrecht auf das Gewebe", a: "Druck" },
+      { t: "Verschiebt Gewebeschichten gegeneinander", a: "Scherkraft" },
+      { t: "Je länger sie anhält, desto größer der Schaden", a: "Druckdauer" },
+      { t: "Fähigkeit der Haut, Druck ohne Schaden zu verarbeiten", a: "Gewebetoleranz" }
+    ], expl: "Mehrere Faktoren wirken gemeinsam." },
+    { type: "tf", q: "Richtig oder falsch?", items: [
+      { t: "Ein Dekubitus entsteht nur durch Druck, Scherkräfte spielen keine Rolle.", a: false, e: "Druck und Scherkräfte wirken zusammen." },
+      { t: "Je länger der Druck anhält, desto höher das Risiko.", a: true },
+      { t: "Ein Dekubitus kann auch unter der unversehrten Hautoberfläche beginnen.", a: true }
+    ], expl: "Deshalb ist Beobachtung so wichtig." }
+  ] },
+
+{ id: "dek-risiko", part: "dek", title: "Risikofaktoren und gefährdete Stellen", blurb: "Intrinsisch, extrinsisch, Prädilektionsstellen", time: "12 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Intrinsische Faktoren kommen aus der Person selbst (z. B. Alter, Erkrankungen, Ernährungs- und Flüssigkeitszustand). Extrinsische Faktoren kommen von außen (z. B. Katheter, Verbände, harte Unterlagen, Positionierung).",
+    "Besonders gefährdet sind Stellen über Knochenvorsprüngen: in Rückenlage Hinterkopf, Kreuz- und Steißbein, Fersen; in Seitenlage Ohr, Trochanter major, Ellenbogen und Fußknöchel; im Sitzen vor allem die Sitzbeinhöcker."
+  ],
+  tasks: [
+    { type: "match", q: "Intrinsisch oder extrinsisch?", options: ["intrinsisch", "extrinsisch"], items: [
+      { t: "Hohes Alter", a: "intrinsisch" }, { t: "Fieber", a: "intrinsisch" }, { t: "Flüssigkeitsmangel (Exsikkose)", a: "intrinsisch" },
+      { t: "Blasenkatheter", a: "extrinsisch" }, { t: "Gipsverband oder Schiene", a: "extrinsisch" }, { t: "Zu harte Matratze", a: "extrinsisch" }
+    ], expl: "Extrinsische Faktoren lassen sich oft direkt beeinflussen." },
+    { type: "multi", q: "Welche Faktoren erhöhen Herrn Osters Dekubitusrisiko?", items: [
+      { t: "Alter von 86 Jahren", a: true }, { t: "Schlaganfall in der Vorgeschichte", a: true }, { t: "Er möchte aus Angst nicht aufstehen", a: true },
+      { t: "Er trinkt zu wenig und hat trockene Haut", a: true }, { t: "Er hat alle seine Zähne", a: false }, { t: "Körpertemperatur von 36,2 °C", a: false }
+    ], expl: "Mobilität, Alter, neurologische Vorerkrankung und Flüssigkeitsmangel summieren sich." },
+    { type: "match", q: "Welche Körperstelle ist in welcher Lage besonders gefährdet?", options: ["Rückenlage", "Seitenlage", "Sitzen"], items: [
+      { t: "Kreuz- und Steißbein", a: "Rückenlage" }, { t: "Hinterkopf", a: "Rückenlage" }, { t: "Trochanter major", a: "Seitenlage" },
+      { t: "Ohrmuschel", a: "Seitenlage" }, { t: "Sitzbeinhöcker", a: "Sitzen" }
+    ], expl: "Knochennahe Stellen mit wenig Weichteilen sind besonders gefährdet." }
+  ] },
+
+{ id: "dek-einschaetzung", part: "dek", title: "Risiko einschätzen", blurb: "Pflegefachliche Einschätzung, Braden-Skala, Fingertest", time: "10 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Den höchsten Stellenwert hat die pflegefachliche Einschätzung. Assessmentinstrumente unterstützen sie.",
+    "Braden-Skala: Jedes Item wird mit Punkten bewertet, die Punkte werden addiert. Bei 18 oder weniger Punkten besteht ein Risiko, je geringer die Punktzahl, desto höher das Risiko. Die sechs Items: sensorische Wahrnehmung, Feuchtigkeit, Aktivität, Mobilität, Ernährung, Reibung und Scherkräfte.",
+    "Fingertest nach Phillips: Eine gerötete Stelle wird mit dem Finger angedrückt. Wird sie weiß, ist die Rötung wegdrückbar. Bleibt sie rot, ist sie nicht wegdrückbar, ein Hinweis auf einen Dekubitus der Kategorie I."
+  ],
+  tasks: [
+    { type: "tf", q: "Richtig oder falsch?", items: [
+      { t: "Die pflegefachliche Einschätzung hat einen höheren Stellenwert als jedes Assessmentinstrument.", a: true },
+      { t: "Bei der Braden-Skala steigt das Risiko mit der Punktzahl.", a: false, e: "Je geringer die Punktzahl, desto höher das Risiko." },
+      { t: "Ab 18 Punkten oder weniger besteht nach der Braden-Skala ein Risiko.", a: true }
+    ], expl: "Skalen ersetzen nicht den Blick auf die Person." },
+    { type: "multi", q: "Welche Items gehören zur Braden-Skala?", items: [
+      { t: "Mobilität", a: true }, { t: "Aktivität", a: true }, { t: "Ernährung", a: true },
+      { t: "Reibung und Scherkräfte", a: true }, { t: "Blutdruck", a: false }, { t: "Körpertemperatur", a: false }
+    ], expl: "Die Skala erfasst sechs Bereiche, die Blutdruck und Temperatur nicht enthalten." },
+    { type: "mc", q: "Sie drücken mit dem Finger auf eine gerötete Stelle. Die Rötung bleibt bestehen. Was bedeutet das?", options: ["Normale Reaktion, kein Handlungsbedarf", "Nicht wegdrückbare Rötung: Hinweis auf Dekubitus Kategorie I. Stelle entlasten und die Pflegefachkraft informieren", "Die Haut war nur kalt, abwarten"], a: 1, expl: "Eine nicht wegdrückbare Rötung ist ein Warnzeichen. Entlasten, beobachten, weitergeben." }
+  ] },
+
+{ id: "dek-kategorien", part: "dek", title: "Die Kategorien I bis IV", blurb: "Dekubitus nach EPUAP einteilen", time: "6 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Die Einteilung stammt vom European Pressure Ulcer Advisory Panel (EPUAP) und dem nordamerikanischen Panel (NPUAP). Sie beschreibt vier Kategorien nach der Tiefe der Schädigung.",
+    "Wenn die Tiefe nicht erkennbar ist (z. B. wegen Belag) oder tiefes Gewebe vermutlich geschädigt ist, gibt es zusätzliche Einordnungen („nicht klassifizierbar“, „vermutete tiefe Gewebeschädigung“)."
+  ],
+  tasks: [
+    { type: "match", q: "Ordnen Sie die Beschreibung der Kategorie zu.", options: ["Kategorie I", "Kategorie II", "Kategorie III", "Kategorie IV"], items: [
+      { t: "Nicht wegdrückbare Rötung bei intakter Haut", a: "Kategorie I" },
+      { t: "Teilverlust der Haut, z. B. Blase oder flaches offenes Geschwür", a: "Kategorie II" },
+      { t: "Verlust aller Hautschichten, Fettgewebe sichtbar, Knochen und Sehnen liegen nicht frei", a: "Kategorie III" },
+      { t: "Ausgedehnter Gewebeverlust, Knochen, Sehnen oder Muskeln liegen frei", a: "Kategorie IV" }
+    ], expl: "Je höher die Kategorie, desto tiefer die Schädigung." },
+    { type: "mc", q: "Wofür steht EPUAP?", options: ["European Pressure Ulcer Advisory Panel", "European Pain Unit and Pressure", "European Permanent Ultra Art Pencil"], a: 0, expl: "Die Abkürzung steht für das europäische Beratergremium zu Druckgeschwüren." }
+  ] },
+
+{ id: "dek-positionierung", part: "dek", title: "Positionieren und entlasten", blurb: "30 Grad, 135 Grad, Mikrolagerung, Protokoll", time: "12 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Ziele: Druckentlastung einzelner Körperpartien, Druckverteilung auf größere Flächen, Eigenbewegung fördern.",
+    "30-Grad-Schräglage: Rechte oder linke Gesäßhälfte ist besonders geeignet, weil sie durch Muskulatur gepolstert ist und keine Knochenvorsprünge hat. 135-Grad-Seitenlage und Mikrolagerungen (kleine, sanfte Lageveränderungen, z. B. mit Handtüchern) ergänzen sie. Fersen können freigelagert werden.",
+    "Die Intervalle werden individuell bestimmt, nicht nach Schema. Kontraindikationen beachten (z. B. nach Hüft-OP). Ein Protokoll dokumentiert Datum, Zeit, Position und Besonderheiten.",
+    "Kein Hilfsmittel ersetzt die regelmäßige, individuelle Positionierung."
+  ],
+  tasks: [
+    { type: "tf", q: "Richtig oder falsch?", items: [
+      { t: "Alle gefährdeten Personen werden strikt alle 2 Stunden umgelagert.", a: false, e: "Die Intervalle sind individuell und hängen vom Risiko und von der Hauttoleranz ab." },
+      { t: "Die 30-Grad-Schräglage entlastet das Kreuzbein, weil die Gesäßhälfte muskulär gepolstert ist.", a: true },
+      { t: "Mikrolagerungen sind sinnvoll, wenn sich jemand nicht ausreichend selbst bewegen kann.", a: true },
+      { t: "Eine Wechseldruckmatratze ersetzt die Positionierung.", a: false, e: "Kein Hilfsmittel ersetzt die individuelle Positionierung." },
+      { t: "Nach einer Hüft-OP gelten für bestimmte Positionen Einschränkungen.", a: true }
+    ], expl: "Individuell planen, Eigenbewegung erhalten." },
+    { type: "mc", q: "Wozu dient das Mobilisierungsprotokoll?", options: ["Es dokumentiert Positionswechsel und beurteilt die Wirkung der Maßnahmen", "Es ersetzt die Pflegedokumentation", "Es berechnet das Dekubitusrisiko"], a: 0, expl: "Das Protokoll zeigt Positionswechsel, Hilfsmittel und Besonderheiten. Nach dem Ausfüllen wird die Wirkung der Maßnahmen beurteilt." }
+  ] },
+
+{ id: "dek-zoepfe", part: "dek", title: "Alte Zöpfe: Nicht anwenden", blurb: "Was man heute nicht mehr tut", time: "5 Min.",
+  knowTitle: "Das sollten Sie wissen",
+  know: [
+    "Manche Routinen der Pflege gelten heute als unwirksam oder schädlich. Prüfen Sie Maßnahmen immer daraufhin, ob sie den Druck wirklich entlasten oder die Haut schützen."
+  ],
+  tasks: [
+    { type: "match", q: "Nicht anwenden oder sinnvoll?", options: ["nicht anwenden", "sinnvoll"], items: [
+      { t: "Mit Eisen oder Föhn die Haut „durchbluten“", a: "nicht anwenden" },
+      { t: "Gerötete Stellen mit Franzbranntwein einreiben", a: "nicht anwenden" },
+      { t: "Gerötete Stellen kräftig massieren", a: "nicht anwenden" },
+      { t: "Gummiring oder Sitzring unterlegen", a: "nicht anwenden" },
+      { t: "Haut regelmäßig und individuell beobachten", a: "sinnvoll" },
+      { t: "Eigenbewegung erhalten und fördern", a: "sinnvoll" }
+    ], expl: "Wärme, Alkohol und Massage schädigen das Gewebe, Ringe konzentrieren den Druck am Rand." }
+  ] },
+
+{ id: "dek-fall", part: "dek", title: "Transfer: Prophylaxe bei Herrn Oster", blurb: "Maßnahmen planen und begründen", time: "10 Min.",
+  knowTitle: "Der Fall im Detail",
+  know: [
+    "Herr Oster liegt viel im Bett, trinkt wenig, hat trockene Haut und eine gerötete, juckende Leiste. Morgen soll er versuchen, aus dem Bett zu kommen."
+  ],
+  tasks: [
+    { type: "multi", q: "Welche Maßnahmen planen Sie?", items: [
+      { t: "Haut regelmäßig inspizieren, besonders Kreuzbein, Fersen und Leisten", a: true },
+      { t: "Positionierung individuell planen und protokollieren", a: true },
+      { t: "Seine Angst ernst nehmen und die Mobilisation Schritt für Schritt aufbauen", a: true },
+      { t: "Strikte Bettruhe, damit er nicht noch einmal stürzt", a: false },
+      { t: "Gerötete Stellen kräftig einreiben", a: false },
+      { t: "Einen Gummiring unterlegen", a: false }
+    ], expl: "Mobilität fördern und Sicherheit geben, statt Bettruhe zu verordnen." },
+    { type: "reflect", q: "Welche Prophylaxen sind bei Herrn Oster wichtig und warum?", hint: "Nennen Sie mindestens zwei und begründen Sie kurz." }
+  ] },
+
+{ id: "ziel", part: "ziel", title: "Ihre Kann-Liste", blurb: "Schätzen Sie sich selbst ein", time: "3 Min.",
+  knowTitle: "So geht es",
+  know: ["Wählen Sie bei jedem Ziel aus, wie sicher Sie sich fühlen. Ziele mit „Noch nicht“ können Sie nach dem Unterricht gezielt wiederholen."],
+  kann: [
+    "…den Begriff Dekubitus definieren und seine Entstehung beschreiben.",
+    "…Maßnahmen zur Dekubitusprophylaxe nennen und beschreiben.",
+    "…die Anatomie des Mundes beschreiben und erklären, wie Zahnpflege bei einem gesunden Gebiss durchgeführt wird.",
+    "…erklären, welche Bedeutung die Zahnpflege für einen Menschen hat.",
+    "…beschreiben, wie ein Gebiss gepflegt wird."
+  ] }
+];
+
+var PARTS = {
+  start: { name: "Start", sub: "Der Fall, der Sie durch beide Themen begleitet" },
+  mund: { name: "Teil A: Mund- und Zahnpflege", sub: "Lernsituation 2.4" },
+  dek: { name: "Teil B: Dekubitusprophylaxe", sub: "Lernsituation 2.3" },
+  ziel: { name: "Ziel", sub: "Ihr Stand am Ende" }
+};
+
+/* ---------- Zustand ---------- */
+var KEY = "lernpfad-oster-v1";
+var state = { done: {}, text: {}, kann: {} };
+try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") state = Object.assign(state, p); } } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ---------- Hilfsfunktionen ---------- */
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function taskId(st, i) { return st.id + "-" + i; }
+function taskCount(st) { return st.tasks ? st.tasks.length : 0; }
+function doneCount(st) { var n = 0; (st.tasks || []).forEach(function (t, i) { if (state.done[taskId(st, i)]) n++; }); return n; }
+function stationDone(st) {
+  if (st.kann) return Object.keys(state.kann).length >= st.kann.length;
+  return doneCount(st) === taskCount(st);
+}
+function totalProgress() {
+  var total = 0, done = 0;
+  STATIONS.forEach(function (st) {
+    if (st.kann) { total += st.kann.length; done += Object.keys(state.kann).length; }
+    else { total += taskCount(st); done += doneCount(st); }
+  });
+  return { total: total, done: done };
+}
+function shuffled(arr, notEqual) {
+  var a = arr.map(function (v, i) { return i; }), tries = 0;
+  do { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } tries++; }
+  while (tries < 20 && a.every(function (v, i) { return v === i; }));
+  return a;
+}
+
+/* ---------- Ansichten ---------- */
+var app = document.getElementById("app");
+var uid = 0;
+
+function renderHome() {
+  document.title = "Lernpfad Herr Oster";
+  app.innerHTML = "";
+  var top = el("div", "top");
+  top.appendChild(el("div", "eyebrow", "Handlungsfeld 2 · Lernpfad"));
+  top.appendChild(el("h1", null, "Lernpfad Herr Oster"));
+  top.appendChild(el("p", null, "Sie begleiten Herrn Oster durch die Mund- und Zahnpflege und die Dekubitusprophylaxe. Jede Station dauert etwa 5 bis 12 Minuten. Sie können in beliebiger Reihenfolge arbeiten."));
+  var c = el("div", "case");
+  c.innerHTML = "<h3>Herr Oster</h3><dl><dt>Alter</dt><dd>86 Jahre</dd><dt>Vorgeschichte</dt><dd>Schlaganfall vor 10 Jahren, geht mit Rollator</dd><dt>Aktuell</dt><dd>Sturz aus dem Bett, Angst vor erneutem Sturz, will nicht aufstehen</dd></dl>";
+  top.appendChild(c);
+  var pr = totalProgress();
+  var pbar = el("div", "progress", '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + pr.total + '" aria-valuenow="' + pr.done + '" aria-label="Gesamtfortschritt"><span style="width:' + Math.round(100 * pr.done / pr.total) + '%"></span></div><span>' + pr.done + " von " + pr.total + " Aufgaben</span>");
+  top.appendChild(pbar);
+  app.appendChild(top);
+
+  ["start", "mund", "dek", "ziel"].forEach(function (part) {
+    var sec = el("section", "section " + part);
+    var h = el("header", null, "<h2>" + esc(PARTS[part].name) + '</h2><span class="eyebrow">' + esc(PARTS[part].sub) + "</span>");
+    sec.appendChild(h);
+    var ul = el("ul", "route");
+    var n = 0;
+    STATIONS.filter(function (s) { return s.part === part; }).forEach(function (st) {
+      n++;
+      var li = el("li");
+      var b = el("button", "node" + (stationDone(st) ? " done" : ""));
+      b.type = "button";
+      var label = st.kann ? esc(Object.keys(state.kann).length + " von " + st.kann.length) : esc(doneCount(st) + " von " + taskCount(st));
+      b.innerHTML = '<span class="badge" aria-hidden="true">' + (stationDone(st) ? "✓" : (part === "mund" ? "A" : part === "dek" ? "B" : part === "start" ? "▶" : "★") + (part === "mund" || part === "dek" ? n : "")) + '</span><span><span class="t">' + esc(st.title) + '</span><br><span class="b">' + esc(st.blurb) + " · " + esc(st.time) + '</span></span><span class="st">' + label + "</span>";
+      b.addEventListener("click", function () { location.hash = st.id; });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    app.appendChild(sec);
+  });
+
+  var foot = el("div", "foot");
+  foot.innerHTML = "<p>Ihr Fortschritt bleibt in diesem Browser gespeichert und wird nicht an Dritte übertragen. Die Inhalte orientieren sich an den Unterrichtsmaterialien des Handlungsfelds 2 und ersetzen den Unterricht nicht.</p>";
+  var rb = el("button", null, "Fortschritt zurücksetzen");
+  rb.type = "button";
+  rb.addEventListener("click", function () {
+    if (rb.dataset.arm === "1") { state = { done: {}, text: {}, kann: {} }; save(); renderHome(); }
+    else { rb.dataset.arm = "1"; rb.textContent = "Wirklich zurücksetzen? Noch einmal klicken."; }
+  });
+  foot.appendChild(rb);
+  app.appendChild(foot);
+  window.scrollTo(0, 0);
+}
+
+function renderStation(id) {
+  var idx = STATIONS.findIndex(function (s) { return s.id === id; });
+  if (idx < 0) { renderHome(); return; }
+  var st = STATIONS[idx];
+  document.title = st.title + " · Lernpfad Herr Oster";
+  app.innerHTML = "";
+  var sec = el("section", "section " + st.part);
+  sec.style.marginTop = "0";
+  var back = el("button", "back", "← Zur Übersicht");
+  back.type = "button";
+  back.addEventListener("click", function () { location.hash = ""; });
+  sec.appendChild(back);
+  var head = el("div", "stationhead", '<div class="eyebrow">' + esc(PARTS[st.part].name) + " · " + esc(st.time) + "</div><h2>" + esc(st.title) + "</h2>");
+  sec.appendChild(head);
+  var know = el("div", "know", "<h3>" + esc(st.knowTitle) + "</h3><ul>" + st.know.map(function (k) { return "<li>" + k + "</li>"; }).join("") + "</ul>");
+  sec.appendChild(know);
+
+  if (st.kann) {
+    var wrap = el("div", "kann");
+    st.kann.forEach(function (txt, i) {
+      var r = el("div", "row");
+      r.appendChild(el("div", null, "<strong>Ich kann</strong> " + esc(txt)));
+      var seg = el("div", "seg");
+      seg.setAttribute("role", "group");
+      seg.setAttribute("aria-label", "Selbsteinschätzung");
+      [["Noch nicht", 0], ["Fast", 1], ["Sicher", 2]].forEach(function (o) {
+        var b = el("button", null, o[0]);
+        b.type = "button";
+        b.setAttribute("aria-pressed", state.kann[i] === o[1] ? "true" : "false");
+        b.addEventListener("click", function () {
+          state.kann[i] = o[1]; save();
+          Array.prototype.forEach.call(seg.children, function (x, k) { x.setAttribute("aria-pressed", k === o[1] ? "true" : "false"); });
+          summary.textContent = kannSummary(st);
+        });
+        seg.appendChild(b);
+      });
+      r.appendChild(seg);
+      wrap.appendChild(r);
+    });
+    sec.appendChild(wrap);
+    var summary = el("p", null, kannSummary(st));
+    summary.style.marginTop = "14px";
+    summary.style.fontWeight = "600";
+    sec.appendChild(summary);
+  } else {
+    st.tasks.forEach(function (t, i) { sec.appendChild(buildTask(st, t, i)); });
+  }
+
+  var nav = el("div", "nextrow");
+  var prev = STATIONS[idx - 1], next = STATIONS[idx + 1];
+  var pb = el("button", "btn ghost", prev ? "← " + esc(prev.title) : "← Übersicht");
+  pb.type = "button";
+  pb.addEventListener("click", function () { location.hash = prev ? prev.id : ""; });
+  nav.appendChild(pb);
+  var nb = el("button", "btn", next ? esc(next.title) + " →" : "Zur Übersicht");
+  nb.type = "button";
+  nb.addEventListener("click", function () { location.hash = next ? next.id : ""; });
+  nav.appendChild(nb);
+  sec.appendChild(nav);
+  app.appendChild(sec);
+  window.scrollTo(0, 0);
+}
+
+function kannSummary(st) {
+  var s = 0, a = 0;
+  Object.keys(state.kann).forEach(function (k) { if (state.kann[k] === 2) s++; else a++; });
+  return s + " von " + st.kann.length + " Zielen sicher. " + (a ? a + " zum Wiederholen." : "");
+}
+
+/* ---------- Aufgaben ---------- */
+function buildTask(st, t, i) {
+  var id = taskId(st, i), n = ++uid;
+  var card = el("div", "card" + (state.done[id] ? " done" : ""));
+  card.appendChild(el("h3", null, '<span class="num">' + (i + 1) + ".</span><span>" + esc(t.q) + "</span>"));
+  var body = el("div", "stack");
+  card.appendChild(body);
+  var fb = el("div", "fb");
+  fb.setAttribute("role", "status");
+  var attempts = 0;
+  var api = {};
+
+  function finish(ok, msg) {
+    attempts++;
+    fb.className = "fb show " + (ok ? "good" : "try");
+    fb.innerHTML = (ok ? "<strong>Richtig.</strong> " : "<strong>Noch nicht ganz.</strong> ") + esc(msg || "");
+    if (ok) { state.done[id] = true; save(); card.classList.add("done"); }
+    if (!ok && attempts >= 2 && api.reveal && !reveal.parentNode) actions.appendChild(reveal);
+  }
+
+  if (t.type === "mc") {
+    var name = "q" + n;
+    t.options.forEach(function (o, k) {
+      var l = el("label", "opt", '<input type="radio" name="' + name + '" value="' + k + '"><span>' + esc(o) + "</span>");
+      body.appendChild(l);
+    });
+    api.check = function () {
+      var sel = body.querySelector("input:checked");
+      if (!sel) { fb.className = "fb show try"; fb.textContent = "Bitte wählen Sie eine Antwort."; return; }
+      finish(Number(sel.value) === t.a, t.expl);
+    };
+    api.reveal = function () { var r = body.querySelectorAll("input")[t.a]; r.checked = true; };
+  }
+
+  if (t.type === "tf") {
+    t.items.forEach(function (it, k) {
+      var r = el("div", "row");
+      r.appendChild(el("div", null, esc(it.t)));
+      var o = el("div", "opts");
+      ["Richtig", "Falsch"].forEach(function (lab, v) {
+        o.appendChild(el("label", "opt", '<input type="radio" name="q' + n + "_" + k + '" value="' + (v === 0 ? "1" : "0") + '"><span>' + lab + "</span>"));
+      });
+      r.appendChild(o);
+      r.appendChild(el("div", "why"));
+      body.appendChild(r);
+    });
+    api.check = function () {
+      var rows = body.querySelectorAll(".row"), ok = true, missing = false, wrongTexts = [];
+      rows.forEach(function (r, k) {
+        var sel = r.querySelector("input:checked");
+        r.classList.remove("right", "wrong");
+        if (!sel) { missing = true; return; }
+        var good = (sel.value === "1") === t.items[k].a;
+        r.classList.add(good ? "right" : "wrong");
+        if (!good) { ok = false; if (t.items[k].e) wrongTexts.push(t.items[k].e); }
+      });
+      if (missing) { fb.className = "fb show try"; fb.textContent = "Bitte beantworten Sie alle Aussagen."; return; }
+      finish(ok, ok ? t.expl : (wrongTexts.length ? wrongTexts.join(" ") : "Prüfen Sie die rot markierten Aussagen."));
+    };
+    api.reveal = function () {
+      body.querySelectorAll(".row").forEach(function (r, k) { r.querySelector('input[value="' + (t.items[k].a ? "1" : "0") + '"]').checked = true; });
+    };
+  }
+
+  if (t.type === "multi") {
+    t.items.forEach(function (it) {
+      var r = el("div", "row");
+      r.appendChild(el("label", "opt", '<input type="checkbox"><span>' + esc(it.t) + "</span>"));
+      body.appendChild(r);
+    });
+    api.check = function () {
+      var rows = body.querySelectorAll(".row"), ok = true;
+      rows.forEach(function (r, k) {
+        var on = r.querySelector("input").checked;
+        r.classList.remove("right", "wrong");
+        if (on === t.items[k].a) { if (on) r.classList.add("right"); } else { ok = false; r.classList.add("wrong"); }
+      });
+      finish(ok, ok ? t.expl : "Mindestens eine Auswahl stimmt nicht. Prüfen Sie die rot markierten Zeilen, auch fehlende Häkchen.");
+    };
+    api.reveal = function () { body.querySelectorAll(".row").forEach(function (r, k) { r.querySelector("input").checked = t.items[k].a; }); };
+  }
+
+  if (t.type === "match") {
+    t.items.forEach(function (it, k) {
+      var r = el("div", "row");
+      var lid = "s" + n + "_" + k;
+      r.appendChild(el("label", null, esc(it.t)));
+      r.firstChild.setAttribute("for", lid);
+      var sel = el("select");
+      sel.id = lid;
+      sel.appendChild(new Option("Bitte wählen", ""));
+      t.options.forEach(function (o) { sel.appendChild(new Option(o, o)); });
+      r.appendChild(sel);
+      body.appendChild(r);
+    });
+    api.check = function () {
+      var rows = body.querySelectorAll(".row"), ok = true, missing = false;
+      rows.forEach(function (r, k) {
+        var v = r.querySelector("select").value;
+        r.classList.remove("right", "wrong");
+        if (!v) { missing = true; return; }
+        if (v === t.items[k].a) r.classList.add("right"); else { r.classList.add("wrong"); ok = false; }
+      });
+      if (missing) { fb.className = "fb show try"; fb.textContent = "Bitte ordnen Sie alle Zeilen zu."; return; }
+      finish(ok, ok ? t.expl : "Prüfen Sie die rot markierten Zeilen.");
+    };
+    api.reveal = function () { body.querySelectorAll(".row").forEach(function (r, k) { r.querySelector("select").value = t.items[k].a; }); };
+  }
+
+  if (t.type === "order") {
+    var order = shuffled(t.items);
+    var ol = el("ol", "ord");
+    body.appendChild(ol);
+    var draw = function () {
+      ol.innerHTML = "";
+      order.forEach(function (orig, pos) {
+        var li = el("li");
+        li.appendChild(el("span", null, esc(t.items[orig])));
+        var up = el("button", "mv", "▲"); up.type = "button"; up.setAttribute("aria-label", "Nach oben: " + t.items[orig]);
+        var dn = el("button", "mv", "▼"); dn.type = "button"; dn.setAttribute("aria-label", "Nach unten: " + t.items[orig]);
+        up.disabled = pos === 0; dn.disabled = pos === order.length - 1;
+        up.addEventListener("click", function () { var x = order[pos]; order[pos] = order[pos - 1]; order[pos - 1] = x; draw(); ol.children[pos - 1].querySelector(".mv").focus(); });
+        dn.addEventListener("click", function () { var x = order[pos]; order[pos] = order[pos + 1]; order[pos + 1] = x; draw(); ol.children[pos + 1].querySelectorAll(".mv")[1].focus(); });
+        li.appendChild(up); li.appendChild(dn);
+        ol.appendChild(li);
+      });
+    };
+    draw();
+    api.check = function () {
+      var okc = 0;
+      order.forEach(function (orig, pos) { var good = orig === pos; if (good) okc++; ol.children[pos].className = good ? "right" : "wrong"; });
+      finish(okc === order.length, okc === order.length ? t.expl : okc + " von " + order.length + " Schritten stehen richtig. Verschieben Sie die rot markierten Schritte.");
+    };
+    api.reveal = function () { order = t.items.map(function (v, i) { return i; }); draw(); };
+  }
+
+  if (t.type === "reflect") {
+    var ta = el("textarea");
+    ta.id = "r" + n;
+    ta.value = state.text[id] || "";
+    ta.setAttribute("aria-label", t.q);
+    body.appendChild(ta);
+    if (t.hint) body.appendChild(el("p", null, '<span style="color:var(--muted);font-size:.92rem">' + esc(t.hint) + " Ihre Notiz bleibt nur in diesem Browser.</span>"));
+    api.check = function () {
+      var v = ta.value.trim();
+      state.text[id] = ta.value; save();
+      if (v.length < 20) { fb.className = "fb show try"; fb.textContent = "Schreiben Sie bitte mindestens ein bis zwei Sätze."; return; }
+      state.done[id] = true; save(); card.classList.add("done");
+      fb.className = "fb show good"; fb.innerHTML = "<strong>Gespeichert.</strong> Vergleichen Sie Ihre Notiz im Unterricht mit der Gruppe.";
+    };
+  }
+
+  var actions = el("div", "actions");
+  var check = el("button", "btn", t.type === "reflect" ? "Speichern" : "Prüfen");
+  check.type = "button";
+  check.addEventListener("click", api.check);
+  actions.appendChild(check);
+  var reveal = el("button", "btn ghost", "Lösung zeigen");
+  reveal.type = "button";
+  reveal.addEventListener("click", function () { api.reveal(); fb.className = "fb show try"; fb.textContent = "So sieht die Lösung aus. Klicken Sie auf Prüfen, um die Aufgabe abzuschließen."; });
+  card.appendChild(actions);
+  card.appendChild(fb);
+  return card;
+}
+
+/* ---------- Routing ---------- */
+function route() {
+  var h = (location.hash || "").replace("#", "");
+  if (h) renderStation(h); else renderHome();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

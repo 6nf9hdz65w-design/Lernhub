@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfad Public Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: schmale Kopfzeile mit Fortschritt, links Etappen-Navigation, rechts ein Etappen-Block nach dem anderen. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#142033; --muted:#55627a; --line:#d9dfe7;
+  --accent:#0b6e6a; --accent-soft:#dcefed; --signal:#b4342d; --signal-soft:#f8e4e2;
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1722; --surface:#172233; --ink:#e7edf5; --muted:#9db0c8; --line:#2a3a52;
+    --accent:#4fc3bb; --accent-soft:#16363a; --signal:#ff8f86; --signal-soft:#3a1f22;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --surface:#172233; --ink:#e7edf5; --muted:#9db0c8; --line:#2a3a52;
+  --accent:#4fc3bb; --accent-soft:#16363a; --signal:#ff8f86; --signal-soft:#3a1f22;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+header.top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-right:auto}
+.prog{display:flex;align-items:center;gap:10px;min-width:220px;flex:1 1 220px;max-width:340px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog span{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted);white-space:nowrap}
+
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px}
+nav.side{position:sticky;top:84px;align-self:start}
+nav.side ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.side a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);padding:7px 10px;border-radius:8px;font-size:.92rem}
+nav.side a:hover{background:var(--accent-soft)}
+nav.side .n{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);min-width:1.4em}
+nav.side .done{color:var(--muted);text-decoration:line-through}
+@media (max-width:820px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
+  nav.side{position:static;overflow-x:auto}
+  nav.side ol{flex-direction:row;gap:6px}
+  nav.side a{white-space:nowrap;border:1px solid var(--line);background:var(--surface)}
+}
+
+.intro h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:10px}
+.intro p{max-width:65ch;color:var(--muted);margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-family:var(--font-display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.fact small{color:var(--muted)}
+
+.exam{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:32px;overflow-x:auto}
+.exam h2{font-size:1.2rem;margin-bottom:10px}
+.exam table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+.exam th,.exam td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.exam th{border-top:0;color:var(--muted);font-weight:600}
+.exam td:first-child,.exam td:nth-child(3){font-variant-numeric:tabular-nums;font-weight:600}
+.exam p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+
+section.et{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin-bottom:24px}
+section.et header{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .num{color:#0f1722}}
+:root[data-theme="dark"] .num{color:#0f1722}
+section.et h2{font-size:1.35rem}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:.78rem;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pill.pts{background:var(--signal-soft);color:var(--signal)}
+.start{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0 14px}
+.start b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:2px}
+section.et h3{font-size:1.02rem;margin:18px 0 6px;font-family:var(--font-body);font-weight:600}
+section.et ul,section.et ol{margin:6px 0;padding-left:1.2em;max-width:72ch}
+section.et li{margin:4px 0}
+.tbl{overflow-x:auto;margin:8px 0}
+.tbl table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+.tbl th,.tbl td{text-align:left;padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--bg);font-weight:600}
+.warn{background:var(--signal-soft);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem;max-width:72ch}
+.warn b{color:var(--signal)}
+.schema{border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;margin:12px 0;max-width:72ch}
+.schema>b{color:var(--accent)}
+.check{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.check h3{margin-top:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;max-width:72ch}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+
+.calc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start;margin:10px 0}
+@media (max-width:640px){.calc{grid-template-columns:minmax(0,1fr)}}
+.four{display:grid;grid-template-columns:90px 1fr 1fr;gap:6px;align-items:center;font-size:.85rem}
+.four input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+.four .h{color:var(--muted);font-weight:600}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.out div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.out small{color:var(--muted);display:block}
+.out b{font-family:var(--font-display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.calc p.note{grid-column:1/-1;margin:0;color:var(--muted);font-size:.85rem}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:96px;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card .f{font-weight:600}
+.card .b{display:none;color:var(--muted);font-size:.92rem}
+.card[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.card[aria-pressed="true"] .b{display:block;color:var(--ink)}
+.card .hint{font-size:.75rem;color:var(--muted);margin-top:auto}
+.card[aria-pressed="true"] .hint{display:none}
+
+footer{max-width:72ch;color:var(--muted);font-size:.88rem;margin-top:8px}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.reset:hover{border-color:var(--signal);color:var(--signal)}
+
+.tabs{display:flex;gap:4px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;padding:6px 12px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--ink)}
+.deckwrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+.deckwrap h1{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:8px}
+.deckwrap>p{color:var(--muted);max-width:65ch;margin:0 0 16px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0f1722}}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0f1722}
+.dmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;margin:8px 0}
+.flip{perspective:1400px;margin:6px 0 14px}
+.flipin{display:grid;transition:transform .45s;transform-style:preserve-3d;cursor:pointer;border-radius:16px}
+.flip.back .flipin{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:260px;display:flex;flex-direction:column;gap:10px}
+.face.bk{transform:rotateY(180deg);border-color:var(--accent)}
+.face .lab{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.face .qq{font-family:var(--font-display);font-size:1.35rem;line-height:1.35;margin:auto 0}
+.face .aa{max-width:70ch}
+.face .aa p{margin:0 0 .7em}
+.face .aa ul,.face .aa ol{margin:0 0 .7em;padding-left:1.2em}
+.face .aa li{margin:3px 0}
+.face .hint{margin-top:auto;font-size:.78rem;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.72rem;padding:1px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tag.sk{background:var(--signal-soft);color:var(--signal)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.pri{color:#0f1722}}
+:root[data-theme="dark"] .btn.pri{color:#0f1722}
+.btn.ok{border-color:var(--accent);color:var(--accent)}
+.btn.no{border-color:var(--signal);color:var(--signal)}
+.spacer{flex:1}
+.skl{margin:12px 0 0;padding:10px 14px;background:var(--signal-soft);border-radius:10px;max-width:72ch}
+.skl b{color:var(--signal)}
+.skl ul{margin:6px 0 0}
+.golink{margin-top:8px;display:inline-block}
+@media (prefers-reduced-motion: reduce){.flipin{transition:none}}
+
+.face{padding:26px 28px;min-height:320px}
+.face .qq{font-size:clamp(1.3rem,3.2vw,1.7rem);line-height:1.35}
+.face .aa{font-size:1.05rem;line-height:1.65}
+.face .aa b{color:var(--accent)}
+.face.bk{border-width:2px;border-top-width:6px}
+.face .lab{display:none}
+.ctrl{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);z-index:5}
+.btn{min-height:44px;padding:10px 16px}
+.deckwrap{max-width:900px}
+@media (max-width:560px){
+  .face{padding:18px 16px;min-height:280px}
+  .face .aa{font-size:1rem}
+  .ctrl .btn{flex:1 1 calc(50% - 8px)}
+  .ctrl .spacer{display:none}
+  .chip{padding:6px 12px}
+}
+
+.tabs{order:5;flex:1 0 100%;gap:8px;margin:0 -4px}
+.tab{flex:1;font-size:1rem;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-bottom:3px solid transparent;border-radius:10px 10px 0 0}
+.tab[aria-selected="true"]{background:var(--accent-soft);border-bottom-color:var(--accent)}
+.cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--accent);color:#fff;border-radius:14px;padding:14px 18px;margin:0 0 24px}
+.cta b{font-family:var(--font-display);font-size:1.2rem}
+.cta span{flex:1 1 200px}
+.cta button{border:0;background:#fff;color:#0b6e6a;font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;min-height:44px}
+
+.deckwrap{padding-top:12px}
+.dintro{color:var(--muted);font-size:.9rem;max-width:65ch;margin:14px 0 0}
+.filters{margin-top:14px}
+.top-in{padding:6px 16px}
+.tab{padding:7px 12px}
+.face{min-height:240px}
+
+@media (max-width:640px){
+  .tbl,.exam{overflow-x:visible}
+  .tbl table,.exam table{min-width:0 !important;display:block;font-size:.95rem}
+  .tbl thead,.exam thead{display:none}
+  .tbl tbody,.exam tbody{display:flex;flex-direction:column;gap:10px}
+  .tbl tr,.exam tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px}
+  .tbl td,.exam td{display:block;border:0 !important;padding:4px 0 !important}
+  .tbl td::before,.exam td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+  .tbl td:first-child,.exam td:first-child{font-weight:600}
+  .tbl td:empty{display:none}
+  .exam{padding:14px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Public Health</div>
+    <div class="tabs" role="tablist" aria-label="Bereiche"><button class="tab" role="tab" id="tab-karten" aria-selected="true" type="button">Lernkarten</button><button class="tab" role="tab" id="tab-pfad" aria-selected="false" type="button">Lernpfad</button></div>
+    <div class="prog" id="prog" role="group" aria-label="Fortschritt">
+      <div class="bar"><i id="barfill"></i></div>
+      <span id="progtxt">0 von 40 Schritten</span>
+    </div>
+    <button class="reset" id="reset" type="button">Zurücksetzen</button>
+  </div>
+</header>
+
+<div class="wrap" id="view-pfad" hidden>
+  <nav class="side" aria-label="Etappen">
+    <ol id="navlist"></ol>
+  </nav>
+
+  <main>
+    <div class="cta"><span><b>Lernkarten</b><br>84 Fragen mit ausführlichen Antworten, darunter alle Fragen aus dem Skript.</span><button type="button" id="cta-go">Lernkarten öffnen</button></div>
+    <div class="intro">
+      <h1>Klausurvorbereitung Public Health</h1>
+      <p>Sieben Etappen vom Grundbegriff bis zur Transferfrage, aufgebaut entlang der vier Aufgaben der Übungsklausur. Hake die fünf Schritte jeder Etappe ab; dein Stand bleibt in diesem Browser erhalten. Die Fragen und Arbeitsaufträge aus dem Skript stehen in jeder Etappe, die ausführlichen Antworten im Reiter Lernkarten.</p>
+      <div class="facts">
+        <div class="fact"><b>100 Min.</b><small>Bearbeitungszeit laut Übungsklausur</small></div>
+        <div class="fact"><b>4</b><small>Aufgaben, je ein Studienbrief</small></div>
+        <div class="fact"><b>50</b><small>Punkte zum Bestehen (4,0)</small></div>
+        <div class="fact"><b>ca. 27 Std.</b><small>geschätzter Lernaufwand</small></div>
+      </div>
+    </div>
+
+    <div class="exam">
+      <h2>Klausurformat laut Übungsklausur</h2>
+      <table>
+        <thead><tr><th>Aufg.</th><th>Studienbrief</th><th>Punkte</th><th>Typische Aufgabenart</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>SB 1 Einführung in Public Health</td><td>31</td><td>Prävalenz in der Übungsklausur als Rechnung (entfällt laut dir), drei Präventionsarten mit Beispiel (9), Maßnahme im Setting mit drei Good-Practice-Kriterien (19)</td></tr>
+          <tr><td>2</td><td>SB 2 Pathologie / Behinderung</td><td>8</td><td>Inklusion als Schlüssel zur Teilhabe, Abgrenzung zur Integration</td></tr>
+          <tr><td>3</td><td>SB 3 Prävention, Risiken</td><td>35</td><td>Drei Einflüsse sozialer Ungleichheit (12), Abbildung Adler und Stewart erklären (7), Risiko und Prävention je Lebensphase (16)</td></tr>
+          <tr><td>4</td><td>SB 4 Gesundheitsbildung</td><td>26</td><td>Erziehung gegen Bildung (5), Beispiele (6), „health education“ beurteilen (5), Rubikon oder Bandura am Beispiel (10)</td></tr>
+        </tbody>
+      </table>
+      <p>Notenschlüssel: 1,0 ab 95 Punkten, danach Schritte von 5 Punkten (2,0 ab 80, 3,0 ab 65). Die Hinweise zur Korrektur verlangen ganze Sätze und logische Argumentation. Art und Gewichtung der echten Klausur können abweichen, und alle Stoffgebiete der Studienbriefe können geprüft werden.</p>
+    </div>
+
+    <div id="etappen"></div>
+
+    <section class="et" id="abschluss" aria-labelledby="ab-h">
+      <header><div class="num" aria-hidden="true">✓</div><div><h2 id="ab-h">Abschluss: Probeklausur</h2><div class="meta"><span class="pill">ca. 2 Std. plus Nacharbeit</span></div></div></header>
+      <ol>
+        <li>Unter Prüfungsbedingungen schreiben: 100 Minuten, ganze Sätze. Richtwert etwa eine Minute je Punkt: Aufgabe 3 ca. 35 Min., Aufgabe 1 ca. 31 Min., Aufgabe 4 ca. 26 Min., Aufgabe 2 ca. 8 Min.</li>
+        <li>Erst danach mit den Lösungshinweisen vergleichen und die Punkte je Teilaufgabe eintragen.</li>
+        <li>Die Teilaufgabe mit den meisten verlorenen Punkten in der passenden Etappe neu bearbeiten.</li>
+        <li>Zweiter Durchgang: Antworten zu 1.3, 3.2 und 4.2 mit neuen Beispielen schreiben. Die Musterlösungen sind nur Orientierung; andere zutreffende Beispiele werden gewertet.</li>
+      </ol>
+      <footer>Quellen: hochgeladene Materialien (Übungsklausur, Skript Erdel, Studienbriefe 1–5). Die Studienbriefe 1–4 sind an den Stellen, auf die die Übungsklausur verweist, vollständig ausgewertet; übrige Kapitel über Gliederung, Zusammenfassungen und Lösungen. Bei Abweichungen zwischen Skript und Studienbriefen die genutzte Quelle nennen.</footer>
+    </section>
+  </main>
+</div>
+
+
+<div class="deckwrap" id="view-karten">
+  <div class="dmeta"><span id="dpos"></span><span id="dknown"></span></div>
+  <div class="flip" id="flip">
+    <div class="flipin" id="flipin" role="button" tabindex="0" aria-label="Karte umdrehen">
+      <div class="face fr"><div class="tags" id="ftags"></div><div class="qq" id="fq"></div><div class="hint">Klick oder Leertaste dreht die Karte um</div></div>
+      <div class="face bk"><div class="tags" id="btags"></div><div class="aa" id="fa"></div><div class="hint">Klick dreht zurück</div></div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="btn" id="prev" type="button">Zurück</button>
+    <button class="btn pri" id="turn" type="button">Umdrehen</button>
+    <button class="btn" id="next" type="button">Weiter</button>
+    <span class="spacer"></span>
+    <button class="btn no" id="again" type="button">Nochmal üben</button>
+    <button class="btn ok" id="gotit" type="button">Gewusst</button>
+    <button class="btn" id="shuffle" type="button">Mischen</button>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+  <p class="dintro">Beantworte die Frage zuerst laut oder schriftlich in ganzen Sätzen, dreh die Karte dann um und vergleiche. Karten mit der Markierung Skript-Frage stehen als Frage oder Arbeitsauftrag auf den Folien deines Skripts.</p>
+</div>
+
+<script>
+var ETAPPEN = [
+ {id:1, t:"Public Health und Gesundheitsbegriff", z:"3 Std.", p:"Basis für alle Aufgaben", src:"SB 1 Kap. 1, Skript",
+  start:"Was unterscheidet Public Health von individueller Pflege oder Medizin? Schreibe drei Sätze, bevor du liest.",
+  html:
+  "<ul>"+
+  "<li><b>Public Health</b> (Franzkowiak, Skript): soziale, politische und organisatorische Anstrengungen zur Verbesserung der Gesundheit von Gruppen oder Bevölkerungen. Drei Merkmale: Anwendungsbezug, Bevölkerungsbezug, Multi-/Interdisziplinarität.</li>"+
+  "<li><b>Vier Phasen</b> (Ashton und Seymour): 1. Hygiene und sanitäre Reformen (ca. 1830–1850, John Snow und die Cholera-Pumpe 1854), 2. Bakteriologie, individuenzentriert (ab ca. 1870, Virchow, Koch, Pettenkofer), 3. Sozialmedizin und therapeutische Ära (ca. 1900 bis 1950er, WHO 1948), 4. New Public Health (Ottawa-Charta 1986).</li>"+
+  "<li><b>WHO-Definition 1948:</b> vollständiges körperliches, psychisches und soziales Wohlbefinden, nicht nur Freisein von Krankheit. Daraus folgt das bio-psycho-soziale Modell.</li>"+
+  "<li><b>Kontinuum:</b> Gesundheit und Krankheit sind Pole, die Lage verschiebt sich im Zeitverlauf.</li>"+
+  "<li><b>Salutogenese</b> (Antonovsky) fragt, was gesund hält. Kohärenzsinn: Verstehbarkeit, Handhabbarkeit, Bedeutsamkeit (nach Antonovsky der wichtigste Teil).</li>"+
+  "<li><b>Laienkonzepte</b> (sechs): Vakuum, funktionale Fitness, Reservoir, Selbstzwang, Gleichgewicht, Loslassen. Sie umfassen körperliche, psychische und soziale Aspekte.</li>"+
+  "<li><b>Systemisches Anforderungs-Ressourcen-Modell</b> (Becker): beruht auf Epsteins Persönlichkeitstheorie und Banduras sozial-kognitiver Lerntheorie.</li></ul>",
+  pruefe:"Erkläre den Kohärenzsinn an einem Beispiel aus deinem Alltag. Warum ist ein Kontinuum nützlicher als die Frage „gesund oder krank“?"},
+
+ {id:2, t:"Epidemiologie: Begriffe und Studientypen", z:"2 Std.", p:"Begriffswissen, keine Rechnung", src:"SB 1 Kap. 3.1, Skript",
+  start:"Was sagt die Prävalenz aus, und was die Inzidenz? Formuliere beides in einem Satz.",
+  html:
+  "<p>Rechenaufgaben sind nicht gefragt. Du musst die Maße erklären, voneinander abgrenzen und ein Ergebnis deuten können.</p>"+
+  "<div class='tbl'><table><thead><tr><th>Maß</th><th>Bedeutung</th><th>Merksatz</th></tr></thead><tbody>"+
+  "<tr><td>Prävalenz</td><td>Anteil der Erkrankten in einer Population</td><td>Punktprävalenz zu einem Zeitpunkt, Periodenprävalenz in einem Zeitraum (z. B. Lebenszeit)</td></tr>"+
+  "<tr><td>Inzidenz</td><td>Neuerkrankungen in einem Zeitraum</td><td>Kumulative Inzidenz = Wahrscheinlichkeit zu erkranken; Inzidenzrate berücksichtigt die Beobachtungszeit</td></tr>"+
+  "<tr><td>Mortalität</td><td>Sterbefälle bezogen auf die Bevölkerung</td><td>bezogen auf alle</td></tr>"+
+  "<tr><td>Letalität</td><td>Anteil der Erkrankten, die an der Krankheit sterben</td><td>Wie tödlich ist die Krankheit?</td></tr>"+
+  "<tr><td>Relatives Risiko</td><td>Risiko der Exponierten im Vergleich zu Nicht-Exponierten</td><td>Wert 2 heißt doppeltes Risiko</td></tr>"+
+  "<tr><td>Attributables Risiko</td><td>Anteil der Fälle, der auf die Exposition zurückgeht</td><td>Wie viel ließe sich vermeiden?</td></tr>"+
+  "<tr><td>Odds Ratio</td><td>Chancenverhältnis, typisch für Fall-Kontroll-Studien</td><td>1 = kein Unterschied, über 1 = Exposition macht das Ereignis wahrscheinlicher</td></tr>"+
+  "</tbody></table></div>"+
+  "<h3>Studientypen</h3><ul>"+
+  "<li><b>Kohortenstudie:</b> Gruppen mit und ohne Exposition werden beobachtet, prospektiv oder retrospektiv; liefert Inzidenz und relatives Risiko.</li>"+
+  "<li><b>Fall-Kontroll-Studie:</b> Erkrankte werden mit Gesunden verglichen, meist retrospektiv; liefert die Odds Ratio.</li>"+
+  "<li><b>Quasi-experimentelle Studie:</b> Kontrollgruppe ohne Zufallszuteilung, typisch für Schul- und Betriebsprojekte.</li>"+
+  "<li><b>RCT:</b> Zufallszuteilung, Verblindung. Begriffe: Bias, Signifikanz, Power, Evidenz.</li></ul>",
+  pruefe:"Erkläre Prävalenz und Inzidenz an einer Krankheit deiner Wahl und nenne, wann du welche Studienart wählen würdest."},
+
+ {id:3, t:"Prävention, Gesundheitsförderung, Setting", z:"4 Std.", p:"Aufgabe 1.2 und 1.3 (28 Punkte)", src:"SB 1 Kap. 3.3, Skript",
+  start:"Worin unterscheiden sich Prävention und Gesundheitsförderung? (Prävention verhindert Krankheit, Gesundheitsförderung stärkt Ressourcen und verschiebt im Kontinuum Richtung Gesundheit.)",
+  html:
+  "<h3>Aufgabe 1.2: drei Präventionsarten (9 Punkte)</h3>"+
+  "<div class='tbl'><table><thead><tr><th>Art</th><th>Ziel</th><th>Beispiel</th></tr></thead><tbody>"+
+  "<tr><td>Primärprävention</td><td>Krankheitsursachen beim Gesunden vermeiden</td><td>Masernimpfung</td></tr>"+
+  "<tr><td>Sekundärprävention</td><td>Risikofaktoren im Frühstadium erkennen und korrigieren</td><td>Hautkrebs-Screening</td></tr>"+
+  "<tr><td>Tertiärprävention</td><td>bei Erkrankung stabilisieren, Folgen verhindern</td><td>Diabetesberatung</td></tr>"+
+  "</tbody></table></div>"+
+  "<p>Je Art 1 Punkt für die Nennung und 2 Punkte für das Beispiel. Zusätzlich: <b>Verhältnisprävention</b> (Lebens- und Arbeitsbedingungen, z. B. Verkehrsberuhigung) und <b>Verhaltensprävention</b> (individuelles Verhalten, z. B. Aufklärung, Bonusprogramme).</p>"+
+  "<h3>Ottawa-Charta 1986</h3><ul>"+
+  "<li>Fünf Handlungsstrategien: gesundheitsfördernde Gesamtpolitik, gesundheitsfördernde Lebenswelten, Unterstützung von Gemeinschaftsaktionen, persönliche Kompetenzen entwickeln, Gesundheitsdienste neu orientieren.</li>"+
+  "<li>Drei Handlungskompetenzen: Interessen vertreten, befähigen und ermöglichen, vermitteln und vernetzen.</li>"+
+  "<li>Ursprung des Setting-Ansatzes: Gesundheit entsteht dort, wo Menschen spielen, lernen, arbeiten und lieben. Präventionsgesetz 2015 folgt diesem Ansatz.</li></ul>"+
+  "<h3>Good-Practice-Kriterien (Tabelle 3.5)</h3>"+
+  "<div class='tbl'><table><thead><tr><th>Konzeption</th><th>Zielgruppenbezug</th><th>Setting-Ansatz</th></tr></thead><tbody>"+
+  "<tr><td>Multiplikatoren-Konzept</td><td>Nachhaltigkeit</td><td>Niedrigschwellige Arbeitsweise</td></tr>"+
+  "<tr><td>Partizipation</td><td>Empowerment</td><td>Integriertes Handlungskonzept / Vernetzung</td></tr>"+
+  "<tr><td>Qualitätsmanagement</td><td>Dokumentation / Evaluation</td><td>Kosten-Wirksamkeits-Verhältnis</td></tr>"+
+  "</tbody></table></div>"+
+  "<div class='schema'><b>Antwortschema Aufgabe 1.3 (19 Punkte)</b><ol>"+
+  "<li>Setting nennen (Schule, Betrieb, Kita, Wohnumfeld).</li>"+
+  "<li>Maßnahme in 3 bis 5 Sätzen skizzieren (10 Punkte).</li>"+
+  "<li>Je ein Kriterium aus jeder Spalte ausdrücklich benennen und an der Maßnahme begründen (je 3 Punkte).</li></ol>"+
+  "Die Musterlösung nutzt „Gesunder Park“ in der Schule mit Partizipation, Empowerment und Vernetzung. Schreibe dein eigenes Beispiel aus einem Setting deines Berufsfelds.</div>"+
+  "<p>Zusätzlich: Infektionsschutz (IfSG, RKI zuständig; Infektionskette aus Quelle, Übertragungsfaktoren und Übertragungswegen), Impfungen als Primärprävention, Herdeneffekt.</p>",
+  pruefe:"Schreibe Aufgabe 1.2 und 1.3 vollständig in ganzen Sätzen mit einem Setting, das nicht Schule ist."},
+
+ {id:4, t:"Soziale Ungleichheit und Lebensverlauf", z:"6 Std.", p:"Aufgabe 3 (35 Punkte)", src:"SB 3, SB 1 Kap. 1.4, Skript",
+  start:"Warum hat ein Kind aus einer armen Familie im Schnitt eine kürzere Lebenserwartung? Notiere zwei Wirkwege, bevor du liest.",
+  html:
+  "<h3>4a) Einflüsse sozialer Ungleichheit (Aufgabe 3.1, 12 Punkte)</h3>"+
+  "<p>Drei Nennungen je 1 Punkt, drei Beispiele je 3 Punkte. Lerne zu jedem Einfluss ein belegtes Beispiel:</p>"+
+  "<div class='tbl'><table><thead><tr><th>Einfluss</th><th>Beispiel aus den Quellen</th></tr></thead><tbody>"+
+  "<tr><td>Einkommen</td><td>MONICA-Studie: Herzinfarkt senkt die Lebenserwartung niedrig verdienender Frauen um 11 Jahre, hochverdienender um 3,8 Jahre. Deutschland: ca. 10 Jahre Unterschied zwischen oberem und unterem Einkommensfünftel bei Männern (SB 1).</td></tr>"+
+  "<tr><td>Ethnischer Hintergrund</td><td>USA: schwarze und hispanische Erwachsene haben häufiger Diabetes und Bluthochdruck als weiße.</td></tr>"+
+  "<tr><td>Gender</td><td>Frauen leben im Schnitt länger; bei Herzinfarkt werden Frauen eher fehldiagnostiziert.</td></tr>"+
+  "<tr><td>Bildung</td><td>Höherer Abschluss geht mit höherer Lebenserwartung einher, bei Männern stärker als bei Frauen.</td></tr>"+
+  "<tr><td>Beruflicher Status</td><td>Niedrigerer Status: vier- bis fünffach höheres Sterberisiko (AOK-Mettmann-Daten).</td></tr>"+
+  "<tr><td>Lebensstil</td><td>Rauchen, Alkohol, Bewegungsmangel treten bei niedrigem Sozialstatus häufiger auf.</td></tr>"+
+  "<tr><td>Lebensort</td><td>Kindersterblichkeit bis 5 Jahre: Sierra Leone 316 je 1.000 Geburten, Island 3.</td></tr>"+
+  "</tbody></table></div>"+
+  "<p>Begriffe: sozialer Gradient von Gesundheit, Black Report, Social Epidemiology, kulturelles Kapital.</p>"+
+  "<h3>4b) Lebensverlauf und Abbildung Adler und Stewart (Aufgabe 3.2, 23 Punkte)</h3><ul>"+
+  "<li><b>Life-Course-Epidemiologie:</b> biologische, psychologische und soziale Faktoren wirken kumulativ. Vier Modelle (Kuh und Ben-Shlomo): Akkumulation unabhängiger Risiken (a), Risikocluster (b), Pathway-Kette (c), nur das letzte Glied wirkt (d). Die Abbildung überlagert b und d.</li>"+
+  "<li><b>Abbildung erklären (7 Punkte):</b> vier Lebensphasen, jede wirkt auf die nächste. Geburt und Kindheit (Ressourcen der Eltern, Gesundheit des Kindes), Bildung und Gesundheit des Heranwachsenden, Beschäftigung und Gesundheit im Erwachsenenalter, Rente und Gesundheit im Alter.</li>"+
+  "<li><b>Je Phase ein Risiko und eine Prävention</b> (je 2 Punkte).</li></ul>"+
+  "<div class='tbl'><table><thead><tr><th>Phase</th><th>Risiko (Musterlösung)</th><th>Prävention</th></tr></thead><tbody>"+
+  "<tr><td>Schwangerschaft</td><td>Suchtmittel: Fehl-, Früh-, Totgeburt, Untergewicht, plötzlicher Kindstod</td><td>Rauchentwöhnung möglichst vor der Schwangerschaft</td></tr>"+
+  "<tr><td>Adoleszenz</td><td>Sexuelles Risikoverhalten: STI, ungewollte Schwangerschaft</td><td>Verhütungskampagnen</td></tr>"+
+  "<tr><td>Erwachsenenalter</td><td>Diabetes Typ 2, Bluthochdruck, Arteriosklerose</td><td>Ausgewogene Ernährung, Bewegung</td></tr>"+
+  "<tr><td>Alter</td><td>Herzrhythmusstörungen (ca. 5 % der über 65-Jährigen), Schlaganfallrisiko</td><td>Vorsorgeuntersuchung, ggf. Medikation</td></tr>"+
+  "</tbody></table></div>"+
+  "<ul><li><b>Weitere Risiken zum Variieren:</b> Schwangerschaft: pränataler Stress, Fehlernährung, fetales Alkoholsyndrom. Frühe Kindheit: belastende Kindheitserfahrungen (ACE), fehlende Bindung. Adoleszenz: Hirnumbau mit mehr Risikoverhalten (Rauchen, Alkohol, Drogen, Verletzungen, Übergewicht). Erwachsene: Übergewicht, Suchtmittel, Bewegungsmangel.</li>"+
+  "<li><b>Kritische Phase:</b> Belastung zu festem Zeitpunkt hat spätere Folgen (fetale Programmierung, Barker). <b>Sensible Phase:</b> Einwirkung ist im Zeitfenster besonders stark (Spracherwerb im 2. Lebensjahr).</li>"+
+  "<li>Weitere Begriffe: Epigenetik, historische Zeit und „linked lives“ (Elder), Krankheitslast und DALY (YLL plus YLD). Zusatz aus SB 3 Kap. 4: Lebenswelt und Arbeitswelt, Verhältnis- und Verhaltensprävention kombinieren (betriebliches Gesundheitsmanagement).</li></ul>",
+  pruefe:"Zeichne die Abbildung aus dem Kopf und beschrifte die Pfeile. Erkläre kritische und sensible Phase an je einem eigenen Beispiel."},
+
+ {id:5, t:"Behinderung, ICF, Inklusion", z:"3 Std.", p:"Aufgabe 2 (8 Punkte) plus Breite", src:"SB 2, Skript",
+  start:"Ein Kind mit Sehbeeinträchtigung bekommt in Land A eine Brille, in Land B nicht. Wer ist „behindert“? (ICF: Behinderung entsteht aus der negativen Wechselwirkung von Gesundheitsproblem und Umwelt.)",
+  html:
+  "<ul>"+
+  "<li><b>Modelle:</b> medizinisches Modell (Behinderung als persönliches Merkmal, Sondereinrichtungen), soziales Modell („behindert werden“ durch Barrieren), biopsychosoziales Modell der ICF (vereint beides, ressourcenorientiert).</li>"+
+  "<li><b>ICD</b> klassifiziert Krankheiten, die <b>ICF</b> Funktionsfähigkeit, Aktivitäten, Teilhabe, Umwelt- und personbezogene Faktoren. Beide ergänzen sich.</li>"+
+  "<li><b>SGB IX § 2:</b> Beeinträchtigung in Wechselwirkung mit Barrieren, mit hoher Wahrscheinlichkeit länger als sechs Monate. Grad der Behinderung 20 bis 100, ab 50 schwerbehindert.</li>"+
+  "<li><b>UN-BRK:</b> 2006 verabschiedet, 2009 von Deutschland ratifiziert, 50 Artikel. Schlüsselbegriffe: Inklusion, Würde, Selbstbestimmung, Chancengleichheit, Barrierefreiheit, Disability Mainstreaming.</li></ul>"+
+  "<div class='schema'><b>Antwortschema Aufgabe 2 (8 Punkte)</b><ol>"+
+  "<li>Inklusion geht von einer heterogenen Gesellschaft aus, nicht von zwei Gruppen.</li>"+
+  "<li>Deshalb muss sich die Gesellschaft anpassen (Barrieren abbauen), nicht der Mensch.</li>"+
+  "<li>Integration gliedert zuvor Ausgegrenzte in ein bestehendes System ein und verlangt Anpassung (Zwei-Gruppen-Theorie).</li>"+
+  "<li>Inklusion ist Schlüssel zur Teilhabe und Leitbild für die ganze Gesellschaft, da sie alle Dimensionen von Heterogenität umfasst (Geschlecht, Herkunft, Alter).</li></ol>"+
+  "Ein kurzes Fallbeispiel macht den Unterschied konkret, etwa eine Regelschule, die sich verändert, statt Sonderbeschulung.</div>"+
+  "<h3>Breite (kurz lernen)</h3><ul>"+
+  "<li>Chronische Erkrankungen: häufigste Todesursache, Multimorbidität, Disease-Management-Programme.</li>"+
+  "<li>Infektionskrankheiten: Zugang zu sauberem Wasser, Impfen, Hygiene.</li>"+
+  "<li>Psychische Störungen: Vulnerabilitäts-Stress-Coping-Modell, Stigmatisierung.</li>"+
+  "<li>Berufskrankheiten: Rechtsbegriff, BK-Liste, Anerkennung durch den Unfallversicherungsträger.</li></ul>",
+  pruefe:"Beantworte Aufgabe 2 in 6 bis 8 Sätzen mit einem eigenen Fallbeispiel."},
+
+ {id:6, t:"Gesundheitsbildung und Verhaltensmodelle", z:"5 Std.", p:"Aufgabe 4 (26 Punkte)", src:"SB 4, Skript",
+  start:"Wann änderst du ein Gesundheitsverhalten, weil dir jemand etwas beibringt, und wann aus eigenem Antrieb?",
+  html:
+  "<ul>"+
+  "<li><b>Gesundheitserziehung:</b> Beeinflussung gesundheitsrelevanten Verhaltens durch einen Edukator (Eltern, Lehrkraft); Wissen und Einstellungen werden strukturiert, oft in Gruppen. Beispiel: gemeinsames Kochen in Kita oder Schule.</li>"+
+  "<li><b>Gesundheitsbildung:</b> Handeln aus eigenem Antrieb, Selbstbildung, selbstbestimmtes Gesundheitshandeln. Beispiel: freiwillige Fortbildung zu einem Gesundheitsthema.</li>"+
+  "<li><b>Health education</b> fasst beides zusammen. Beurteilung (5 Punkte): sinnvoll, weil sich Programme überschneiden und beide die Gesundheitskompetenz steigern wollen; Gegenargument: der Unterschied zwischen Fremd- und Selbststeuerung geht verloren. Beziehe Stellung und begründe.</li>"+
+  "<li><b>Gesundheitskompetenz</b> hat drei Formen: funktional (lesen, verstehen), interaktiv (Informationen beschaffen, austauschen), kritisch (prüfen und nutzen).</li>"+
+  "<li>Zahlen laut SB 4: über die Hälfte mit eingeschränkter Gesundheitskompetenz; niedriger Sozialstatus 78 %, geringe Bildung 62 %, Migrationshintergrund 71 %. Das Skript nennt abweichende Zahlen: Quelle angeben.</li>"+
+  "<li><b>Nationaler Aktionsplan:</b> 15 Empfehlungen. 1–5 Lebenswelten (Bildungssystem, Arbeitsplatz, Konsum und Ernährung, Medien, Kommunen), 6–10 Gesundheitssystem, 11–14 chronische Erkrankung, 15 Forschung.</li></ul>"+
+  "<h3>Aufgabe 4.2 (10 Punkte): ein Modell wählen, mit eigenem Beispiel</h3>"+
+  "<div class='tbl'><table><thead><tr><th>Rubikon-Modell (Heckhausen)</th><th>Lernen am Modell (Bandura)</th></tr></thead><tbody>"+
+  "<tr><td>1. Entscheidungsphase: Abwägen, Motivation, Schritt über den Rubikon</td><td>Aneignungsphase: Aufmerksamkeits- und Gedächtnisprozesse</td></tr>"+
+  "<tr><td>2. Planungsphase: Volition beginnt, Wie erreiche ich das Ziel?</td><td>Ausführungsphase: motorische Reproduktion und Motivation, gesteuert über Selbstwirksamkeitserwartung</td></tr>"+
+  "<tr><td>3. Handlungsphase: Durchführung</td><td>Vier Effekte: auslösend, modellierend, enthemmend, hemmend</td></tr>"+
+  "<tr><td>4. Bewertungsphase: Ergebnis bewerten, neue Ziele</td><td></td></tr>"+
+  "</tbody></table></div>"+
+  "<p>Schema: Ziel nennen, die Phasen der Reihe nach am selben Beispiel durchgehen, am Ende die Rückkopplung (Bewertung motiviert weiter bzw. Erfolg dient als Motivator).</p>"+
+  "<p>Weitere Themen: Familie als Ort der Primärsozialisation (Beobachtungslernen), Digital Health und E-Health (Chancen: Apps, Wearables; Risiken: Datenschutz, unklare Qualität), verlässliche Quellen (IQWiG gesundheitsinformation.de, Nationale Versorgungsleitlinien), Impfen und Herdeneffekt.</p>",
+  pruefe:"Beantworte Aufgabe 4.2 einmal mit Rubikon und einmal mit Bandura, jeweils mit anderem Beispiel."},
+
+ {id:7, t:"Institutionen, WHO, Gesundheitspolitik", z:"2 Std.", p:"mögliche Zusatzfragen", src:"SB 1 Kap. 4, SB 5, Skript",
+  start:"Welche Institution ist für welche Aufgabe zuständig: Impfstoffzulassung, Gesundheitsberichterstattung, evidenzbasierte Gesundheitsinformation?",
+  html:
+  "<p>In der Übungsklausur kam dieser Stoff nicht vor, die Hochschule schließt ihn aber nicht aus.</p>"+
+  "<div class='tbl'><table><thead><tr><th>Institution</th><th>Kern</th></tr></thead><tbody>"+
+  "<tr><td>G-BA</td><td>Gemeinsamer Bundesausschuss, 13 stimmberechtigte Mitglieder, Beschlüsse und Richtlinien in der gesetzlichen Krankenversicherung</td></tr>"+
+  "<tr><td>BfArM</td><td>Arzneimittel und Medizinprodukte, Risikobewertung</td></tr>"+
+  "<tr><td>IQWiG</td><td>evidenzbasierte Bewertungen (§ 139 SGB V), Portal gesundheitsinformation.de</td></tr>"+
+  "<tr><td>Paul-Ehrlich-Institut</td><td>Impfstoffe und biomedizinische Arzneimittel</td></tr>"+
+  "<tr><td>RKI</td><td>nationales Public-Health-Institut, Infektionsschutz (IfSG), Gesundheitsberichterstattung</td></tr>"+
+  "<tr><td>BZgA</td><td>Prävention und Gesundheitsförderung, Kooperationsverbund Gesundheitliche Chancengleichheit</td></tr>"+
+  "<tr><td>ECDC</td><td>EU-Agentur gegen Infektionskrankheiten, Sitz Solna (Schweden)</td></tr>"+
+  "<tr><td>EMA</td><td>Europäische Arzneimittel-Agentur, seit 2019 Amsterdam (zuvor London)</td></tr>"+
+  "<tr><td>WHO</td><td>Sonderorganisation der UNO, gegründet 1948, Sitz Genf</td></tr>"+
+  "</tbody></table></div><ul>"+
+  "<li><b>Primary Health Care (Alma-Ata):</b> Basisversorgung auf Gemeindeebene, lebensweltnah, mit Beteiligung der Bevölkerung; Gesundheit als Menschenrecht; Integration in andere Politikfelder (Health in all Policies).</li>"+
+  "<li><b>EU:</b> Vertrag von Lissabon verpflichtet zu hohem Gesundheitsschutzniveau; die EU ergänzt die Politik der Mitgliedstaaten.</li>"+
+  "<li><b>Gesundheitsberichterstattung:</b> RKI mit Statistischem Bundesamt auf Bundesebene, Gesundheitsministerien in den Ländern, Krankenkassen mit eigenen Berichten.</li>"+
+  "<li><b>SB 5 (Transfer):</b> je zwei Pro- und Contra-Argumente üben, z. B. zur Zuckersteuer oder zu Pandemiemaßnahmen; Themen: soziale Ungleichheit und Infektionsrisiko, Gesundheitsverhalten, Versorgung chronisch Kranker.</li></ul>",
+  pruefe:"Ordne neun Institutionen aus dem Gedächtnis einer Aufgabe zu und prüfe mit der Tabelle."}
+];
+
+var STEPS = ["Vorwissen aufschreiben (Startfrage beantworten)","Kerninhalt lesen","In eigenen Worten erklären","Klausuraufgabe in ganzen Sätzen beantworten","Mit der Musterlösung vergleichen"];
+
+var KARTEN = [
+// ---------- Etappe 1 ----------
+{e:1,s:"Skript",sk:1,q:"Was macht Public Health aus? Wie lautet die Definition nach Franzkowiak (2015)?",
+ a:"<p>Public Health umfasst die Gesamtheit aller <b>sozialen, politischen und organisatorischen Anstrengungen</b>, die darauf zielen, die gesundheitliche Lage zu verbessern, Erkrankungs- und Sterbewahrscheinlichkeiten zu vermindern und die Lebenserwartung von <b>Gruppen oder ganzen Bevölkerungen</b> zu steigern.</p><p>Wichtig ist der Blick auf die Bevölkerung statt auf die einzelne Person. Pflege und Soziale Arbeit betreuen vor allem Einzelne oder Familien, Public Health fragt, wie sich Gesundheit in der Gesamtheit verteilt und wie man sie über Politik, Organisation und Strukturen verbessert.</p>"},
+{e:1,s:"Skript",sk:1,q:"Nenne und erkläre die drei wesentlichen Charakteristika von Public Health.",
+ a:"<ul><li><b>Anwendungsbezug:</b> Wissenschaftliche Erkenntnisse müssen für die Praxis nutzbar sein. Dazu gehört die Frage, ob eine Intervention angemessen ist und welche Folgen sie haben kann.</li><li><b>Bevölkerungsbezug:</b> Es geht um die Gesundheit der Bevölkerung bzw. von Bevölkerungsgruppen, mit engem Bezug zu Politik, Gesundheitssystemen und -organisationen. Gesundheit ist eine Gemeinschaftsaufgabe.</li><li><b>Multi-/Interdisziplinarität:</b> Viele Disziplinen (z. B. Medizin, Sozialwissenschaften, Epidemiologie, Politikwissenschaft) beteiligen sich gleichberechtigt und nutzen unterschiedliche Methoden.</li></ul>"},
+{e:1,s:"Skript",sk:1,q:"Wie definiert die WHO Gesundheit, und welche zwei Punkte werden im Skript besonders hervorgehoben?",
+ a:"<p>Gesundheit ist ein Zustand des <b>vollständigen körperlichen, geistigen und sozialen Wohlergehens</b> und nicht nur das Fehlen von Krankheit oder Gebrechen. Der bestmögliche Gesundheitszustand ist ein Grundrecht jedes Menschen, unabhängig von Rasse, Religion, politischer Anschauung sowie wirtschaftlicher oder sozialer Stellung.</p><p>Hervorgehoben wird:</p><ul><li>Gesundheit ist ein <b>Grundrecht</b>. Jedem Menschen müsste der Zugang zu einer gesundheitlichen Grundversorgung ermöglicht werden. Weltweit bestehen hier aber deutliche Unterschiede.</li><li>Gesundheit ist ein <b>aktiver Prozess</b>, der von vielen Faktoren beeinflusst wird. Wir können sie positiv wie negativ beeinflussen.</li></ul>"},
+{e:1,s:"Skript",sk:1,q:"Was versteht man unter sozialer bzw. gesundheitlicher Ungleichheit, und welche Merkmale hat sie?",
+ a:"<p>Nach Lampert et al. (2018) beschreibt der Begriff <b>soziale Unterschiede im Gesundheitszustand, im Gesundheitsverhalten und in der Gesundheitsversorgung</b> der Bevölkerung.</p><p>Merkmale (Geyer, 2016):</p><ul><li>Sie treten über die <b>gesamte Lebensspanne</b> auf, die jeweils auftretenden Erkrankungen verändern sich aber.</li><li>Sie zeigen sich an fast allen körperlichen und psychischen Erkrankungen.</li><li>Sie treten in allen Ländern auf.</li><li>Sie verstärken sich in Krisen- und Umbruchzeiten.</li></ul>"},
+{e:1,s:"Skript",sk:1,q:"Nenne Beispiele für Unterschiede in der Mortalität in Deutschland.",
+ a:"<ul><li>Die mittlere Lebenserwartung des untersten Einkommensquintils liegt bei <b>Männern 8,6 Jahre</b> und bei <b>Frauen etwa 4,4 Jahre</b> unter der des obersten Quintils.</li><li>Bei der Lebenserwartung ab dem 65. Lebensjahr beträgt die Differenz <b>3,7 Jahre bei Frauen und 6,6 Jahre bei Männern</b>.</li><li><b>Erwerbslose</b> haben im Vergleich zur Gesamtbevölkerung ein um <b>63 % höheres Mortalitätsrisiko</b>.</li></ul><p>Quelle: Geyer, 2016. Merke: Der Unterschied ist bei Männern deutlich größer als bei Frauen.</p>"},
+{e:1,s:"Skript",sk:1,q:"Nenne Beispiele für Unterschiede in der Morbidität in Deutschland.",
+ a:"<ul><li>Je niedriger der soziale Status, desto größer der Anteil der <b>Raucher</b>, derjenigen, die sich <b>ungesund ernähren</b> und <b>körperlich inaktiv</b> sind.</li><li>Die Lebenszeitprävalenz der <b>koronaren Herzkrankheit</b> beträgt in hohen sozialen Statusgruppen knapp 7 %, in niedrigen fast 14 %, also etwa das Doppelte.</li><li>Ähnliche Muster zeigen sich bei Diabetes mellitus, Adipositas, Depressionen und Krebserkrankungen.</li></ul>"},
+{e:1,s:"Skript",sk:1,q:"Arbeitsauftrag: Nenne zwei Beispiele, an denen der Zusammenhang zwischen sozialer Ungleichheit und Gesundheit deutlich wird.",
+ a:"<p>Mögliche Antwort in ganzen Sätzen:</p><p><b>Beispiel 1, Lebenserwartung und Einkommen:</b> In Deutschland lebt das unterste Einkommensquintil bei Männern im Mittel 8,6 Jahre kürzer als das oberste. Menschen mit geringem Einkommen haben weniger Mittel für gesunde Ernährung, Wohnen und Freizeit und sind häufiger belastenden Arbeits- und Lebensbedingungen ausgesetzt.</p><p><b>Beispiel 2, Erwerbslosigkeit:</b> Erwerbslose haben ein um 63 % höheres Mortalitätsrisiko. Arbeitslosigkeit bedeutet weniger Einkommen, weniger soziale Teilhabe und mehr Stress, was Erkrankungen und riskantes Verhalten begünstigt.</p><p>Wichtig: Erst die Zahl nennen, dann den Wirkungsweg erklären, damit die Antwort über eine reine Nennung hinausgeht.</p>"},
+{e:1,s:"Skript",sk:0,q:"Was sind Determinanten von Gesundheit?",
+ a:"<p>Die Gesundheit eines Menschen hat mit vielen Dingen zu tun und wird durch viele verschiedene Faktoren beeinflusst. Dazu zählen individuelle Faktoren (Alter, Geschlecht, Erbanlagen, Verhalten), soziale Netzwerke, Lebens- und Arbeitsbedingungen sowie allgemeine sozioökonomische, kulturelle und Umweltbedingungen (Modell nach Klärner et al., 2019, im Skript als Abbildung).</p><p>Folge für die Praxis: Gesundheitsförderung setzt nicht nur beim Verhalten an, sondern auch bei den Verhältnissen, in denen Menschen leben.</p>"},
+{e:1,s:"SB 1",sk:0,q:"Was bedeuten Salutogenese und Kohärenzsinn, und warum ist Gesundheit ein Kontinuum?",
+ a:"<p><b>Kontinuum:</b> Gesundheit und Krankheit sind keine Gegensätze, sondern Pole einer Linie. Jeder Mensch befindet sich zu einem Zeitpunkt an einer Stelle dazwischen, und diese Stelle verändert sich.</p><p><b>Salutogenese (Antonovsky)</b> fragt nicht, was krank macht, sondern was Menschen gesund hält. Zentral ist der <b>Kohärenzsinn</b> mit drei Komponenten: <b>Verstehbarkeit</b> (die Welt ist erklärbar), <b>Handhabbarkeit</b> (ich habe Ressourcen, Anforderungen zu bewältigen) und <b>Bedeutsamkeit</b> (es lohnt sich, sich zu engagieren). Nach Antonovsky ist Bedeutsamkeit der wichtigste Teil.</p>"},
+{e:1,s:"SB 1",sk:0,q:"Beschreibe die vier Phasen der Geschichte von Public Health.",
+ a:"<ol><li><b>Hygiene und sanitäre Reformen</b> (ca. 1830 bis 1850): Cholera, Trinkwasser, Abwasser, John Snow und die Pumpe 1854.</li><li><b>Bakteriologie</b> (ab ca. 1870): Erreger werden entdeckt (Koch, Pettenkofer, Virchow), der Blick wird individuenzentriert.</li><li><b>Sozialmedizin und therapeutische Ära</b> (ca. 1900 bis 1950er): soziale Ursachen und medizinische Versorgung, Gründung der WHO 1948.</li><li><b>New Public Health</b> (ab 1980er): Gesundheitsförderung und Lebenswelten, Ottawa-Charta 1986.</li></ol>"},
+{e:1,s:"SB 1",sk:0,q:"Was ist das Systemische Anforderungs-Ressourcen-Modell (SAR)?",
+ a:"<p>Ein Modell von Becker (im Skript über Blümel, 2020 genannt), das Gesundheit als Ergebnis des Verhältnisses von <b>Anforderungen</b> (äußere und innere) und <b>Ressourcen</b> (äußere und innere) beschreibt. Gesundheit entsteht, wenn Anforderungen mit den vorhandenen Ressourcen bewältigt werden können. Es beruht auf der Persönlichkeitstheorie von Epstein und der sozial-kognitiven Lerntheorie von Bandura. Für die Praxis heißt das: Ressourcen stärken und Anforderungen verringern.</p>"},
+
+// ---------- Etappe 2 ----------
+{e:2,s:"Skript",sk:0,q:"Was untersucht die Epidemiologie?",
+ a:"<ul><li>Sie untersucht die <b>Verteilung von Krankheiten, Todesfällen und anderen gesundheitlichen Ereignissen</b> (Outcomes) sowie von Risiko- und Schutzfaktoren (Expositionen).</li><li>Sie beschreibt diese Verteilung.</li><li>Sie schließt aus Verteilungsmustern auf <b>mögliche Krankheitsursachen</b>.</li><li>Sie überlegt systematisch, welche <b>Verzerrungen</b> (Bias) es geben kann und ob beobachtete Zusammenhänge <b>kausal</b> sind.</li></ul>"},
+{e:2,s:"Skript",sk:0,q:"Was ist die Prävalenz, und welche Formen gibt es?",
+ a:"<p>Die Prävalenz gibt den <b>Anteil der Erkrankten</b> (oder der von einem Risikofaktor Betroffenen) in der Bevölkerung an. Daraus lässt sich die Wahrscheinlichkeit ableiten, dass eine Person zu einem definierten Zeitpunkt krank ist. Formel: Zahl der Erkrankten geteilt durch die Bevölkerung.</p><ul><li><b>Punktprävalenz:</b> zu einem bestimmten Zeitpunkt.</li><li><b>Periodenprävalenz:</b> innerhalb eines Zeitabschnitts, z. B. Jahres- oder Lebenszeitprävalenz.</li></ul>"},
+{e:2,s:"Skript",sk:0,q:"Worin unterscheiden sich kumulative Inzidenz und Inzidenzrate?",
+ a:"<p><b>Kumulative Inzidenz:</b> die Wahrscheinlichkeit, dass eine Person in einer definierten Zeitspanne neu an einer Erkrankung erkrankt. Bezugsgröße sind alle Personen, die zu Beginn des Zeitraums ein Erkrankungsrisiko haben (Neuerkrankungen geteilt durch Personen unter Risiko zu Beginn).</p><p><b>Inzidenzrate:</b> berücksichtigt zusätzlich, dass sich die Bevölkerung verändert (Geburten, Tod, Zu- und Wegzug). Bezugsgröße ist die mittlere Bevölkerung, z. B. zur Jahresmitte.</p><p>Hinweis: SB 1 nutzt für die Inzidenzrate Personenjahre. Gib in der Klausur an, welche Bezugsgröße du verwendest.</p>"},
+{e:2,s:"Skript",sk:0,q:"Was ist der Unterschied zwischen Mortalität und Letalität?",
+ a:"<p><b>Mortalität:</b> Sterbefälle in einem Zeitraum im Verhältnis zur gesamten (mittleren) Bevölkerung, meist je 100.000 Einwohner. Sie sagt, wie viele Menschen einer Bevölkerung sterben.</p><p><b>Letalität:</b> die Häufigkeit, mit der eine Krankheit tödlich verläuft, also Sterbefälle durch die Krankheit geteilt durch alle Erkrankten. Sie sagt, wie gefährlich die Krankheit für Erkrankte ist.</p>"},
+{e:2,s:"Skript",sk:0,q:"Was kennzeichnet eine Kohortenstudie, und wofür ist sie geeignet?",
+ a:"<p>Zwei oder mehr Gruppen, die unterschiedlichen Einflüssen ausgesetzt sind, werden über einen <b>längeren Zeitraum beobachtet</b>. Zu Beginn müssen alle in Bezug auf das Outcome (z. B. die Erkrankung) <b>frei</b> sein. Sie kann <b>prospektiv</b> (vorausschauend) oder <b>retrospektiv</b> (rückblickend) angelegt sein.</p><p>Sie hilft vor allem bei Fragen nach der <b>Häufigkeit</b> und den <b>Risikofaktoren</b> einer Krankheit. Sie liefert Inzidenzen und das relative Risiko.</p>"},
+{e:2,s:"Skript",sk:0,q:"Was kennzeichnet eine Fall-Kontroll-Studie?",
+ a:"<p>Erkrankte Menschen (<b>Fälle</b>) werden mit Personen verglichen, die die Erkrankung nicht haben (<b>Kontrollen</b>), ihnen aber ansonsten möglichst ähnlich sind, z. B. in Geschlecht und Alter. Beide Gruppen werden befragt oder ihre Krankenakten analysiert, um Einflüsse zu finden, die als Risikofaktoren infrage kommen. Deshalb sind sie meist <b>retrospektiv</b>. Das typische Maß ist die <b>Odds Ratio</b>.</p>"},
+{e:2,s:"SB 1",sk:0,q:"Was unterscheidet quasi-experimentelle Studien und RCTs von Beobachtungsstudien?",
+ a:"<p>Bei einer <b>quasi-experimentellen Studie</b> gibt es eine Kontrollgruppe, die Personen werden aber nicht zufällig zugeteilt (z. B. Schulklassen mit und ohne Programm). Bei einer <b>randomisierten kontrollierten Studie (RCT)</b> werden die Teilnehmenden zufällig zugeteilt, meist verblindet. Dadurch sind beide Gruppen vergleichbar, und Verzerrungen (Bias) werden verringert. Der RCT liefert deshalb die stärkste Evidenz für Ursache und Wirkung.</p>"},
+{e:2,s:"Skript",sk:0,q:"Was zeigt die Vier-Felder-Tafel, und wie liest man sie?",
+ a:"<p>Sie stellt die Häufigkeit einer <b>Exposition</b> in Abhängigkeit vom <b>Outcome</b> dar. Zeilen sind exponiert und nicht exponiert, Spalten krank und gesund. Sie dient meist dem Risikovergleich zweier Gruppen, und man kann daraus das Erkrankungsrisiko bei Exposition als bedingte Wahrscheinlichkeit berechnen.</p><p>Ist das Erkrankungsrisiko der Exponierten gleich dem der Nicht-Exponierten, besteht <b>kein Zusammenhang</b> zwischen Exposition und Outcome.</p><p>Beispiel im Skript: 100 Raucher (20 erkranken) und 100 Nichtraucher (10 erkranken).</p>"},
+{e:2,s:"Skript",sk:0,q:"Was sagt das relative Risiko aus? Deute RR = 2 am Skript-Beispiel.",
+ a:"<p>Das relative Risiko misst das <b>Verhältnis</b> des Erkrankungsrisikos in der exponierten Gruppe zum Risiko in der nicht exponierten Gruppe. Es ist ein <b>Multiplikator</b>.</p><p>Im Beispiel: kumulative Inzidenz der Raucher 0,2, der Nichtraucher 0,1, also RR = 2. Deutung: <b>Das Risiko für Lungenkrebs ist bei Rauchern doppelt so hoch wie bei Nichtrauchern.</b> Das klingt dramatisch, sagt aber nicht, wie häufig die Krankheit insgesamt ist.</p>"},
+{e:2,s:"Skript",sk:0,q:"Was ist das attributable Risiko, und worin unterscheidet es sich vom relativen Risiko?",
+ a:"<p>Das attributable Risiko zeigt, wie viele Krankheitsfälle direkt auf den Risikofaktor zurückgeführt werden können. Im Skript: (KI Exponierte minus KI Nicht-Exponierte) geteilt durch KI Exponierte mal 100, im Beispiel 50 %. Deutung: Etwa die Hälfte der Lungenkrebsfälle bei Rauchern ist auf das Rauchen zurückzuführen.</p><p><b>Unterschied:</b> Das relative Risiko zeigt, <b>wie stark</b> ein Faktor wirkt (proportional). Das attributable Risiko zeigt, <b>wie viele reale Fälle</b> er zusätzlich verursacht (absolut, Zusatzlast für die Praxis). Im Skript steht dazu ein zweites Beispiel: 10 gegen 20 Erkrankte je 1.000 ergeben 10 zusätzliche Fälle je 1.000.</p><p>Beide Darstellungen kommen im Skript vor. Nenne in der Klausur, welche du nutzt.</p>"},
+{e:2,s:"Skript",sk:0,q:"Was sind Odds und Odds Ratio, und wie deutest du sie?",
+ a:"<p><b>Odds</b> sind das Verhältnis der Wahrscheinlichkeit, dass ein Ereignis eintritt, zur Wahrscheinlichkeit, dass es nicht eintritt (aus der Wettwelt bekannt).</p><p>Die <b>Odds Ratio</b> vergleicht die Odds der Exponierten mit den Odds der Nicht-Exponierten und wird über das Kreuzprodukt (a mal d geteilt durch b mal c) berechnet. Im Skript-Beispiel ist sie etwa 2,2.</p><ul><li><b>OR = 1:</b> kein Unterschied zwischen den Gruppen.</li><li><b>OR größer 1:</b> Exposition macht das Ereignis wahrscheinlicher.</li><li><b>OR kleiner 1:</b> Exposition macht das Ereignis unwahrscheinlicher.</li></ul><p>Deutung im Beispiel: Rauchen macht das Auftreten eines Lungenkarzinoms wahrscheinlicher.</p>"},
+{e:2,s:"Skript",sk:1,q:"Mit welchen Kennzahlen schätzt man den ursächlichen Zusammenhang zwischen Exposition und Erkrankung ab? Begründe.",
+ a:"<p>Der Zusammenhang wird vor allem durch das <b>relative Risiko (RR)</b>, die <b>Odds Ratio (OR)</b> und das <b>attributable Risiko (AR)</b> beschrieben.</p><ul><li><b>Stärke des Effekts:</b> RR und OR quantifizieren, wie stark ein Risikofaktor die Erkrankungswahrscheinlichkeit beeinflusst. Das ist für die kausale Bewertung in der Forschung unerlässlich.</li><li><b>Klinische Relevanz:</b> Das AR übersetzt das Risiko in absolute Zahlen und zeigt, wie viele Krankheitsfälle durch gezielte Prävention tatsächlich verhindert werden könnten.</li></ul>"},
+{e:2,s:"Skript",sk:0,q:"Was ist die Gesundheitsberichterstattung (GBE)?",
+ a:"<p>Grundlage sind Daten des RKI. Inhalt ist der Gesundheitszustand der Bevölkerung, z. B. Gesundheitsverhalten, Gesundheitsgefährdungen, Leistungen und Inanspruchnahme sowie Kosten und Finanzierung des Gesundheitswesens. Ziel ist die Gewinnung <b>repräsentativer Daten</b> zu Gesundheitszustand, Gesundheitsverhalten und Risiken über <b>alle Altersgruppen</b> hinweg. Die Berichte sind öffentlich zugänglich.</p>"},
+
+// ---------- Etappe 3 ----------
+{e:3,s:"SB 1",sk:0,q:"Nenne die drei Präventionsarten und gib je ein Beispiel (Aufgabe 1.2).",
+ a:"<ul><li><b>Primärprävention:</b> Krankheitsursachen beim noch Gesunden vermeiden, bevor Krankheit entsteht. Beispiel: Masernimpfung.</li><li><b>Sekundärprävention:</b> Krankheit oder Risikofaktoren im Frühstadium erkennen und behandeln. Beispiel: Hautkrebs-Screening.</li><li><b>Tertiärprävention:</b> bei bestehender Erkrankung stabilisieren, Folgen und Rückfälle verhindern. Beispiel: Diabetesberatung oder Raucherentwöhnung nach Herzinfarkt.</li></ul><p>Punkte: Je Art 1 Punkt für die Nennung, 2 Punkte für ein passendes Beispiel. Schreibe zu jedem Beispiel einen Satz, warum es zu dieser Art gehört.</p>"},
+{e:3,s:"Skript",sk:0,q:"Was unterscheidet Verhältnis- und Verhaltensprävention?",
+ a:"<p><b>Verhältnisprävention:</b> verändert die <b>Lebensbedingungen</b>, um gesundheitliche Belastungen zu reduzieren. Der Setting-Ansatz gehört hierher. Beispiele: Rauchverbote, verkehrsberuhigte Zonen, gesunde Schulverpflegung.</p><p><b>Verhaltensprävention:</b> stärkt die eigene <b>Gesundheitskompetenz</b> und verändert das <b>individuelle Gesundheitsverhalten</b>. Beispiele: Ernährungsberatung, Raucherentwöhnungskurs.</p><p>Beides ergänzt sich. Verhaltensprävention allein erreicht sozial Benachteiligte oft schlechter, deshalb sind Verhältnisse wichtig.</p>"},
+{e:3,s:"Skript",sk:1,q:"Was sind die wesentlichen Inhalte der Ottawa-Charta zur Gesundheitsförderung (1986)?",
+ a:"<ul><li>Fokus auf Gesundheitsförderung in den <b>Lebenswelten</b>.</li><li>Stärkung von <b>Gesundheitsressourcen</b>, indem sowohl das individuelle Gesundheitsverhalten als auch die Lebensverhältnisse beeinflusst werden.</li><li><b>Gesundheitserziehung und Gesundheitsbildung</b> unterstützen diese Prozesse. Gesundheitserziehung ist instruktiv und belehrend, Gesundheitsbildung reflektierend, dialogisch und partizipativ.</li></ul><p>Aus den Studienmaterialien zusätzlich: fünf Handlungsstrategien (gesundheitsfördernde Gesamtpolitik, gesundheitsfördernde Lebenswelten, Unterstützung von Gemeinschaftsaktionen, persönliche Kompetenzen entwickeln, Gesundheitsdienste neu orientieren) und drei Handlungskompetenzen (Interessen vertreten, befähigen und ermöglichen, vermitteln und vernetzen).</p>"},
+{e:3,s:"SB 1",sk:0,q:"Was ist der Setting-Ansatz?",
+ a:"<p>Gesundheit wird dort gefördert, wo Menschen <b>spielen, lernen, arbeiten und lieben</b>, also in Lebenswelten wie Kita, Schule, Betrieb oder Wohnumfeld. Statt einzelne Personen zu belehren, werden die Strukturen und Bedingungen im Setting verändert und die Menschen dort beteiligt. Der Ansatz geht auf die Ottawa-Charta zurück und ist im Präventionsgesetz (2015) verankert.</p>"},
+{e:3,s:"SB 1",sk:0,q:"Wähle ein Setting, skizziere eine Maßnahme und wende je ein Good-Practice-Kriterium an (Aufgabe 1.3).",
+ a:"<p><b>Aufbau der Antwort (19 Punkte):</b></p><ol><li>Setting nennen (z. B. Berufsschule).</li><li>Maßnahme in 3 bis 5 Sätzen beschreiben (10 Punkte): Ziel, Zielgruppe, Ablauf.</li><li>Je ein Kriterium aus jeder Spalte benennen und an der Maßnahme begründen (je 3 Punkte).</li></ol><p><b>Die Kriterien:</b> Konzeption (Multiplikatoren-Konzept, Partizipation, Qualitätsmanagement), Zielgruppenbezug (Nachhaltigkeit, Empowerment, Dokumentation/Evaluation), Setting-Ansatz (niedrigschwellige Arbeitsweise, integriertes Handlungskonzept/Vernetzung, Kosten-Wirksamkeits-Verhältnis).</p><p><b>Beispiel:</b> In einer Pflegeschule wird gemeinsam mit den Auszubildenden eine Pausenzone mit Bewegungsangeboten geplant. <i>Partizipation:</i> Die Lernenden entscheiden bei Auswahl und Gestaltung mit. <i>Empowerment:</i> Sie übernehmen Verantwortung und stärken ihre Selbstwirksamkeit. <i>Vernetzung:</i> Schulleitung, Krankenkasse und Praxisbetriebe arbeiten zusammen.</p>"},
+{e:3,s:"SB 1",sk:0,q:"Was gehört zum Infektionsschutz (Infektionskette, Impfen, Herdeneffekt)?",
+ a:"<p>Rechtsgrundlage ist das Infektionsschutzgesetz (IfSG), das RKI ist die zuständige Bundesbehörde. Die <b>Infektionskette</b> besteht aus Infektionsquelle, Übertragungsfaktoren und Übertragungswegen. Maßnahmen setzen an jedem Glied an, z. B. Hygiene, Isolation, Impfung.</p><p><b>Impfen</b> ist Primärprävention. Bei hoher Impfquote entsteht ein <b>Herdeneffekt</b>: Auch nicht Geimpfte (z. B. Säuglinge, Immungeschwächte) sind geschützt, weil sich der Erreger schlechter ausbreiten kann.</p>"},
+{e:3,s:"Skript",sk:1,q:"Kennst du europäische Gesundheitsziele?",
+ a:"<p>Genannt werden drei Ziele:</p><ul><li>Schutz und Verbesserung der Gesundheit der Bürgerinnen und Bürger.</li><li>Unterstützung bei der Modernisierung der Infrastruktur des Gesundheitswesens.</li><li>Verbesserung der Effizienz der europäischen Gesundheitssysteme.</li></ul>"},
+{e:3,s:"Skript",sk:1,q:"Was sind die zentralen Inhalte des Vertrags von Lissabon in der europäischen Gesundheitspolitik?",
+ a:"<ul><li>Verpflichtung der EU, ein <b>hohes Gesundheitsschutzniveau</b> sicherzustellen.</li><li>Einbezug von Gesundheitsschutz in <b>alle Politikbereiche</b>.</li><li>Ziel: Verbesserung der Gesundheit der Bevölkerung sowie Vorbeugung und Bekämpfung von Krankheiten und Gesundheitsgefährdungen.</li><li>Voraussetzung: enge Zusammenarbeit der eigenständigen Gesundheitssysteme der Mitgliedstaaten.</li><li>Die Rolle der EU ist darauf beschränkt, die Politik der Mitgliedstaaten zu <b>ergänzen</b>.</li></ul>"},
+{e:3,s:"Skript",sk:1,q:"In welchen Bereichen wurden auf Basis des Vertrags von Lissabon Rechtsvorschriften erlassen?",
+ a:"<ul><li>Patientenrechte in der grenzüberschreitenden Gesundheitsversorgung.</li><li>Arzneimittel und Medizinprodukte.</li><li>Tabak.</li><li>Schwerwiegende grenzüberschreitende Gesundheitsbedrohungen.</li><li>Organe, Blut, Gewebe und Zellen.</li></ul>"},
+{e:3,s:"Skript",sk:0,q:"Was ist die Europäische Impfagenda 2030, und welche Probleme gibt es?",
+ a:"<p>Ziel ist die <b>Bekämpfung, Eliminierung oder Eradikation impfpräventabler Krankheiten</b> (WHO, 2020). Probleme sind: Beschränkungen bei Impfstoffversorgung und -lieferung, Probleme bei Nachfrage und Akzeptanz in der Bevölkerung sowie Impfskepsis und die Verbreitung von Fehlinformationen. Informationen zu Impfquoten bietet der Nationale Impfplan (nali-impfen.de).</p>"},
+{e:3,s:"Skript",sk:1,q:"Arbeitsauftrag: In Deutschland soll die Zuckersteuer eingeführt werden. Nimm aus gesundheitspolitischer Sicht anhand von zwei Argumenten Stellung.",
+ a:"<p>Beispielantwort (eigene Argumentation, nicht aus dem Skript):</p><p><b>Dafür:</b> (1) Ungesunde Ernährung und Übergewicht gehören zu den Risikofaktoren für Diabetes und Herz-Kreislauf-Erkrankungen. Eine Steuer verändert die <b>Verhältnisse</b> (Preisanreiz) und wirkt auf die ganze Bevölkerung, auch auf Gruppen, die Aufklärung schlecht erreicht. (2) Sie kann Hersteller zur Reduktion von Zucker bewegen und Einnahmen für Prävention bringen.</p><p><b>Dagegen:</b> (1) Eine Steuer belastet Menschen mit geringem Einkommen überproportional, sie wirkt also sozial regressiv. (2) Sie wirkt am Konsum, nicht an der Ursache (Lebenswelt, Bildung), und kann als Bevormundung wahrgenommen werden.</p><p>Schließe mit einer begründeten eigenen Position, z. B. Steuer nur in Kombination mit Bildungs- und Settingmaßnahmen.</p>"},
+
+// ---------- Etappe 4 ----------
+{e:4,s:"SB 3",sk:0,q:"Nenne drei Einflüsse sozialer Ungleichheit auf die Gesundheit und belege jeden mit einem Beispiel (Aufgabe 3.1).",
+ a:"<ul><li><b>Einkommen:</b> Das unterste Einkommensquintil lebt bei Männern 8,6 Jahre kürzer als das oberste (Skript). In der MONICA-Studie senkt ein Herzinfarkt die Lebenserwartung niedrig verdienender Frauen um 11 Jahre, hochverdienender um 3,8 Jahre.</li><li><b>Bildung:</b> Höherer Abschluss geht mit höherer Lebenserwartung einher, bei Männern stärker als bei Frauen.</li><li><b>Beruflicher Status:</b> Niedrigerer Status bedeutet ein vier- bis fünffach höheres Sterberisiko.</li><li><b>Lebensort:</b> Kindersterblichkeit bis 5 Jahre in Sierra Leone 316 je 1.000, in Island 3.</li></ul><p>Weitere Einflüsse: ethnischer Hintergrund, Gender, Lebensstil. Pro Einfluss gibt es 1 Punkt für die Nennung und 3 Punkte für das Beispiel.</p>"},
+{e:4,s:"Skript",sk:0,q:"Was besagt der Lebensverlaufsansatz (Life Course)?",
+ a:"<p>Grundannahme: <b>Biologische, psychologische und soziale Faktoren</b>, denen Menschen im Laufe ihres Lebens ausgesetzt sind, können einen <b>kumulativen Effekt</b> auf die Gesundheit haben. Besonders kritische Phasen sind die Zeit vor der Geburt und die ersten Lebensjahre. Diese Übergangsphasen sind <b>Ansatzpunkte</b> für Gesundheitsförderung und Prävention. Ziel ist die Verbesserung von Gesundheit und gesundheitlicher Chancengleichheit.</p>"},
+{e:4,s:"Skript",sk:0,q:"Wie lassen sich Risiken im Lebensverlauf modellieren?",
+ a:"<p>Problem ist die Risikovielfalt und die <b>Akkumulation</b> von Risiken. Das Skript nennt zwei Zugänge: <b>Modell 1</b> betrachtet Risiken isoliert, <b>Modell 2</b> bildet Cluster von Risiken, um Wechselwirkungen darzustellen.</p><p>SB 3 nach Kuh und Ben-Shlomo unterscheidet vier Modelle: Akkumulation unabhängiger Risiken, Risikocluster, Pathway-Kette (ein Ereignis führt zum nächsten) und ein Modell, in dem nur das letzte Glied wirkt. Die Abbildung von Adler und Stewart überlagert Cluster und Pfad.</p>"},
+{e:4,s:"SB 3",sk:0,q:"Erkläre die Abbildung von Adler und Stewart (Aufgabe 3.2).",
+ a:"<p>Die Abbildung zeigt <b>vier Lebensphasen</b>, die aufeinander aufbauen: Geburt und frühe Kindheit, Bildung und Gesundheit des Heranwachsenden, Beschäftigung und Gesundheit im Erwachsenenalter, Rente und Gesundheit im Alter. In jeder Phase beeinflussen sich soziale Position und Gesundheit gegenseitig, und die jeweils frühere Phase wirkt auf die spätere.</p><p>Beispiel: Ein Kind aus einer ressourcenarmen Familie hat schlechtere Bildungschancen, dadurch einen niedrigeren Berufsstatus, höhere Belastungen im Erwachsenenalter und im Alter ein höheres Krankheitsrisiko. Die Abbildung zeigt also, wie sich Ungleichheit über das Leben <b>kumuliert</b>.</p>"},
+{e:4,s:"SB 3",sk:0,q:"Nenne je Lebensphase ein Risiko und eine Präventionsmaßnahme (Aufgabe 3.3).",
+ a:"<ul><li><b>Schwangerschaft:</b> Suchtmittel (Rauchen, Alkohol) bergen Risiken wie Fehl-, Früh- oder Totgeburt, Untergewicht, plötzlichen Kindstod. Prävention: Rauchentwöhnung, möglichst schon vor der Schwangerschaft.</li><li><b>Adoleszenz:</b> sexuelles Risikoverhalten mit sexuell übertragbaren Krankheiten und ungewollter Schwangerschaft. Prävention: Verhütungs- und Aufklärungskampagnen.</li><li><b>Erwachsenenalter:</b> Diabetes Typ 2, Bluthochdruck durch Übergewicht und Bewegungsmangel. Prävention: ausgewogene Ernährung und Bewegung.</li><li><b>Alter:</b> Herzrhythmusstörungen (etwa 5 % der über 65-Jährigen) mit Schlaganfallrisiko. Prävention: Vorsorgeuntersuchung.</li></ul><p>Je Phase 2 Punkte. Schreibe ganze Sätze mit Begründung.</p>"},
+{e:4,s:"Skript",sk:0,q:"Was bedeutet Epigenetik?",
+ a:"<p>Natürliche und soziale Umwelt schlagen sich in den Genen nieder. Epigenetische Veränderungen betreffen <b>nicht die DNA selbst, sondern die Expression der Gene</b>, also deren Aktivität. Sie dienen der besseren Anpassung des Organismus an die Umwelt und damit den Überlebenschancen. Traumatischer Stress und widrige Lebensbedingungen führen zu solchen Veränderungen an bestimmten Genen, die über Keimzellen an <b>nächste Generationen</b> weitergegeben werden können (Landolt, 2019).</p>"},
+{e:4,s:"Skript",sk:0,q:"Wie wirkt pränataler Stress auf das Kind?",
+ a:"<p>Er beeinflusst die Entwicklung von Gehirn und Organen. Erklärungsansätze (Landolt, 2019): genetische Faktoren (z. B. für Angst), Stress beeinträchtigt die Durchblutung der Plazenta, mütterliche Stresshormone beeinflussen die Entwicklung des fötalen Zentralnervensystems und Stresshormonsystems. Der Fötus hat viele Glukokortikoidrezeptoren im Gehirn (u. a. Hippocampus, Amygdala), und Cortisol wirkt je nach Zeitpunkt auf die Gehirnentwicklung. Folge kann eine dauerhafte <b>Umprogrammierung</b> sein, z. B. höheres Risiko für Verhaltensauffälligkeiten und Ängstlichkeit im späteren Leben.</p><p>Weitere Faktoren in der Schwangerschaft: Fehlernährung, Missbrauch von Suchtmitteln, Nährstoffmangel, ungünstige Wohn- und Lebensbedingungen.</p>"},
+{e:4,s:"Skript",sk:0,q:"Welche Einflussfaktoren und Folgen gibt es in der frühen Kindheit?",
+ a:"<p><b>Einflussfaktoren:</b> körperliche und emotionale Vernachlässigung, Verlust der primären Bezugsperson und andere traumatische Bindungserfahrungen, körperliche und sexuelle Gewalt, psychische Krankheiten der Eltern, invasive medizinische Eingriffe.</p><p><b>Körperliche Folgen:</b> Dysregulation der Stressachse (HHNA), Veränderungen im Gehirn (Amygdala, Hippocampus), Dysregulation des Immunsystems, mehr Erkrankungen im Erwachsenenalter (z. B. Autoimmunkrankheiten).</p><p><b>Psychosoziale Folgen:</b> erhöhtes Risiko für Traumafolgestörungen über die Lebensspanne, kognitive und neuropsychologische Defizite.</p><p>Zentral sind die Bewältigung von Entwicklungsaufgaben, die <b>Bindung</b> und der sozioökonomische Status.</p>"},
+{e:4,s:"Skript",sk:0,q:"Welche Interventionsansätze gibt es in der frühen Kindheit auf primärer, sekundärer und tertiärer Ebene?",
+ a:"<ul><li><b>Primär:</b> Resilienz fördern, Risikogruppen früh erkennen (Screening von Schwangeren und Kindern), (häusliche) Gewalt verhindern, Bedingungen für Familien verbessern, Erziehungs- und Bindungskompetenz fördern, kinderfreundliche Medizin.</li><li><b>Sekundär:</b> frühe Interventionen für Risiko-Eltern bzw. Paare und Verminderung der Folgen beim Kind.</li><li><b>Tertiär:</b> altersangepasste Behandlung früher Störungen bei betroffenen Säuglingen und Kleinkindern.</li></ul>"},
+{e:4,s:"Skript",sk:0,q:"Was ist für Kindheit und Adoleszenz gesundheitlich besonders?",
+ a:"<p>Es verändern sich das Selbstbild, die Wahrnehmung von Geschlechtsunterschieden, der Einfluss der Medien (v. a. auf Körperwahrnehmung und Ideale) und die Bedeutung von Beziehungen. Das Gehirn wird vor allem frontotemporal reorganisiert, bei gleichzeitig starker Prägung durch Umweltfaktoren. Das führt zu verändertem <b>Risikoverhalten</b> mit Folgen wie sexuell übertragbaren Krankheiten, Schwangerschaft, Verletzungen, Rauchen und Drogenkonsum sowie Übergewicht.</p>"},
+{e:4,s:"Skript",sk:1,q:"Was verbindest du mit dem Begriff Krankheitslast, und was ist DALY?",
+ a:"<p>Die Krankheitslast ist ein zentrales Konzept der Epidemiologie und Gesundheitsökonomie. Sie beschreibt die gesamten Auswirkungen von Krankheiten, Verletzungen und vorzeitigen Todesfällen auf eine Bevölkerung, nicht nur als Kosten, sondern vor allem als <b>verlorene Lebenszeit und Lebensqualität</b>. Die WHO nutzt dafür das <b>DALY</b> (disability-adjusted life years). Es setzt sich aus verlorenen Lebensjahren durch vorzeitigen Tod (<b>YLL</b>) und mit Einschränkung gelebten Jahren (<b>YLD</b>) zusammen.</p><p>Beispiel Diabetes 2017: 794.940 DALY, das sind 961,7 je 100.000 Personen. Bei Typ 1 überwiegt YLL, bei Typ 2 YLD.</p>"},
+{e:4,s:"Skript",sk:1,q:"Warum ist das DALY-Konzept wichtig?",
+ a:"<ul><li><b>Ganzheitliche Betrachtung:</b> Klassische Statistiken zählen oft nur Todesfälle. DALY erfasst auch chronische Erkrankungen wie Depression, Demenz oder Rückenschmerzen, die selten tödlich sind, aber die Lebensqualität über Jahre massiv beeinträchtigen.</li><li><b>Priorisierung im Gesundheitswesen:</b> Behörden und Politik nutzen DALYs, um zu entscheiden, wo Ressourcen, Präventionsmaßnahmen und Forschungsgelder am dringendsten gebraucht werden.</li><li>Sie macht Krankheitslast <b>international vergleichbar</b>.</li></ul>"},
+{e:4,s:"SB 3",sk:0,q:"Was ist der Unterschied zwischen einer kritischen und einer sensiblen Phase?",
+ a:"<p>Bei einer <b>kritischen Phase</b> hat eine Belastung oder ein Einfluss zu einem festen Zeitpunkt dauerhafte Folgen für später, z. B. die fetale Programmierung (Barker). Bei einer <b>sensiblen Phase</b> ist die Einwirkung in einem Zeitfenster besonders stark, später aber noch möglich, z. B. der Spracherwerb im zweiten Lebensjahr. Beide sind Ansatzpunkte für frühe Prävention.</p>"},
+{e:4,s:"Skript",sk:1,q:"Warum braucht Gesundheitsförderung differenzierte Konzepte für Lebenslagen und Lebensphasen?",
+ a:"<p><b>Lebenslage</b> meint die soziale Position und die Lebensumstände (ökonomische, soziale und kulturelle Faktoren). <b>Lebensphase</b> meint die Altersabschnitte und Übergänge, die Gesundheit und Gesundheitsverhalten beeinflussen (Kolip, 2020).</p><p>Es gibt <b>keine unspezifischen, generellen Förderprogramme</b>. Nötig sind differenzierte Konzepte, die die jeweilige Lebenssituation, die Bedürfnisse und vorhandenen Ressourcen berücksichtigen. Dafür braucht man Kenntnis dieser Lebenslagen und den engen Einbezug der Zielgruppe.</p>"},
+{e:4,s:"Skript",sk:1,q:"Arbeitsauftrag: Nenne eine Lebensphase mit besonderem Risiko und entwickle eine Intervention, die Lebensphase und Lebenslage berücksichtigt.",
+ a:"<p>Beispielantwort:</p><p><b>Lebensphase:</b> Schwangerschaft bei jungen Frauen in einer belasteten Lebenslage (geringes Einkommen, wenig Unterstützung). Risiko: pränataler Stress, Rauchen, Fehlernährung.</p><p><b>Intervention:</b> Ein niedrigschwelliges Angebot, bei dem Familienhebammen die Frauen zu Hause oder in der Beratungsstelle begleiten. Inhalte: Ernährung, Rauchentwöhnung, Stressbewältigung, Bindungsförderung. Die Frauen werden an der Planung beteiligt (Partizipation), und die Angebote sind vernetzt mit Frauenarztpraxis und Jugendamt.</p><p><b>Begründung:</b> Das Angebot nimmt die Lebenslage ernst (niedrigschwellig, aufsuchend) und nutzt die kritische Phase vor der Geburt als Ansatzpunkt.</p>"},
+
+// ---------- Etappe 5 ----------
+{e:5,s:"Skript",sk:0,q:"Was unterscheidet das medizinische vom sozialen Modell von Behinderung?",
+ a:"<p><b>Medizinisches Modell:</b> Behinderung ist ein Problem der Person, verursacht durch Trauma oder andere Gesundheitsprobleme. Sie braucht medizinische Versorgung. Ziel ist Heilung, Veränderung oder Anpassung der Person.</p><p><b>Soziales Modell:</b> Behinderung ist ein gesellschaftlich verursachtes Problem, kein persönliches Merkmal. Die Lösung ist Aufgabe der Allgemeinheit. Ziel ist die Teilhabe an allen Bereichen des sozialen Lebens.</p><p>Die ICF verbindet beide im <b>bio-psycho-sozialen Modell</b>.</p>"},
+{e:5,s:"Skript",sk:0,q:"Was unterscheidet ICD-10 und ICF, und woraus besteht die ICF?",
+ a:"<p>Beide gehören zur WHO-Familie der Klassifikationen und ergänzen sich. Die <b>ICD</b> klassifiziert <b>Krankheiten</b>, die <b>ICF</b> die <b>Folgen von Krankheiten</b> in Bezug auf Körperfunktionen, Aktivitäten und Teilhabe. Zusammen ergeben sie ein umfassendes Bild und sind Grundlage für Rehabilitationsentscheidungen und gesundheitspolitische Maßnahmen.</p><p>Besonderheit der ICF: nicht defizit-, sondern <b>ressourcenorientiert</b>. Komponenten: Körperfunktionen und -strukturen, Aktivitäten, Partizipation (Teilhabe), Umweltfaktoren, personenbezogene Faktoren. Jede wird nach Schweregrad beurteilt (kein, geringes, gemäßigtes, schweres, vollständiges Problem).</p>"},
+{e:5,s:"Skript",sk:0,q:"Wie wird Behinderung nach WHO und nach SGB IX definiert?",
+ a:"<p><b>WHO</b> unterscheidet drei Dimensionen: eine <b>Schädigung</b> von Organen oder Funktionen, eine <b>Beeinträchtigung</b> im Vergleich zu nicht geschädigten Menschen in normalen Alltagssituationen und eine <b>Benachteiligung</b> im körperlichen und psychosozialen Feld (»behindert werden«), also nachteilige Folgen in Familie, Schule, Beruf und Gesellschaft.</p><p><b>SGB IX § 2:</b> Menschen sind behindert, wenn ihre körperliche Funktion, geistige Fähigkeit oder seelische Gesundheit mit hoher Wahrscheinlichkeit <b>länger als sechs Monate</b> vom alterstypischen Zustand abweichen und dadurch ihre Teilhabe beeinträchtigt ist. Von Behinderung bedroht sind sie, wenn die Beeinträchtigung zu erwarten ist. § 1: Sie erhalten Leistungen, die Selbstbestimmung und gleichberechtigte Teilhabe fördern und Benachteiligung entgegenwirken.</p>"},
+{e:5,s:"Skript",sk:0,q:"Was fordert die UN-Behindertenrechtskonvention?",
+ a:"<ul><li><b>Barrieren abschaffen</b> in Städten, Gebäuden, Transportmitteln, im Internet und in der Sprache.</li><li><b>Selbstbestimmtes Leben ermöglichen:</b> keine Eingriffe in persönliche Rechte und Menschenrechte, keine Entmündigung, keine Ausgrenzung aus der Gemeinschaft.</li><li><b>Gleiche Rechte für alle:</b> Recht auf Bildung, Erziehung und Arbeit.</li></ul><p>Aus SB 2: 2006 verabschiedet, 2009 von Deutschland ratifiziert, 50 Artikel.</p>"},
+{e:5,s:"Skript",sk:1,q:"Inklusion als Schlüssel zur Teilhabe: Erkläre den Unterschied zwischen Inklusion und Integration anhand eines kleinen Fallbeispiels (Aufgabe 2).",
+ a:"<p><b>Integration:</b> Ausgegrenzte Menschen werden in ein bestehendes System eingegliedert und müssen sich anpassen. Es gibt zwei Gruppen (mit und ohne Behinderung).</p><p><b>Inklusion:</b> Die Gesellschaft geht von <b>Heterogenität</b> aus, jeder Mensch ist selbstverständlich Teil. Nicht die Person, sondern das System und die Umwelt passen sich an, Barrieren werden abgebaut. Inklusion betrifft alle Dimensionen von Vielfalt (Geschlecht, Herkunft, Alter, Behinderung) und ist der Schlüssel zur Teilhabe.</p><p><b>Fallbeispiel:</b> Ein Schüler im Rollstuhl besucht eine Regelschule. Bei <i>Integration</i> darf er mitmachen, solange er die Treppe über eine provisorische Rampe bewältigt und der Unterricht sonst unverändert bleibt. Bei <i>Inklusion</i> wird das Gebäude barrierefrei, der Unterricht differenziert, und die Klasse plant Ausflüge so, dass alle teilnehmen können.</p>"},
+{e:5,s:"Skript",sk:1,q:"Nimm Stellung zur Aussage: „Inklusion ist in unserem Schulsystem nicht umsetzbar.“",
+ a:"<p>Beispiel für eine begründete Stellungnahme:</p><p><b>Argumente für die Aussage:</b> Es fehlen Fachkräfte, Zeit und Ressourcen, viele Gebäude sind nicht barrierefrei, Lehrkräfte sind oft nicht ausreichend vorbereitet.</p><p><b>Argumente dagegen:</b> Die UN-BRK verpflichtet zu Inklusion, ein Recht auf Bildung gilt für alle. Dass es Hürden gibt, heißt nicht, dass es nicht umsetzbar ist. Nötig sind Investitionen, multiprofessionelle Teams, Fortbildung und Barrierefreiheit. Inklusion nützt allen Kindern (individuelle Förderung) und fördert soziale Kompetenz.</p><p><b>Position:</b> Die Aussage trifft den aktuellen Stand teilweise, aber nicht die grundsätzliche Machbarkeit. Inklusion ist ein Prozess, der Ressourcen und politischen Willen braucht. Wichtig ist, dass du Stellung beziehst und begründest.</p>"},
+{e:5,s:"Skript",sk:0,q:"Welche Zahlen zu Behinderung in Deutschland nennt das Skript, und warum sind Menschen mit Behinderung eine vulnerable Gruppe?",
+ a:"<p><b>Zahlen:</b> 2019 lebten rund 7,9 Millionen schwerbehinderte Menschen in Deutschland, das sind 9,5 % der Bevölkerung. Ursachen: Krankheit 58 %, angeboren oder im ersten Lebensjahr erworben 3 %, Unfälle 1 %. (SB 2 nennt 9,4 %, gib die Quelle an.)</p><p><b>Vulnerabel</b>, weil sie im Durchschnitt häufiger gesundheitliche Probleme, schwerere Verläufe und längere Genesungszeiten haben. Ursachen: Begleiterkrankungen, atypische Symptompräsentation, Barrieren im Gesundheitssystem (Versorgungsungleichheit), soziale Determinanten, erschwerte Teilhabe und Befähigung (Gesundheitsbildung). Sie brauchen spezielle Angebote der Gesundheitsförderung und Prävention.</p>"},
+{e:5,s:"Skript",sk:0,q:"Was kennzeichnet chronische Erkrankungen, und warum nehmen sie zu?",
+ a:"<p>Sie dauern lange an, sind nicht vollständig heilbar und führen zu erhöhter Inanspruchnahme des Gesundheitssystems (RKI, 2012). Sie sind komplex und haben psychische, soziale und ökonomische Folgen. Sie beeinflussen oft das ganze Leben und verlangen Anpassungs- und Lernprozesse. Betroffene müssen über Jahre einen irreversiblen, wechselhaften Zustand mit Phasen bedingter Gesundheit und Krankheit managen.</p><p><b>Zunahme:</b> Lebenserwartung und gesunde Lebensjahre steigen, und bessere Akutmedizin lässt Menschen schwere Ereignisse lebend, aber eingeschränkt überstehen. Der Gesundheitszustand verbessert sich dennoch nur zu 10 bis 40 % durch medizinische Versorgung, stärker wirken soziale Veränderungen wie bessere Ernährung, Hygiene, Bildung und Sozialsysteme.</p>"},
+{e:5,s:"Skript",sk:0,q:"Nenne Zahlen und häufige Krankheiten bei chronischen Erkrankungen in Deutschland.",
+ a:"<p>In Deutschland entfallen auf chronische Krankheiten rund <b>drei Viertel der Todesfälle</b> und rund <b>ein Viertel der Krankheitskosten</b>. Zu den häufigsten zählen Herz-Kreislauf-Erkrankungen (koronare Herzkrankheit, Schlaganfall), Diabetes, bösartige Neubildungen, chronische Atemwegserkrankungen und psychische Störungen (RKI, 2012).</p>"},
+{e:5,s:"Skript",sk:1,q:"Arbeitsauftrag: Entwickle ein Fallbeispiel zu chronischen Krankheiten und sozialer Ungleichheit mit mindestens drei Faktoren und begründe, warum diese ein Risiko darstellen.",
+ a:"<p>Wichtig: Mit dem sozialen Status steigen die Gesundheitschancen. Menschen in deprivierten Lebenslagen sind höheren Belastungen ausgesetzt und haben weniger Handlungsspielräume. Das begünstigt negatives Gesundheitsverhalten und mindert die Chancen, Krankheit zu bewältigen.</p><p><b>Beispiel:</b> Herr K. (52) arbeitet im Schichtdienst in der Lagerlogistik, verdient wenig und hat einen niedrigen Bildungsabschluss. Er hat Diabetes Typ 2.</p><ul><li><b>Einkommen:</b> Gesunde Lebensmittel und Sportangebote sind teurer, er greift zu günstigen, kalorienreichen Produkten.</li><li><b>Arbeitsbedingungen:</b> Schichtdienst und Stress erschweren feste Mahlzeiten, Bewegung und Arzttermine.</li><li><b>Bildung/Gesundheitskompetenz:</b> Er versteht Therapiepläne und Ernährungsinformationen schlechter und nimmt Beratung seltener in Anspruch.</li><li><b>Wohnumfeld:</b> Wenig Grünflächen und Sportangebote in der Nachbarschaft.</li></ul><p>Ergebnis: höheres Erkrankungsrisiko und schlechtere Krankheitsbewältigung.</p>"},
+{e:5,s:"Skript",sk:0,q:"Welche Folgen haben chronische Krankheiten?",
+ a:"<ul><li><b>Psychosoziale Ebene:</b> Einschränkung von Selbstversorgung und Teilhabe, Krankheitsbewältigung, Auswirkungen auf die Lebensqualität.</li><li><b>Erwerbstätigkeit:</b> erhöhtes Risiko für Arbeitslosigkeit, Frühberentung und Armut, Diskriminierung und Stigmatisierung.</li><li><b>Ökonomische Ebene:</b> kostenintensiv (medizinische und pflegerische Kosten, Arzneimittel, indirekte Kosten), Risiko für dauerhaften Pflege- und Hilfebedarf.</li></ul>"},
+{e:5,s:"Skript",sk:1,q:"Arbeitsauftrag: Erkläre den Zusammenhang zwischen sozialer Ungleichheit und Infektionskrankheiten anhand von zwei selbstgewählten Beispielen.",
+ a:"<p>Hintergrund: Weltweit entfallen die meisten Todesfälle auf Lungenentzündungen, Durchfallerkrankungen, AIDS, Tuberkulose und Malaria. Resistenzentwicklung durch unsachgemäßen Antibiotikaeinsatz und inkonsequente Hygiene erschwert die Behandlung.</p><p><b>Beispiel 1, Durchfallerkrankungen:</b> Fehlen sauberes Trinkwasser und sanitäre Anlagen (typisch in ärmeren Regionen), verbreiten sich Erreger leicht, und Kinder sterben häufiger. Wer wenig hat, kann sich Schutz nicht leisten.</p><p><b>Beispiel 2, COVID-19:</b> Menschen mit engem Wohnraum, systemrelevanten Berufen ohne Homeoffice und geringerem Zugang zu Gesundheitsversorgung hatten ein höheres Ansteckungs- und Verlaufsrisiko (CHAIN, 2020, im Literaturverzeichnis).</p><p>Weitere Möglichkeiten: Tuberkulose bei Obdachlosen, HIV und fehlender Zugang zu Therapie.</p>"},
+{e:5,s:"Skript",sk:0,q:"Was ist eine psychische Erkrankung, und wie häufig sind sie in Deutschland?",
+ a:"<p>Sie ist gekennzeichnet durch eine <b>Störung psychischer Funktionen</b> (z. B. Wachheit, Orientierung, affektive Schwingungsfähigkeit), aus der sich ein <b>Schaden für die Person</b> ergibt, etwa eine Störung der Funktionsfähigkeit, der sozialen Teilhabe oder alltagsrelevanter Fähigkeiten (Heinz, 2015).</p><p><b>Zahlen (DGPPN, 2020):</b> Jedes Jahr erkranken etwa 27,8 % der Erwachsenen (17,8 Mio.), nur 18,9 % lassen sich behandeln. Häufig sind Angststörungen (15,4 %), affektive Störungen (9,8 %) und Störungen durch Alkohol oder Medikamente (5,7 %). Sie gehören zu den vier wichtigsten Ursachen für den Verlust gesunder Lebensjahre, die Lebenserwartung ist um etwa 10 Jahre verringert.</p>"},
+{e:5,s:"Skript",sk:0,q:"Welche ökonomischen Folgen haben psychische Erkrankungen?",
+ a:"<ul><li>Direkte Kosten: rund 44,4 Mrd. Euro pro Jahr.</li><li>2018 wurden 16 % der Arbeitsunfähigkeitstage durch psychische Erkrankungen verursacht, die Krankschreibungsdauer liegt im Schnitt bei 42 Tagen.</li><li>Mit 42 % sind sie der häufigste Grund für Frühverrentung.</li><li>Gesamtkosten: rund 147 Mrd. Euro pro Jahr, das sind 4,8 % des Bruttoinlandsprodukts.</li></ul>"},
+{e:5,s:"Skript",sk:0,q:"Wie ist die Lage psychischer Gesundheit bei Kindern und Jugendlichen?",
+ a:"<p>Die Prävalenz psychischer Erkrankungen bei unter 19-Jährigen ist in den letzten 15 Jahren um ein Drittel gestiegen. In der Europäischen Region gibt es in einem Viertel der Länder keine gemeindenahen psychosozialen Dienste für Kinder, Jugendliche und junge Erwachsene, in einem Fünftel kein spezielles Konzept, die Versorgungsqualität schwankt stark, und auf 76.000 Kinder und Jugendliche kommt nur ein Psychiater (WHO).</p>"},
+{e:5,s:"Skript",sk:0,q:"Was sind Berufskrankheiten, und wer entscheidet über die Anerkennung?",
+ a:"<p>Berufskrankheiten sind Erkrankungen, die Versicherte durch ihre <b>berufliche Tätigkeit</b> erleiden und die in der <b>Berufskrankheiten-Verordnung</b> aufgeführt sind. Über die Anerkennung entscheiden die <b>gesetzlichen Unfallversicherungsträger</b>. Anerkannte Fälle haben Anspruch auf umfassende Leistungen der gesetzlichen Unfallversicherung. Besteht die konkrete Gefahr, dass eine Berufskrankheit entsteht, wiederauflebt oder sich verschlimmert, müssen die Träger dem entgegenwirken (bmas, 2021).</p>"},
+
+// ---------- Etappe 6 ----------
+{e:6,s:"Skript",sk:0,q:"Wie definieren Kickbusch und Sörensen Gesundheitskompetenz?",
+ a:"<p><b>Kickbusch (2006):</b> die Fähigkeit des Einzelnen, im täglichen Leben Entscheidungen zu treffen, die sich positiv auf die Gesundheit auswirken, zu Hause, in der Gesellschaft, am Arbeitsplatz, im Gesundheitssystem, im Markt und auf politischer Ebene. Das wäre eine bewusste Wahl aus Alternativen. Gesundheitsverhalten beruht aber oft auf Gewohnheiten und ist unbewusst. Es entwickelt sich schon in der frühen Kindheit.</p><p><b>Sörensen et al. (2012):</b> die kognitive und soziale Fähigkeit, Gesundheitsinformationen zu <b>finden, zu verstehen und zu bewerten</b> und für Erhalt und Förderung der Gesundheit anzuwenden.</p>"},
+{e:6,s:"Skript",sk:0,q:"Welche drei Formen von Health Literacy gibt es?",
+ a:"<ul><li><b>Funktional:</b> Grundfertigkeiten im Lesen und Schreiben, mit denen man gesundheitsrelevante Informationen versteht (z. B. Beipackzettel).</li><li><b>Interaktiv:</b> fortgeschrittene kognitive und soziale Fertigkeiten, mit denen man sich aktiv Informationen beschafft, sich mit der Umwelt austauscht und sie umsetzt (z. B. gezielt Ärztin fragen).</li><li><b>Kritisch:</b> Fähigkeit, sich mit Informationen kritisch auseinanderzusetzen und sie optimal für sich zu nutzen (z. B. Quellen prüfen, Werbung von Evidenz unterscheiden).</li></ul>"},
+{e:6,s:"Skript",sk:0,q:"Welche Zahlen zur Gesundheitskompetenz in Deutschland nennt das Skript?",
+ a:"<ul><li>Menschen mit Migrationshintergrund: 18 % inadäquate, 53 % problematische Gesundheitskompetenz.</li><li>Niedriger sozialer Status: 78 % problematisch oder inadäquat, bei hohem Status 38 %.</li><li>Ältere Bevölkerung: etwa zwei Drittel eingeschränkt, bei über 75-Jährigen über 75 %.</li><li>Chronisch Kranke: 73 % schätzen die Anforderungen als schwierig ein und haben eingeschränkte Gesundheitskompetenz.</li></ul><p>Die Zahlen unterscheiden sich teilweise von SB 4. Nenne in der Klausur die Quelle.</p>"},
+{e:6,s:"Skript",sk:1,q:"Nationaler Aktionsplan Gesundheitskompetenz: Beschreibe für die Empfehlungen 1 bis 5 jeweils eine konkrete Maßnahme anhand eines selbstgewählten Beispiels.",
+ a:"<p>Der Aktionsplan enthält <b>15 Empfehlungen</b>. Die Empfehlungen 1 bis 5 wollen Gesundheitskompetenz in allen Lebensbereichen fördern. Beispielmaßnahmen:</p><ol><li><b>Erziehungs- und Bildungssystem:</b> Gesundheitsthemen (Ernährung, Stressbewältigung, Mediennutzung) werden ab der Kita fest im Lehrplan verankert, z. B. gemeinsames Kochen.</li><li><b>Arbeitsplatz:</b> Betriebliches Gesundheitsmanagement mit Workshops zu Rückengesundheit und Stress, Informationen in einfacher Sprache.</li><li><b>Konsum und Ernährung:</b> verständliche Nährwertkennzeichnung (z. B. Ampelsystem) und Verbraucherschulungen.</li><li><b>Medien:</b> Kampagnen und Trainings zur Prüfung von Gesundheitsinformationen, Hinweis auf verlässliche Portale wie gesundheitsinformation.de.</li><li><b>Kommunen:</b> Stadtteilzentrum bietet niedrigschwellige Gesundheitssprechstunden und mehrsprachige Angebote im Wohnumfeld.</li></ol>"},
+{e:6,s:"Skript",sk:0,q:"Wie hängen frühe Kindheit und Gesundheitskompetenz zusammen?",
+ a:"<p>Einflussfaktoren wie Ernährungs- und Bewegungsverhalten, Sozialkontakte und Stressmanagement entwickeln sich durch viele bewusste und unbewusste Erfahrungen schon in der frühesten Kindheit und haben weitreichende Folgen. Parallel entstehen Lebenskompetenzen wie Selbstwirksamkeitserwartung, Sozialkompetenz und Selbstregulationsfähigkeit, die das Gesundheitsverhalten direkt und indirekt beeinflussen. Zentral ist die Zeit <b>vor dem 5. Lebensjahr</b> (Hafen, 2017).</p>"},
+{e:6,s:"Skript",sk:0,q:"Welche Auswirkungen hat Gesundheitskompetenz auf gesundheitliche Outcomes?",
+ a:"<ul><li><b>Subjektiver Gesundheitszustand:</b> Wer hohe Gesundheitskompetenz hat, schätzt die eigene Gesundheit höher ein.</li><li><b>Gesundheitsverhalten:</b> Sie ernähren sich im Schnitt gesünder und bewegen sich mehr. Alkohol- und Nikotinkonsum sind insgesamt rückläufig, aber ohne statistisch signifikanten Zusammenhang.</li><li><b>Inanspruchnahme:</b> Personen mit niedrigerer Gesundheitskompetenz suchen häufiger Kontakt zum Versorgungssystem.</li></ul>"},
+{e:6,s:"Skript",sk:1,q:"Erkläre den Unterschied zwischen Gesundheitserziehung, Gesundheitsbildung und Gesundheitskompetenz (Aufgabe 4.1).",
+ a:"<p><b>Gesundheitserziehung:</b> Beeinflussung gesundheitsrelevanten Verhaltens durch eine Person, die vorgibt (Edukator wie Eltern, Lehrkräfte). Sie ist instruktiv und belehrend. Beispiel: Eine Lehrkraft erklärt in der Klasse, wie man sich richtig die Zähne putzt.</p><p><b>Gesundheitsbildung:</b> Handeln aus eigenem Antrieb im Sinne von Selbstbildung. Sie ist reflektierend, dialogisch und partizipativ. Beispiel: Jugendliche entwickeln selbst ein Projekt zu Stress und Ernährung.</p><p><b>Gesundheitskompetenz:</b> Das <b>Ergebnis</b> bzw. die Fähigkeit, Gesundheitsinformationen zu finden, zu verstehen, zu bewerten und anzuwenden. Erziehung und Bildung sind die Wege, Gesundheitskompetenz ist das Ziel.</p>"},
+{e:6,s:"Skript",sk:1,q:"Bandura: Was sind die Kernpunkte des Modells, und welche vier Effekte des Modelllernens gibt es?",
+ a:"<p><b>Kernpunkte:</b> Wissen und Fähigkeiten entstehen durch <b>Lernen am Modell</b>. Fähigkeiten, Regeln und Verhaltensmuster werden kognitiv verarbeitet. Die Lernvorgänge führen zu generativen Handlungsregulierungssystemen und damit zur Entwicklung von <b>Selbstwirksamkeit</b>.</p><p><b>Vier Effekte der Handlungsregulation</b> (die Erklärungen sind ergänzendes Wissen):</p><ul><li><b>Auslösender Effekt:</b> Das Beobachten löst ein bereits bekanntes Verhalten aus (z. B. ein Kind greift zum Apfel, weil alle es tun).</li><li><b>Modellierender Effekt:</b> Neue Verhaltensweisen werden durch Beobachten erlernt.</li><li><b>Enthemmender Effekt:</b> Bisher gehemmtes Verhalten wird gezeigt, weil das Modell keine negativen Folgen erfährt.</li><li><b>Hemmender Effekt:</b> Verhalten wird unterlassen, weil das Modell dafür bestraft wird.</li></ul><p>Phasen: Aneignung (Aufmerksamkeit, Gedächtnis) und Ausführung (motorische Reproduktion, Motivation).</p>"},
+{e:6,s:"SB 4",sk:1,q:"Erkläre das Rubikon-Modell (Heckhausen) und entwickle ein Fallbeispiel, in dem das Zusammenspiel der Phasen deutlich wird (Aufgabe 4.2).",
+ a:"<p>Das Modell beschreibt, wie aus einem Wunsch Handeln wird. Der „Rubikon“ ist der Punkt, an dem man sich festlegt.</p><ol><li><b>Entscheidungsphase (prädezisional):</b> Abwägen, Motivation. Mit der Entscheidung wird der Rubikon überschritten.</li><li><b>Planungsphase (präaktional):</b> Volition beginnt, Wie und wann setze ich das Ziel um?</li><li><b>Handlungsphase (aktional):</b> Durchführung, Durchhalten gegen Hindernisse.</li><li><b>Bewertungsphase (postaktional):</b> Ergebnis wird bewertet, daraus folgen Zufriedenheit oder neue Ziele.</li></ol><p><b>Fallbeispiel:</b> Frau S. (45) will mehr Bewegung. <i>Entscheidung:</i> Nach der Diagnose Bluthochdruck wägt sie Aufwand und Nutzen ab und entscheidet sich für Nordic Walking. <i>Planung:</i> Dienstag und Samstag, Walkinggruppe im Verein. <i>Handlung:</i> Sie hält durch, auch bei Regen, weil die Gruppe sie unterstützt. <i>Bewertung:</i> Nach drei Monaten sinkt ihr Blutdruck, das motiviert sie zu einem neuen Ziel, gesünder zu essen.</p>"},
+{e:6,s:"Skript",sk:1,q:"Ist es sinnvoll, Gesundheitserziehung und Gesundheitsbildung zu „health education“ zusammenzufassen? Beziehe begründet Stellung.",
+ a:"<p><b>Für die Zusammenfassung:</b> In der Praxis überschneiden sich beide, Programme enthalten Anteile von Belehrung und Selbstbildung. Beide wollen Gesundheitskompetenz steigern, und ein gemeinsamer Begriff erleichtert internationale Verständigung (englisch gibt es nur „health education“).</p><p><b>Dagegen:</b> Der Unterschied zwischen <b>Fremdsteuerung</b> (instruktiv, belehrend) und <b>Selbststeuerung</b> (reflektierend, dialogisch, partizipativ) geht verloren. Gerade im Sinne der Ottawa-Charta und des Empowerment ist dieser Unterschied wichtig.</p><p><b>Mögliche Position:</b> Als Oberbegriff sinnvoll, wenn die beiden Zugänge weiter unterschieden werden und der Anteil an Selbstbildung bewusst gestärkt wird. Wichtig: eigene Position nennen und mit mindestens zwei Argumenten begründen.</p>"},
+{e:6,s:"Skript",sk:1,q:"„Everything is Public Health“: Stimmst du zu? Begründe anhand wissenschaftlicher Argumente.",
+ a:"<p>Argumente aus dem Skript, die <b>für</b> die Aussage sprechen:</p><ul><li>Präventive Maßnahmen sind weitreichend und wirken nicht nur direkt auf die Gesundheit, sondern auch auf soziale Stabilität und Wohlbefinden.</li><li>Die Kosten im Gesundheitssystem haben Auswirkungen auf die Wirtschaft eines Landes.</li><li>Umwelt und Klimawandel haben Auswirkungen auf die öffentliche Gesundheit.</li><li>Unterschiede im Gesundheitszustand und Gesundheitsverhalten gehen oft auf soziale Determinanten zurück.</li><li>Insgesamt gibt es komplexe Verknüpfungen. Gesundheitliche Überlegungen müssen über einzelne Politikbereiche hinausgehen (Health in all Policies).</li></ul><p><b>Einschränkung:</b> Wenn alles Public Health ist, verliert der Begriff Schärfe, und Zuständigkeiten werden unklar. Eine begründete Zustimmung mit dieser Einschränkung ist eine gute Antwort.</p>"},
+{e:6,s:"Skript",sk:1,q:"E-Health: Welche Anwendungen gibt es, und was sind Chancen und Risiken?",
+ a:"<p><b>Anwendungen:</b> Gesundheits-Apps, Wearables und Fitnessarmbänder, elektronische Patientenakte, Videosprechstunde, digitale Gesundheitsanwendungen, Online-Gesundheitsinformationen.</p><p><b>Chancen:</b> orts- und zeitunabhängiger Zugang, Selbstmonitoring, Unterstützung bei chronischen Erkrankungen, bessere Vernetzung der Versorgenden.</p><p><b>Risiken:</b> Datenschutz und Datensicherheit, unklare Qualität von Informationen und Apps, Überforderung oder digitale Ausgrenzung (z. B. Ältere, geringe Gesundheitskompetenz), Verunsicherung durch Fehlinformationen.</p><p>Schließe mit einer persönlichen Einstellung und Begründung, da das Skript danach fragt.</p>"},
+{e:6,s:"Skript",sk:0,q:"Wo findet man verlässliche Gesundheitsinformationen?",
+ a:"<p>Das Skript nennt <b>gesundheitsinformation.de</b> (Portal des IQWiG, evidenzbasiert und unabhängig). Ergänzend aus den Studienmaterialien: Nationale Versorgungsleitlinien. Merkmale verlässlicher Quellen sind evidenzbasiert, nachvollziehbar belegt, unabhängig von Werbung und aktuell. Das gehört zur kritischen Gesundheitskompetenz.</p>"},
+
+// ---------- Etappe 7 ----------
+{e:7,s:"Skript",sk:0,q:"Welche Institutionen gehören zum Öffentlichen Gesundheitswesen in Deutschland, und was machen sie?",
+ a:"<p>Das Skript nennt G-BA, BfArM, IQWiG, RKI, BIÖG und Paul-Ehrlich-Institut.</p><ul><li><b>G-BA:</b> Gemeinsamer Bundesausschuss, oberstes Beschlussgremium der gemeinsamen Selbstverwaltung in der gesetzlichen Krankenversicherung (13 stimmberechtigte Mitglieder).</li><li><b>BfArM:</b> Arzneimittel und Medizinprodukte.</li><li><b>IQWiG:</b> evidenzbasierte Bewertung von Nutzen und Schaden, Portal gesundheitsinformation.de.</li><li><b>RKI:</b> Infektionsschutz und Gesundheitsberichterstattung.</li><li><b>BIÖG:</b> Bundesinstitut für Öffentliche Gesundheit, Prävention und Gesundheitsförderung (früher BZgA).</li><li><b>Paul-Ehrlich-Institut:</b> Impfstoffe und biomedizinische Arzneimittel.</li></ul><p>Europa: ECDC (Infektionskrankheiten, Sitz Solna) und EMA (Arzneimittel, seit 2019 Amsterdam).</p>"},
+{e:7,s:"Skript",sk:0,q:"Was ist die WHO, und welche Aufgaben hat sie?",
+ a:"<p>Die Weltgesundheitsorganisation wurde am <b>7. April 1948</b> gegründet und hat 194 Mitgliedstaaten (Sitz Genf). Übergeordnetes Ziel ist der <b>bestmögliche Gesundheitszustand bei allen Menschen</b>. Hauptaufgaben sind die Bekämpfung von Erkrankungen (Schwerpunkt Infektionskrankheiten) und die Förderung der allgemeinen Gesundheit.</p>"},
+{e:7,s:"Skript",sk:0,q:"Was ist Primary Health Care (primäre Gesundheitsversorgung)?",
+ a:"<p>Evidenzbasierte Gesundheitsversorgung, die <b>Eigenständigkeit und Selbstbestimmung</b> berücksichtigt und für Einzelne sowie Familien zu <b>erschwinglichen Kosten</b> zur Verfügung steht. Sie findet möglichst nah an den Lebenswelten der Menschen statt. Sie ist die erste Ebene des Kontakts zum Gesundheitswesen, eine Art <b>Basisversorgung</b>, die in allen Ländern und für alle Menschen gegeben sein sollte.</p>"},
+{e:7,s:"Skript",sk:0,q:"Welche Prinzipien nennt die Deklaration von Alma-Ata zur Umsetzung der primären Gesundheitsversorgung?",
+ a:"<ul><li>Orientierung an den <b>großen Gesundheitsproblemen und Bedürfnissen</b> der Bevölkerung.</li><li><b>Intensive Beteiligung</b> der Bevölkerung an Planung und Bereitstellung der Leistungen.</li><li><b>Enge Integration</b> der Gesundheitssicherung in andere gesellschaftliche Bereiche wie Bildung, Umweltschutz, Hygiene und Wohnungsbau, der <b>Health-in-all-Policies-Ansatz</b>.</li></ul>"},
+{e:7,s:"Skript",sk:0,q:"Welche Bedeutung hat Alma-Ata für industrialisierte Länder?",
+ a:"<ul><li>Ungleicher Zugang zur Versorgung für bestimmte Gruppen, obwohl diese deutlich mehr Gesundheitsprobleme haben.</li><li>Ausrichtung auf akutmedizinische Interventionen, Vernachlässigung chronischer Krankheiten und Multimorbidität.</li><li>Oft kein ausreichendes Auffangsystem bei psychischen Störungen.</li><li>Trend weg von einer solidarischen hin zu einer privat finanzierten Versorgung, was soziale Ungleichheiten verstärkt.</li></ul>"}
+];
+
+var ETITEL = {1:"Public Health und Gesundheitsbegriff",2:"Epidemiologie",3:"Prävention und Politik",4:"Ungleichheit und Lebensverlauf",5:"Behinderung, chronisch, psychisch",6:"Gesundheitsbildung",7:"Institutionen"};
+KARTEN.forEach(function(c,i){ c.id = i; });
+var KNOWN = {};
+try { KNOWN = JSON.parse(localStorage.getItem('pph-karten-v1') || '{}') || {}; } catch(e) { KNOWN = {}; }
+function saveKnown(){ try { localStorage.setItem('pph-karten-v1', JSON.stringify(KNOWN)); } catch(e) {} }
+var fE = 0, fSk = false, order = [], pos = 0;
+function buildOrder(keepShuffle){
+  order = KARTEN.filter(function(c){ return (!fE || c.e === fE) && (!fSk || c.sk); }).map(function(c){ return c.id; });
+  pos = 0;
+}
+function renderFilters(){
+  var h = document.getElementById('filters'); h.innerHTML = '';
+  function chip(label, pressed, fn){
+    var b = document.createElement('button'); b.type='button'; b.className='chip';
+    b.setAttribute('aria-pressed', pressed ? 'true':'false'); b.textContent = label;
+    b.addEventListener('click', fn); h.appendChild(b);
+  }
+  chip('Alle ('+KARTEN.length+')', fE===0, function(){ fE=0; buildOrder(); renderFilters(); showCard(); });
+  for(var k=1;k<=7;k++){ (function(k){
+    var n = KARTEN.filter(function(c){return c.e===k;}).length;
+    chip('Etappe '+k+' ('+n+')', fE===k, function(){ fE=k; buildOrder(); renderFilters(); showCard(); });
+  })(k); }
+  chip('Nur Skript-Fragen', fSk, function(){ fSk=!fSk; buildOrder(); renderFilters(); showCard(); });
+}
+function setFlip(b){ document.getElementById('flip').classList.toggle('back', b); }
+function showCard(){
+  setFlip(false);
+  var n = order.length;
+  if(!n){ document.getElementById('fq').textContent='Keine Karten für diesen Filter.'; document.getElementById('fa').innerHTML=''; document.getElementById('dpos').textContent='0 Karten'; return; }
+  var c = KARTEN[order[pos]];
+  document.getElementById('fq').textContent = c.q;
+  document.getElementById('fa').innerHTML = c.a;
+  var tags = '<span class="tag">Etappe '+c.e+': '+ETITEL[c.e]+'</span><span class="tag">'+c.s+'</span>' + (c.sk ? '<span class="tag sk">Skript-Frage</span>' : '');
+  document.getElementById('ftags').innerHTML = tags; document.getElementById('btags').innerHTML = tags;
+  document.getElementById('dpos').textContent = 'Karte '+(pos+1)+' von '+n;
+  var kn = order.filter(function(id){ return KNOWN[id]; }).length;
+  document.getElementById('dknown').textContent = kn+' von '+n+' gewusst';
+}
+function go(d){ if(!order.length) return; pos = (pos + d + order.length) % order.length; showCard(); }
+function toggleFlip(){ var f = document.getElementById('flip'); setFlip(!f.classList.contains('back')); }
+document.getElementById('flipin').addEventListener('click', toggleFlip);
+document.getElementById('flipin').addEventListener('keydown', function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleFlip(); } });
+document.getElementById('turn').addEventListener('click', toggleFlip);
+document.getElementById('prev').addEventListener('click', function(){ go(-1); });
+document.getElementById('next').addEventListener('click', function(){ go(1); });
+document.getElementById('gotit').addEventListener('click', function(){ if(!order.length) return; KNOWN[order[pos]] = true; saveKnown(); go(1); });
+document.getElementById('again').addEventListener('click', function(){ if(!order.length) return; delete KNOWN[order[pos]]; saveKnown(); go(1); });
+document.getElementById('shuffle').addEventListener('click', function(){
+  for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+  pos = 0; showCard();
+});
+document.addEventListener('keydown', function(e){
+  if(document.getElementById('view-karten').hidden) return;
+  if(e.key==='ArrowRight'){ go(1); } else if(e.key==='ArrowLeft'){ go(-1); }
+});
+buildOrder(); renderFilters(); showCard();
+
+// Tabs
+function showView(v){
+  var k = v === 'karten';
+  document.getElementById('view-pfad').hidden = k;
+  document.getElementById('view-karten').hidden = !k;
+  document.getElementById('prog').style.display = k ? 'none' : '';
+  document.getElementById('reset').style.display = k ? 'none' : '';
+  document.getElementById('tab-pfad').setAttribute('aria-selected', k ? 'false':'true');
+  document.getElementById('tab-karten').setAttribute('aria-selected', k ? 'true':'false');
+}
+function routeHash(){ showView(/^#(lernpfad|etappe|abschluss)/.test(location.hash) ? 'pfad' : 'karten'); }
+document.getElementById('tab-pfad').addEventListener('click', function(){ try{ history.replaceState(null,'','#lernpfad'); }catch(e){ location.hash='lernpfad'; } showView('pfad'); window.scrollTo(0,0); });
+document.getElementById('tab-karten').addEventListener('click', function(){ try{ history.replaceState(null,'','#lernkarten'); }catch(e){ location.hash='lernkarten'; } showView('karten'); window.scrollTo(0,0); });
+window.addEventListener('hashchange', routeHash);
+routeHash();
+
+var KEY = "pph-lernpfad-v1";
+var state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { state = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+var host = document.getElementById('etappen');
+var navlist = document.getElementById('navlist');
+
+ETAPPEN.forEach(function(e){
+  var li = document.createElement('li');
+  li.innerHTML = '<a href="#etappe-'+e.id+'" id="nav-'+e.id+'"><span class="n">'+e.id+'</span><span>'+e.t+'</span></a>';
+  navlist.appendChild(li);
+
+  var sec = document.createElement('section');
+  sec.className = 'et'; sec.id = 'etappe-'+e.id;
+  sec.setAttribute('aria-labelledby','h-'+e.id);
+  var checks = STEPS.map(function(s,i){
+    var cid = 'c-'+e.id+'-'+i;
+    return '<label for="'+cid+'"><input type="checkbox" id="'+cid+'" data-k="'+e.id+'-'+i+'"><span>'+s+'</span></label>';
+  }).join('');
+  sec.innerHTML =
+    '<header><div class="num" aria-hidden="true">'+e.id+'</div><div><h2 id="h-'+e.id+'">'+e.t+'</h2>'+
+    '<div class="meta"><span class="pill">'+e.z+'</span><span class="pill pts">'+e.p+'</span><span class="pill">'+e.src+'</span></div></div></header>'+
+    '<div class="start"><b>Startfrage</b>'+e.start+'</div>'+ e.html +
+    '<div class="warn" style="background:var(--accent-soft)"><b style="color:var(--accent)">Prüfe dich:</b> '+e.pruefe+'</div>'+
+    '<div class="check"><h3>Deine fünf Schritte</h3>'+checks+'</div>';
+  host.appendChild(sec);
+});
+
+var total = ETAPPEN.length * STEPS.length;
+function refresh(){
+  var n = 0;
+  ETAPPEN.forEach(function(e){
+    var c = 0;
+    STEPS.forEach(function(s,i){ if(state[e.id+'-'+i]) c++; });
+    n += c;
+    var a = document.getElementById('nav-'+e.id);
+    if(a) a.classList.toggle('done', c === STEPS.length);
+  });
+  document.getElementById('barfill').style.width = (100*n/total)+'%';
+  document.getElementById('progtxt').textContent = n+' von '+total+' Schritten';
+}
+document.querySelectorAll('input[data-k]').forEach(function(cb){
+  cb.checked = !!state[cb.dataset.k];
+  cb.addEventListener('change', function(){ state[cb.dataset.k] = cb.checked; save(); refresh(); });
+});
+document.getElementById('reset').addEventListener('click', function(){
+  state = {}; save();
+  document.querySelectorAll('input[data-k]').forEach(function(cb){ cb.checked = false; });
+  refresh();
+});
+refresh();
+
+// Skript-Fragen in den Etappen
+ETAPPEN.forEach(function(e){
+  var sec = document.getElementById('etappe-'+e.id); if(!sec) return;
+  var qs = KARTEN.filter(function(c){ return c.e === e.id && c.sk; });
+  var all = KARTEN.filter(function(c){ return c.e === e.id; }).length;
+  var box = document.createElement('div'); box.className = 'skl';
+  var h = '<b>Fragen und Aufträge aus dem Skript</b>';
+  if(qs.length){ h += '<ul>' + qs.map(function(c){ return '<li>'+c.q+'</li>'; }).join('') + '</ul>'; }
+  else { h += '<p style="margin:6px 0 0">In dieser Etappe stehen keine ausdrücklichen Fragen auf den Folien.</p>'; }
+  h += '<button type="button" class="btn golink" data-e="'+e.id+'">Zu den '+all+' Lernkarten dieser Etappe</button>';
+  box.innerHTML = h;
+  var chk = sec.querySelector('.check'); sec.insertBefore(box, chk);
+  box.querySelector('button').addEventListener('click', function(){
+    fE = e.id; fSk = false; buildOrder(); renderFilters(); showCard();
+    try{ history.replaceState(null,'','#lernkarten'); }catch(x){ location.hash='lernkarten'; }
+    showView('karten'); window.scrollTo(0,0);
+  });
+});
+
+document.getElementById('cta-go').addEventListener('click', function(){ document.getElementById('tab-karten').click(); });
+document.querySelectorAll('.tbl table, .exam table').forEach(function(t){
+  var hs = Array.prototype.map.call(t.querySelectorAll('thead th'), function(h){ return h.textContent; });
+  t.querySelectorAll('tbody tr').forEach(function(r){
+    Array.prototype.forEach.call(r.children, function(c,i){ if(hs[i]) c.setAttribute('data-label', hs[i]); });
+  });
+});
+</script>
+</body>
+</html>

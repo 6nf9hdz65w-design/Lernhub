@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lernpfad CE05.4 Hygiene und Infektionsprävention</title>
+<style>
+:root{--bg:#f5f7f8;--card:#fff;--ink:#17262b;--mut:#5b6b71;--acc:#0b6e7f;--acc2:#e3f2f5;--ok:#1b7f3b;--okbg:#e5f5ea;--bad:#b3261e;--badbg:#fdeceb;--line:#d5dde0;--warn:#8a5a00;--warnbg:#fff4de}
+@media (prefers-color-scheme:dark){:root{--bg:#10171a;--card:#182126;--ink:#e8eef0;--mut:#9fb0b6;--acc:#5cc3d4;--acc2:#1d3138;--ok:#6fd08c;--okbg:#17301f;--bad:#ff8f87;--badbg:#3a1c1a;--line:#2d3a40;--warn:#f0c065;--warnbg:#33290f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:60px}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+header h1{font-size:18px;margin:0 0 6px}
+.hrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hrow input[type=text]{flex:1;min-width:160px}
+.prog{flex:1;min-width:120px;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+nav button{white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.pri,nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (prefers-color-scheme:dark){button.pri,nav button.on{color:#0b1316}}
+button:disabled{opacity:.5}
+select,input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);min-height:44px}
+textarea{min-height:90px;resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.card>summary{list-style:none;padding:14px;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card>summary::-webkit-details-marker{display:none}
+.card .ttl{font-weight:600;flex:1;min-width:180px}
+.tag{font-size:13px;background:var(--acc2);color:var(--acc);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.tag.done{background:var(--okbg);color:var(--ok)}
+.body{padding:4px 14px 16px;border-top:1px solid var(--line)}
+.ziel{color:var(--mut);font-size:15px;margin:8px 0}
+.blk{margin:14px 0}
+.blk h4{margin:0 0 6px;font-size:16px}
+.leit{background:var(--acc2);border-radius:12px;padding:12px 14px;margin:8px 0 4px;font-weight:600}
+.box{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.info{background:var(--acc2)}
+.warn{background:var(--warnbg);color:var(--warn)}
+.casebox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+.ci{border:2px dashed var(--acc);border-radius:12px;padding:10px 14px;color:var(--acc);font-weight:600}
+.row{display:grid;grid-template-columns:1fr minmax(160px,42%);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row.ok{background:var(--okbg)}.row.bad{background:var(--badbg)}
+.row .fb{grid-column:1/-1;font-size:14px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.exp{font-size:15px;margin-top:6px}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.ord{display:flex;gap:8px;align-items:center;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ord.ok{background:var(--okbg)}.ord.bad{background:var(--badbg)}
+.ord span.n{width:26px;font-weight:700;color:var(--mut)}
+.ord span.t{flex:1}
+.ord button{min-height:40px;min-width:44px;padding:4px 10px}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:44px}
+label.ck input{width:24px;height:24px;margin-top:2px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--acc2)}
+.ampel{display:flex;gap:10px}
+.ampel button{flex:1;font-size:22px}
+.ampel button.on{outline:3px solid var(--ink)}
+.res{font-weight:600;margin-top:8px}
+.small{font-size:14px;color:var(--mut)}
+.timer{font-variant-numeric:tabular-nums}
+details.lk{margin:10px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+a{color:var(--acc)}
+.path{list-style:none;margin:10px 0;padding:0;border-left:4px solid var(--acc)}
+.path li{margin:0;padding:6px 0 6px 14px;position:relative}
+.path li:before{content:"";position:absolute;left:-10px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
+.path li.dn:before{background:var(--ok);border-color:var(--ok)}
+.path li.ci:before{border-style:dashed}
+.path button{width:100%;text-align:left;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.path .m{margin-left:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{min-height:36px;padding:2px 10px;font-size:14px;border-radius:20px}
+.chips button.dn{background:var(--okbg);border-color:var(--ok)}
+.goal{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.goal b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.pill{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:20px;background:var(--acc2);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lernpfad CE05.4 · Hygiene und Infektionsprävention</h1>
+  <div class="hrow">
+    <input type="text" id="name" placeholder="Ihr Name (bleibt nur auf diesem iPad)" autocomplete="off">
+    <div class="prog" title="Fortschritt"><i id="progbar"></i></div>
+    <span id="progtxt" class="small"></span>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+"use strict";
+/* ============ KONFIGURATION ============ */
+const CONFIG = { storageKey:"lernpfad_ce054_v1" };
+
+/* ============ INHALTE ============ */
+const T  = (html)=>({t:'text',html});
+const TA = (id,label,rows)=>({t:'ta',id,label,rows:rows||3});
+const Q  = (id,q,opts,c,exp,topic)=>({t:'quiz',id,q,opts,c,exp,topic});
+const M  = (id,title,items,options,silent)=>({t:'match',id,title,items,options,silent:!!silent});
+const ORD= (id,prompt,items)=>({t:'order',id,prompt,items});
+const CHK= (id,title,items)=>({t:'chk',id,title,items});
+const MUL= (id,prompt,items,exp)=>({t:'multi',id,prompt,items,exp});
+const DEC= (id,title,rows)=>({t:'decide',id,title,rows});
+const AMP= (id)=>({t:'ampel',id});
+const QST= (id,label)=>({t:'qst',id,label});
+const SCR= (id,n)=>({t:'script',id,n});
+const CI = (text)=>({t:'ci',text});
+const NOTE=(html)=>({t:'note',html});
+const LKR= ()=>({t:'lkres'});
+const REF= (id,title,matchId)=>({t:'ref',id,title,matchId});
+
+const SH = (s)=>'<span class="small">'+s+'</span>';
+
+const FALLKARTE = `
+<div class="casebox">
+<p><b>Situation:</b> Dienstagmorgen auf der chirurgischen Station. Sie sind im ersten Ausbildungsdrittel und im Frühdienst mit Ihrer Praxisanleiterin eingeteilt. Gegen 8:30 Uhr wird Herr K., 72 Jahre, aus der Notaufnahme aufgenommen.</p>
+<p><b>Zur Person:</b> Herr K. lebt allein in einer Wohnung im ersten Stock und geht mit einem Rollator. Er hat Diabetes mellitus Typ 2. Seit drei Wochen hat er eine Wunde am linken Unterschenkel, die nicht heilt. Heute ist die Wunde gerötet und sondert gelbliches Sekret ab. Er sagt: „Ich will niemandem zur Last fallen, mir geht es eigentlich gut.“</p>
+<p><b>Vorgeschichte:</b> Vor fünf Monaten lag Herr K. zwei Wochen wegen einer Lungenentzündung im Krankenhaus und bekam Antibiotika.</p>
+<p><b>Befund:</b> Beim Aufnahmescreening wurde ein Nasenabstrich entnommen. Das Labor meldet nach einigen Stunden: „MRSA nachgewiesen“. Ein Wundabstrich ist noch nicht ausgewertet. Herr K. hat kein Fieber, sein Allgemeinzustand ist stabil.</p>
+<p><b>Auf Station:</b> Es gibt ein freies Einzelzimmer mit Nasszelle und ein Zweibettzimmer, in dem schon ein Patient mit frischer Operationswunde liegt. Die Visite beginnt in einer Stunde. Herrn K.s Tochter wartet auf dem Flur und möchte ihn besuchen.</p>
+</div>`;
+
+const DS = [
+{ id:'ds1', title:'Doppelstunde 1: Einstieg und MRSA verstehen', short:'DS 1',
+  leit:'Was ist bei Herrn K. mit MRSA-Nachweis jetzt zu tun, und was bedeutet der Befund überhaupt?',
+  stations:[
+  { id:'d1s1', title:'1 Aufnahme Herr K.', min:10, form:'Einzel', ziel:'Ich erkenne, welche Entscheidungen der Fall verlangt, und halte offene Fragen fest.',
+    blocks:[ T(FALLKARTE),
+      TA('d1s1_a','Schreiben Sie drei Dinge auf, die Sie als Erstes tun würden:',4),
+      QST('d1s1_q','Eine Frage, die Sie noch haben (kommt in den Fragenspeicher):') ] },
+  { id:'d1s2', title:'2 Begriffe klären', min:15, form:'Einzel, dann Partner', ziel:'Ich unterscheide Kolonisation, Infektion und nosokomiale Infektion und ordne sie Herrn K. zu.',
+    blocks:[ T(`<h4>Erklärtext</h4>
+<p><b>Kolonisation (Besiedlung):</b> Erreger leben auf Haut oder Schleimhaut, ohne Gewebe zu schädigen. Keine Krankheitszeichen.</p>
+<p><b>Infektion:</b> Erreger dringen ein, vermehren sich und lösen eine Reaktion aus (z. B. Rötung, Schwellung, Eiter, Fieber).</p>
+<p><b>Nosokomiale Infektion:</b> Infektion im zeitlichen Zusammenhang mit einer medizinischen Maßnahme, die vorher nicht bestand (§ 2 IfSG). In der Surveillance (KISS) gilt: Der Infektionstag (erstes Symptom) liegt frühestens am <b>Tag 3</b> des Krankenhausaufenthalts, der Aufnahmetag ist Tag 1. „Mehr als 48 Stunden“ ist nur eine Vereinfachung. Für <b>postoperative Wundinfektionen</b> gilt ein eigener Zeitraum von <b>30 bzw. 90 Tagen</b> nach der Operation.</p>
+<p><b>Endogen / exogen:</b> Endogen = der Keim stammt aus der eigenen Flora des Patienten. Exogen = der Keim kommt von außen (z. B. über Hände, Gegenstände).</p>
+<p><b>Surveillance:</b> systematische Erfassung und Auswertung von Infektionen und Erregern (z. B. KISS), um Häufungen früh zu erkennen und zu handeln.</p>
+<p><b>MRE (multiresistente Erreger):</b> Erreger mit Resistenz gegen mehrere Antibiotikagruppen, z. B. MRSA, VRE, 3MRGN/4MRGN.</p>
+<p class="small">Quellen: § 2 IfSG, KISS-Definitionen (NRZ), KRINKO-Empfehlung Surveillance 2020; Stand der Recherche 24.11.2026.</p>`),
+      M('d1s2_m','Ordnen Sie jede Aussage dem passenden Begriff zu:',[
+        ['Der Nasenabstrich von Herrn K. ist MRSA-positiv, in der Nase hat er keine Beschwerden.','Kolonisation'],
+        ['Im Wundabstrich wird MRSA nachgewiesen und die Wunde ist deutlich entzündet.','Infektion'],
+        ['Herr K. bekommt am 4. Tag nach der Aufnahme eine neue Harnwegsinfektion mit Fieber.','nosokomiale Infektion'],
+        ['Herr K. kam mit seiner seit drei Wochen bestehenden Wunde ins Krankenhaus.','ambulant erworben (nicht nosokomial)'],
+        ['Ein Keim aus der Nase von Herrn K. gelangt später in seine eigene Wunde.','endogene Infektion'],
+        ['Ein Keim wird über die Hände einer Pflegekraft auf Herrn K. übertragen.','exogene Infektion'],
+        ['Die Station erfasst alle MRSA-Nachweise systematisch und wertet sie aus.','Surveillance'],
+        ['Der Erreger ist gegen Methicillin und weitere β-Laktam-Antibiotika unempfindlich.','multiresistenter Erreger (MRE)']
+      ],['Kolonisation','Infektion','nosokomiale Infektion','ambulant erworben (nicht nosokomial)','endogene Infektion','exogene Infektion','Surveillance','multiresistenter Erreger (MRE)']),
+      NOTE('Klären Sie Fehler mit Ihrer Partnerin oder Ihrem Partner. Ergänzen Sie den Fragenspeicher, wenn etwas offen bleibt.') ] },
+  { id:'d1ci1', title:'Check-in Lehrkraft', min:5, form:'Plenum', ziel:'', blocks:[ CI('Check-in im Plenum: Fragenspeicher ansehen, kurze Rückfragen klären.') ], checkin:true },
+  { id:'d1s3', title:'3 MRSA verstehen (vier Bausteine)', min:35, form:'Einzel oder Partner', ziel:'Ich erkläre MRSA, Übertragung, Screening und den Umgang mit betroffenem Personal.',
+    blocks:[
+      T('<div class="box info"><b>Arbeitsweise:</b> Baustein lesen, drei Fragen beantworten, eigenen Merksatz schreiben. Wenn die Zeit nicht reicht: Baustein d als Selbststudium mitnehmen.</div>'),
+      T(`<h4>a) Erreger und Resistenz</h4>
+<p><i>Staphylococcus aureus</i> ist ein grampositives Kugelbakterium (Haufenkokken). Er besiedelt häufig die Nase und die Haut, ohne zu schaden, kann aber Wund-, Haut- und Blutstrominfektionen auslösen.</p>
+<p><b>MSSA</b> = Methicillin-sensibel. <b>MRSA</b> = Methicillin-resistent: Das <i>mecA</i>-Gen bildet ein verändertes Penicillin-Bindeprotein (PBP2a), dadurch wirken β-Laktam-Antibiotika nicht. <b>ORSA</b> (Oxacillin-resistenter <i>S. aureus</i>) meint praktisch dasselbe.</p>
+<p><b>HA-MRSA</b> = im Gesundheitswesen erworben. <b>CA-MRSA</b> = ambulant erworben, auch bei Gesunden, oft mit dem Toxin PVL. <b>LA-MRSA</b> = Kontakt zu landwirtschaftlicher Tierhaltung (Tiermast).</p>
+<p class="small">Quellen: KRINKO MRSA 2014; RKI Staphylokokken. Lage: MRSA verursachte 2021 nur noch 7,4 % der invasiven S.-aureus-Infektionen (2009: 24,1 %).</p>`),
+      Q('d1s3_a1','Wofür steht MRSA?',['Multi-resistenter Streptococcus aureus','Methicillin-resistenter Staphylococcus aureus','Mykotisch resistenter Staphylococcus aureus'],1,'MRSA = Methicillin-resistenter Staphylococcus aureus.','MRSA'),
+      Q('d1s3_a2','Wodurch entsteht die Resistenz bei MRSA?',['Durch das mecA-Gen und das veränderte Bindeprotein PBP2a','Durch eine dickere Zellwand wie bei gramnegativen Bakterien','Durch Sporenbildung'],0,'Das mecA-Gen kodiert PBP2a, an das β-Laktame schlecht binden.','MRSA'),
+      Q('d1s3_a3','Was bedeutet LA-MRSA?',['Lungen-assoziiert','Labor-assoziiert','Nutztier-assoziiert (Kontakt zur landwirtschaftlichen Tierhaltung)'],2,'LA = livestock-associated, also nutztierassoziiert.','MRSA'),
+      TA('d1s3_ms_a','Mein Merksatz zu Baustein a:',2),
+      T(`<h4>b) Besiedlung, Risiko und Übertragung</h4>
+<p>Bevorzugte Besiedlungsorte: Nasenvorhof, Rachen, Haut (z. B. Leiste, Achsel), Wunden. Übertragen wird MRSA im Krankenhaus vor allem <b>über die Hände</b> (Kontaktübertragung) und über kontaminierte Flächen und Gegenstände in Patientennähe.</p>
+<p>Risikofaktoren: Antibiotikabehandlung, Krankenhausaufenthalt, chronische Wunden, Katheter und andere Zugänge, Dialyse, hohes Alter, Pflegebedürftigkeit, Diabetes.</p>`),
+      Q('d1s3_b1','Wie wird MRSA im Krankenhaus am häufigsten übertragen?',['Über die Hände (Kontakt)','Über Trinkwasser','Über Nahrungsmittel'],0,'Die Hände des Personals sind der wichtigste Übertragungsweg, daher ist die Händedesinfektion die wichtigste Einzelmaßnahme.','Übertragung'),
+      Q('d1s3_b2','Wo besiedelt S. aureus bevorzugt?',['Magen','Nasenvorhof und Haut','Harnblase'],1,'Typisch sind Nasenvorhof, Rachen und Hautareale.','Übertragung'),
+      Q('d1s3_b3','Welcher Faktor erhöht das MRSA-Risiko NICHT?',['Chronische Wunde','Länger zurückliegende Antibiotikabehandlung','Gültige Grippeimpfung'],2,'Eine Impfung gegen Influenza ist kein MRSA-Risikofaktor.','Übertragung'),
+      TA('d1s3_ms_b','Mein Merksatz zu Baustein b:',2),
+      T(`<h4>c) Screening bei Aufnahme</h4>
+<p>In NRW verlangt die Hygieneverordnung ein <b>risikoadaptiertes</b> Aufnahmescreening auf MRE (§ 2 HygMedVO NRW), orientiert an der KRINKO-Empfehlung. Das heißt: nicht jede Person, sondern Personen mit Risikofaktoren. Typische Kriterien (KRINKO 2014, Liste im Original und im Hausstandard nachlesen): bekannte MRSA-Vorgeschichte, Krankenhausaufenthalt in den letzten 12 Monaten, Kontakt zu landwirtschaftlicher Tiermast, Kontakt zu MRSA-Trägern sowie Kombinationen wie Pflegebedürftigkeit mit Antibiotikatherapie, Katheter, Dialyse oder chronischer Wunde. Abgestrichen werden Nase (Nasenvorhof), Rachen und vorhandene Wunden.</p>`),
+      Q('d1s3_c1','Wie ist das Aufnahmescreening in NRW geregelt?',['Risikoadaptiert, also bei Personen mit Risikofaktoren','Bei jeder Aufnahme ohne Ausnahme','Gar nicht, nur bei Verdacht auf Infektion'],0,'§ 2 HygMedVO NRW: risikoadaptiertes Aufnahmescreening nach der KRINKO-Empfehlung.','Screening'),
+      Q('d1s3_c2','Welches Kriterium spricht für ein Screening?',['Krankenhausaufenthalt in den letzten 12 Monaten','Linkshändigkeit','Aufnahme am Wochenende'],0,'Ein Krankenhausaufenthalt in den letzten 12 Monaten ist ein typisches Risikokriterium.','Screening'),
+      Q('d1s3_c3','Wo wird abgestrichen?',['Nur Wunde','Nasenvorhof, Rachen und ggf. Wunden','Nur Stuhl'],1,'Standardabstriche: Nase und Rachen, dazu vorhandene Wunden.','Screening'),
+      TA('d1s3_ms_c','Mein Merksatz zu Baustein c:',2),
+      T(`<h4>d) Personal und Dekolonisierung</h4>
+<p>Auch Mitarbeitende können MRSA in der Nase tragen. Ob und wie sie arbeiten, entscheidet <b>nicht die Pflegekraft allein</b>, sondern Betriebsärztin oder Betriebsarzt zusammen mit der Krankenhaushygiene nach Risikoabwägung (Einzelheiten: KRINKO 2014, im Original nachlesen).</p>
+<p><b>Dekolonisierung (Sanierung)</b> nach KRINKO 2014: Maßnahmenbündel für Nase, Rachen und Haut: antiseptisches Nasengel oder Nasensalbe nach ärztlicher Anordnung (2- bis 3-mal täglich, im Hausstandard an Tag 1 bis 5), antiseptische Mundspülung, antiseptische Ganzkörperwaschung, dazu Wechsel von Wäsche und Pflegeutensilien. Keine systemische Antibiotikatherapie als Routine. Erfolgskontrolle: <b>drei negative Abstriche an verschiedenen Tagen</b>, beginnend am Folgetag nach Ende der Sanierung.</p>
+<div class="box warn">Viele Häuser nutzen einen eigenen Ablauf. Im Erregerleitfaden der Helios Kliniken (04/2026) sind es Sanierung an Tag 1 bis 5 und Kontrollabstriche an Tag 6 bis 8; die Isolierung wird erst bei drei negativen Abstrichen aufgehoben. Das ist ein <b>Hausstandard</b>, keine wörtliche RKI-Vorgabe. Maßgeblich ist der Hygieneplan Ihres Hauses.</div>`),
+      Q('d1s3_d1','Wer entscheidet über den Einsatz einer MRSA-besiedelten Pflegekraft?',['Die Pflegekraft selbst','Betriebsärztin/Betriebsarzt gemeinsam mit der Krankenhaushygiene','Die Stationsleitung allein'],1,'Die Entscheidung erfolgt nach Risikoabwägung durch Betriebsmedizin und Krankenhaushygiene.','Personal'),
+      Q('d1s3_d2','Was gehört zur Dekolonisierung?',['Nasensalbe oder Nasengel, antiseptische Mundspülung und antiseptische Ganzkörperwaschung','Routinemäßig ein Antibiotikum als Tablette','Nur Händewaschen mit Seife'],0,'Maßnahmenbündel Nase, Rachen, Haut. Eine systemische Antibiotikatherapie ist nicht Routine.','Personal'),
+      Q('d1s3_d3','Wie wird der Sanierungserfolg nach KRINKO 2014 kontrolliert?',['Ein Abstrich am selben Tag','Drei negative Abstriche an verschiedenen Tagen','Kein Abstrich, nur Beobachtung'],1,'Drei negative Kontrollabstriche an verschiedenen, aufeinanderfolgenden Tagen.','Personal'),
+      TA('d1s3_ms_d','Mein Merksatz zu Baustein d:',2) ] },
+  { id:'d1s4', title:'4 Zurück zu Herrn K.', min:15, form:'Partner', ziel:'Ich begründe, ob Herr K. kolonisiert oder infiziert ist, und benenne fehlende Angaben.',
+    blocks:[ T('<p>Schauen Sie noch einmal auf die Fallkarte (Station 1). Besprechen Sie zu zweit und schreiben Sie eine gemeinsame Einschätzung. Erklären Sie sich dabei gegenseitig, was Sie in Ihren Bausteinen gelernt haben.</p>'),
+      MUL('d1s4_m','Welche Angaben fehlen Ihnen für die Entscheidung „kolonisiert oder infiziert“? (Mehrfachauswahl)',[
+        ['Ergebnis des Wundabstrichs',true],['Beurteilung der Wunde durch die Ärztin/den Arzt (Rötung, Eiter, Wärme, Schwellung)',true],['Körpertemperatur und Entzündungswerte im Blut',true],['Lieblingsessen von Herrn K.',false],['Ergebnis des Rachenabstrichs',true],['Wohnort der Tochter',false]],
+        'Entscheidend sind Wundabstrich, klinische Zeichen der Infektion, Temperatur/Entzündungswerte und der Rachenabstrich. Die Diagnose stellt die Ärztin oder der Arzt, Sie beobachten und melden.'),
+      TA('d1s4_a','Gemeinsame Einschätzung (höchstens 5 Sätze): Ist Herr K. kolonisiert oder infiziert? Was spricht dafür?',5) ] },
+  { id:'d1s5', title:'Abschluss', min:10, form:'Einzel', ziel:'Ich schätze meinen Lernstand ein.',
+    blocks:[ T('<p>Gehen Sie den Fragenspeicher durch: Was ist geklärt, was offen? Ergänzen Sie offene Punkte dort.</p>'), AMP('d1s5_amp'), TA('d1s5_a','Ein offener Punkt:',2) ] }
+  ] },
+
+{ id:'ds2', title:'Doppelstunde 2: Isolierung, Schutzausrüstung, Meldepflicht', short:'DS 2',
+  leit:'Wie schütze ich Herrn K., mich und andere, und was muss ich melden?',
+  stations:[
+  { id:'d2s1', title:'1 Entscheidungen für Herrn K.', min:30, form:'Partner', ziel:'Ich entscheide begründet über Unterbringung und Schutzmaßnahmen.',
+    blocks:[ T('<p>Wählen Sie zu jedem Punkt eine Maßnahme und begründen Sie in einem Satz. Danach vergleichen Sie mit der Musterlösung.</p><div class="box warn">Die Musterlösung folgt der KRINKO-Empfehlung MRSA 2014 in Auszügen und gängigen Hausstandards. Der Hygieneplan Ihres Hauses geht vor.</div>'),
+      DEC('d2s1_d','Entscheidungsbogen Herr K.',[
+        {k:'Zimmer',o:['Zweibettzimmer zu dem frisch Operierten','Einzelzimmer mit eigener Nasszelle','Zweibettzimmer, wenn die Wunde abgedeckt ist'],c:1,m:'Einzelzimmer mit eigener Nasszelle (KRINKO 2014, Kategorie II). Zu einem frisch Operierten mit offener Wunde nicht.'},
+        {k:'Zimmer verlassen',o:['Nie','Nur mit abgedeckter Wunde, Händedesinfektion und wenn er die Regeln einhält','Ohne Einschränkung'],c:1,m:'Das Verlassen ist zumutbar, wenn Wunde abgedeckt ist, die Hände desinfiziert sind und Herr K. mitarbeitet (KRINKO 2014). So bleibt Teilhabe möglich.'},
+        {k:'Wunde',o:['Offen lassen','Mit Verband abdecken','Nur mit Pflaster ohne Kompresse'],c:1,m:'Abdecken mit geeignetem Verband; Verbandwechsel mit Schutzkittel und Handschuhen.'},
+        {k:'Besuch',o:['Besuch verbieten','Besuch möglich, Einweisung in Händedesinfektion, Schutzkleidung nach Hausstandard','Besuch ohne Einweisung'],c:1,m:'Besuch ist möglich. Angehörige werden informiert und in Händedesinfektion eingewiesen; Kittel/Handschuhe nach Hausstandard bei engem Kontakt.'},
+        {k:'Geschirr',o:['Einweggeschirr zwingend','Normales Geschirr, das in der Spülmaschine gereinigt wird','Geschirr von Hand mit kaltem Wasser'],c:1,m:'In der Regel normales Geschirr über die Spülmaschine; Einweggeschirr ist nicht erforderlich (Hausstandard prüfen).'},
+        {k:'Wäsche',o:['Im Zimmer sammeln und im geschlossenen Wäschesack abtransportieren','Offen auf dem Flur sammeln','Gesondert zu Hause waschen'],c:0,m:'Im Zimmer in geschlossenem Wäschesack sammeln und nach Hausstandard entsorgen; täglicher Wechsel bei Sanierung.'},
+        {k:'Abfall',o:['Als Sondermüll in Gelbe Säcke','In der Regel als normaler Stationsabfall; spitze Gegenstände in durchstichsichere Behälter','Gar nicht trennen'],c:1,m:'Üblicher Stationsabfall; Spitzes in durchstichsichere Behälter. Hausabfallkonzept beachten.'},
+        {k:'Übergabe und Dokumentation',o:['Nichts erwähnen, um Stigmatisierung zu vermeiden','Erregerstatus bei Übergabe, Verlegung und Entlassung weitergeben; Patient und Angehörige informieren','Nur dem Arzt mündlich sagen'],c:1,m:'Erregerstatus gehört in Übergabe und Dokumentation; Patientinnen und Patienten sind über ihren Erregerstatus zu informieren (Erregerleitfaden, HygMedVO NRW § 2).'}
+      ]) ] },
+  { id:'d2s2', title:'2 Schutzausrüstung verstehen', min:25, form:'Einzel', ziel:'Ich nenne, wann Schutzausrüstung nötig ist, und bringe das Anlegen und Ablegen in die richtige Reihenfolge.',
+    blocks:[
+      T(`<p><b>Prinzip:</b> Nach dem Kontakt gilt die Außenseite von Handschuhen und Kittel als kontaminiert. Beim Ablegen kommt deshalb zuerst das am stärksten Verunreinigte ab, und die Hände werden desinfiziert, bevor Sie Gesicht oder Umgebung berühren.</p>
+<p><b>Wann?</b> Schutzkittel und Handschuhe bei engem Kontakt zu Herrn K., zu seiner Wunde und zu kontaminierten Flächen. Mund-Nasen-Schutz nur, wenn mit Verspritzen von infektiösem Material zu rechnen ist (z. B. beim endotrachealen Absaugen) oder nach individueller Festlegung (Hausstandard, KRINKO 2014).</p>
+<div class="box warn">Die Reihenfolge unten entspricht einem gängigen Ablauf. Der Hausstandard kann abweichen und geht vor. Geben Sie immer zuerst die Händedesinfektion an der richtigen Stelle an.</div>`),
+      Q('d2s2_q1','Warum werden beim Ablegen zuerst die Handschuhe ausgezogen?',['Weil sie am stärksten kontaminiert sind und nicht mit Gesicht oder Kittel in Berührung kommen sollen','Weil sie am schwersten auszuziehen sind','Weil das so im Lehrbuch steht'],0,'Die Handschuhe sind meist am stärksten verunreinigt. Danach folgt die Händedesinfektion.','PSA'),
+      ORD('d2s2_o1','Anlegen: Bringen Sie die Schritte in die richtige Reihenfolge.',['Hände desinfizieren','Schutzkittel anziehen','Mund-Nasen-Schutz aufsetzen','Handschuhe anziehen']),
+      ORD('d2s2_o2','Ablegen: Bringen Sie die Schritte in die richtige Reihenfolge.',['Handschuhe ausziehen','Hände desinfizieren','Schutzkittel ausziehen','Mund-Nasen-Schutz abnehmen','Hände desinfizieren']) ] },
+  { id:'d2ci1', title:'Check-in Lehrkraft', min:5, form:'Plenum', ziel:'', blocks:[ CI('Check-in im Plenum: Rückfragen zu Station 1 und 2.') ], checkin:true },
+  { id:'d2s4', title:'3 Händedesinfektion', min:15, form:'Einzel', ziel:'Ich wende die fünf Momente der Händedesinfektion auf Situationen an.',
+    blocks:[
+      T(`<p><b>Die 5 Momente (Aktion Saubere Hände / WHO):</b></p>
+<ol><li>Vor Patientenkontakt</li><li>Vor aseptischen Tätigkeiten</li><li>Nach Kontakt mit potenziell infektiösem Material</li><li>Nach Patientenkontakt</li><li>Nach Kontakt mit der direkten Patientenumgebung</li></ol>
+<p>Die Händedesinfektion ist die wichtigste Einzelmaßnahme der Infektionsprävention. Einwirkzeit nach Herstellerangabe, alle Areale benetzen. Studien zeigen, dass beim Einreiben häufig Daumen und handgelenknahe Bereiche ausgelassen werden. Ohne Schwarzlicht lässt sich das nicht sehen, achten Sie deshalb bewusst darauf.</p>
+<p class="small">Quellen: KRINKO Händehygiene 2016, ergänzt durch Epid Bull 32/2026 (Kaltwasser reicht am Handwaschplatz, die Händedesinfektion bleibt zentral); Sax et al. 2007; Gniadek et al. 2021.</p>`),
+      MUL('d2s4_m','Welche Areale werden beim Einreiben häufig vergessen? (Mehrfachauswahl)',[['Daumen',true],['Handgelenknahe Bereiche',true],['Fingerkuppen',true],['Handfläche (Mitte)',false],['Fingerzwischenräume',true]],'Häufig vergessen werden Daumen, Fingerkuppen, Fingerzwischenräume und handgelenknahe Bereiche. Die Handfläche wird meist gut benetzt.'),
+      M('d2s4_m5','Welcher der 5 Momente gilt? Ordne zu:',[
+        ['Sie betreten das Zimmer und wollen Herrn K. beim Aufstehen helfen.','1 Vor Patientenkontakt'],
+        ['Sie bereiten den sterilen Verbandwechsel an der Wunde vor.','2 Vor aseptischen Tätigkeiten'],
+        ['Sie haben den Verband mit Wundsekret abgenommen.','3 Nach Kontakt mit infektiösem Material'],
+        ['Sie haben Herrn K. die Hand gegeben und verabschieden sich.','4 Nach Patientenkontakt'],
+        ['Sie haben das Bettgitter und die Fernbedienung angefasst.','5 Nach Kontakt mit der Patientenumgebung']
+      ],['1 Vor Patientenkontakt','2 Vor aseptischen Tätigkeiten','3 Nach Kontakt mit infektiösem Material','4 Nach Patientenkontakt','5 Nach Kontakt mit der Patientenumgebung']) ] },
+  { id:'d2s5', title:'4 Meldepflicht', min:15, form:'Einzel', ziel:'Ich entscheide, was nach Infektionsschutzgesetz gemeldet werden muss.',
+    blocks:[ T(`<div class="box info"><b>Stand 24.11.2026:</b>
+<ul><li>Meldepflichtig ist der <b>direkte Nachweis von MRSA aus Blut oder Liquor</b> (§ 7 Abs. 1 Nr. 52a IfSG), <b>namentlich</b>. Meldepflichtig ist das Labor.</li>
+<li>MRSA-Besiedlung und MRSA im Wundabstrich sind einzeln <b>nicht</b> meldepflichtig. Sie werden im Haus dokumentiert und ausgewertet (Surveillance, § 23 IfSG, HygMedVO NRW).</li>
+<li>Seit 02.07.2026 sind <b>Ausbrüche nosokomialer Infektionen</b> (zwei oder mehr Infektionen mit wahrscheinlichem oder vermutetem Zusammenhang) <b>namentlich</b> zu melden (§ 6 Abs. 3 IfSG). Frühere Unterlagen mit „nichtnamentlich“ sind überholt.</li></ul></div>
+<p class="small">Nachlesen (Internet nötig): <a href="https://www.gesetze-im-internet.de/ifsg/__7.html" target="_blank" rel="noopener">§ 7 IfSG</a> · <a href="https://www.gesetze-im-internet.de/ifsg/__6.html" target="_blank" rel="noopener">§ 6 IfSG</a> · <a href="https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/S/Staphylokokken/staphylokokken-node.html" target="_blank" rel="noopener">RKI: MRSA</a>. Bitte den aktuellen Gesetzestext gegenprüfen.</p>`),
+      M('d2s5_m','Was gilt in diesen Fällen?',[
+        ['MRSA wird in einer Blutkultur nachgewiesen.','meldepflichtig (Labor, namentlich)'],
+        ['MRSA wird bei einem Patienten im Wundabstrich nachgewiesen, kein weiterer Fall auf Station.','nicht einzeln meldepflichtig'],
+        ['Zwei Patienten der Station haben MRSA-Wundinfektionen, ein Zusammenhang wird vermutet.','Ausbruch melden (§ 6 Abs. 3, namentlich)']
+      ],['meldepflichtig (Labor, namentlich)','nicht einzeln meldepflichtig','Ausbruch melden (§ 6 Abs. 3, namentlich)']) ] }
+  ] },
+
+{ id:'ds3', title:'Doppelstunde 3: Keimreduzierende Verfahren, Lernkontrolle, Erklärvideo', short:'DS 3',
+  leit:'Was im Zimmer von Herrn K. wird wie aufbereitet, und wie erklären wir die Versorgung von Herrn Brandt anderen in einem Erklärvideo?',
+  stations:[
+  { id:'d3s1', title:'1 Zuordnung aus dem Zimmer', min:10, form:'Einzel', ziel:'Ich ordne Gegenstände nach meinem Vorwissen einem Verfahren zu.',
+    blocks:[ T('<p>Ordnen Sie nach Ihrem Vorwissen zu. Es zählt noch nicht, ob alles stimmt. In Station 2 vergleichen Sie mit den Definitionen.</p>'),
+      M('d3s1_m','Welches Verfahren passt?',[
+        ['Stethoskop','Desinfektion'],['Verbandschere für die Wundversorgung','Sterilisation'],['Bettgestell (patientennah)','Desinfektion'],['Fußboden im Flur','Reinigung'],['Blutdruckmanschette von Herrn K.','Desinfektion'],['Pinzette für den Verbandwechsel','Sterilisation'],['Ohrthermometer (patientenbezogen)','Desinfektion'],['Fensterbank im Flur','Reinigung']],['Reinigung','Desinfektion','Sterilisation'],true) ] },
+  { id:'d3s2', title:'2 Verfahren vergleichen', min:15, form:'Einzel, dann Partner', ziel:'Ich grenze Reinigung, Desinfektion und Sterilisation voneinander ab.',
+    blocks:[ T(`<table><tr><th></th><th>Reinigung</th><th>Desinfektion</th><th>Sterilisation</th></tr>
+<tr><td><b>Ziel</b></td><td>Schmutz entfernen, ohne gezielte Keimabtötung</td><td>Erreger gezielt reduzieren oder inaktivieren, sodass das Objekt nicht mehr infizieren kann</td><td>Alle vermehrungsfähigen Mikroorganismen inklusive Sporen abtöten oder inaktivieren</td></tr>
+<tr><td><b>Beispiel</b></td><td>Flur, Fensterbank</td><td>patientennahe Flächen, Blutdruckmanschette, Stethoskop</td><td>Instrumente für Wundversorgung</td></tr>
+<tr><td><b>Merke</b></td><td>Grundlage jeder Aufbereitung</td><td>Mittel mit passendem Wirkungsspektrum (z. B. bakterizid, viruzid), Einwirkzeit nach Herstellerangabe, Wischdesinfektion</td><td>Verpackt, validiertes Verfahren, dokumentierte Freigabe</td></tr></table>
+<p>Die Einteilung von Medizinprodukten in <b>unkritisch</b> (nur intakte Haut), <b>semikritisch</b> (Schleimhaut, krankhafte Haut) und <b>kritisch</b> (Gewebe/Blut durchdringend) bestimmt, wie aufbereitet wird. Die KRINKO/BfArM-Empfehlung kennt zusätzlich Unterstufen.</p>
+<p class="small">Quellen: KRINKO/BfArM-Empfehlung Aufbereitung von Medizinprodukten (2012, zuletzt Anlage 8 neu 2024); KRINKO Flächenempfehlung (Neufassung 2026, inhaltlich wie 2022). Desinfektionsmittel: Hausliste/Desinfektionsplan beachten.</p>`),
+      REF('d3s2_r','Meine Zuordnung aus Station 1 prüfen','d3s1_m'),
+      M('d3s2_m','Welches Verfahren ist gemeint?',[
+        ['Entfernt Schmutz, tötet aber nicht gezielt Keime ab.','Reinigung'],
+        ['Tötet auch Sporen ab.','Sterilisation'],
+        ['Reduziert Erreger gezielt, sodass das Objekt nicht mehr infizieren kann.','Desinfektion'],
+        ['Wird für Instrumente bei der Wundversorgung (Gewebe durchdringend) benötigt.','Sterilisation'],
+        ['Wird täglich an patientennahen Flächen von Herrn K. durchgeführt.','Desinfektion']
+      ],['Reinigung','Desinfektion','Sterilisation']) ] },
+  { id:'d3s3', title:'3 Instrumentenkreislauf', min:10, form:'Partner', ziel:'Ich beschreibe den Kreislauf der Instrumentenaufbereitung.',
+    blocks:[ T(`<p>Die Zentralsterilisation können wir nicht besuchen. Deshalb hier die Logik des Kreislaufs: Was nicht sauber ist, lässt sich nicht sicher desinfizieren oder sterilisieren, deshalb steht die Reinigung am Anfang. Sterilgut bleibt nur in seiner Verpackung steril, deshalb wird <b>vor</b> der Sterilisation verpackt. Jede Charge wird geprüft, <b>dokumentiert freigegeben</b> und dann gelagert. Welches Verfahren nötig ist, richtet sich nach der Risikoeinstufung des Medizinprodukts (unkritisch, semikritisch, kritisch).</p><p class="small">Quelle: KRINKO/BfArM-Empfehlung Aufbereitung von Medizinprodukten (2012, Anlage 8 neu 2024).</p>`),
+      ORD('d3s3_o','Bringe den Aufbereitungskreislauf in die richtige Reihenfolge.',['Vorbereiten, sortieren, vorreinigen','Reinigung und Desinfektion (maschinell)','Spülung und Trocknung','Sicht- und Funktionsprüfung, Pflege','Verpacken und kennzeichnen','Sterilisation','Freigabe dokumentieren und lagern']) ] },
+  { id:'d3ci1', title:'Check-in Lehrkraft', min:5, form:'Plenum', ziel:'', blocks:[ CI('Check-in im Plenum: Rückfragen, Hinweis auf die Lernkontrolle.') ], checkin:true },
+  { id:'d3s4', title:'4 Lernkontrolle', min:10, form:'Einzel', ziel:'Ich prüfe mich selbst (nicht benotet).',
+    blocks:[ T('<p>Zehn Fragen. Sie erhalten sofort Rückmeldung. Am Ende sehen Sie Ihre Fehlerliste.</p>'),
+      Q('lk1','Ab wann gilt eine Infektion in der Krankenhaus-Surveillance (KISS) als nosokomial?',['Infektionstag frühestens am Tag 3 des Aufenthalts','Ab der ersten Stunde nach Aufnahme','Erst nach 14 Tagen'],0,'Tag 3 oder später (Aufnahmetag = Tag 1). Postoperative Wundinfektionen: 30 bzw. 90 Tage.','Begriffe'),
+      Q('lk2','Herr K. hat MRSA in der Nase, aber keine Krankheitszeichen. Das ist …',['eine Infektion','eine Kolonisation','eine nosokomiale Infektion'],1,'Besiedlung ohne Gewebeschaden = Kolonisation.','Begriffe'),
+      Q('lk3','Wodurch ist MRSA gegen β-Laktame resistent?',['mecA-Gen und verändertes Bindeprotein PBP2a','Sporenbildung','Fehlende Zellwand'],0,'mecA kodiert PBP2a.','MRSA'),
+      Q('lk4','Was ist beim MRSA-Nachweis namentlich meldepflichtig?',['Jede Besiedlung','Der direkte Nachweis aus Blut oder Liquor (durch das Labor)','Jeder Wundabstrich'],1,'§ 7 Abs. 1 Nr. 52a IfSG.','Meldepflicht'),
+      Q('lk5','Zwei MRSA-Wundinfektionen auf der Station mit vermutetem Zusammenhang sind …',['nicht zu melden','namentlich nach § 6 Abs. 3 IfSG zu melden (seit 02.07.2026)','nichtnamentlich zu melden'],1,'Ausbrüche sind seit 02.07.2026 namentlich zu melden.','Meldepflicht'),
+      Q('lk6','Welcher Moment gehört NICHT zu den 5 Momenten der Händedesinfektion?',['Vor aseptischen Tätigkeiten','Nach Kontakt mit der Patientenumgebung','Vor dem Betreten des Dienstzimmers'],2,'Die fünf Momente beziehen sich auf Patientenkontakt, aseptische Tätigkeit, infektiöses Material und Patientenumgebung.','Händehygiene'),
+      Q('lk7','Was wird beim Ablegen der Schutzausrüstung (Ablauf in diesem Pfad) als Erstes ausgezogen?',['Mund-Nasen-Schutz','Handschuhe','Schutzkittel'],1,'Handschuhe zuerst (Hausstandard kann abweichen).','PSA'),
+      Q('lk8','Wie wird Herr K. nach KRINKO 2014 bevorzugt untergebracht?',['Im Einzelzimmer mit eigener Nasszelle','Im Zweibettzimmer neben einem frisch Operierten','Auf dem Flur'],0,'Einzelzimmer mit Nasszelle (Kategorie II).','Isolierung'),
+      Q('lk9','Sterilisation bedeutet …',['Abtötung aller vermehrungsfähigen Mikroorganismen einschließlich Sporen','Entfernen sichtbaren Schmutzes','Gezielte Reduktion einiger Erreger'],0,'Das unterscheidet sie von Reinigung und Desinfektion.','Verfahren'),
+      Q('lk10','Welcher Schritt kommt direkt vor der Sterilisation?',['Verpacken und kennzeichnen','Dokumentierte Freigabe','Lagerung'],0,'Verpackt wird vor der Sterilisation; Freigabe und Lagerung folgen danach.','Verfahren'),
+      LKR() ] },
+  { id:'d3s5', title:'5 Erklärvideo: Fall Brandt', min:35, form:'Partner', ziel:'Ich erkläre die Versorgung eines Patienten mit MRSA-Wundinfektion fachlich richtig in einem kurzen Erklärvideo.',
+    blocks:[ T(`<div class="casebox"><p><b>Fall (fiktiv):</b> Herr Brandt, 64 Jahre, hat den 5. Tag nach einer Operation an einem Narbenbruch der Bauchdecke. Er mobilisiert sich gut. Beim Verbandwechsel am Morgen fällt Ihnen auf: Die Wunde ist gerötet, überwärmt und geschwollen, aus dem unteren Wundwinkel tritt trübes Sekret aus. Herr Brandt klagt seit der Nacht über zunehmende Schmerzen an der Naht. Sie informieren die Ärztin/den Arzt, ein Wundabstrich wird entnommen. Am nächsten Tag meldet das Labor: <b>Wundinfektion durch MRSA</b>. Herr Brandt liegt in einem Zweibettzimmer, der Zimmernachbar wurde gestern operiert. Die Ehefrau von Herrn Brandt kommt täglich zu Besuch.</p></div>
+<p class="small">Der Fall ist frei erfunden und dient nur dieser Übung.</p>
+<div class="box info"><b>Auftrag:</b> Erstellen Sie zu zweit ein Erklärvideo (ca. 60 bis 90 Sekunden), das einer neuen Kollegin zeigt, wie Herr Brandt jetzt versorgt wird: Unterbringung, Schutzausrüstung, Händedesinfektion, Information und Meldung sowie Umgang mit Flächen und Gegenständen. Zeigen Sie, was bei ihm anders ist als bei Herrn K.</div>
+<ol><li><b>Drehbuch (10 Min.):</b> vier bis sechs Szenen, je Szene Bildidee, ein bis zwei Sätze Sprechtext und die Quelle, aus der Sie die Aussage haben.</li>
+<li><b>Video erstellen (15 Min.):</b> mit simpleshow oder einem anderen Tool, das Ihre Schule freigegeben hat. Ist keins freigegeben oder wird die Zeit knapp, genügt das vollständige Drehbuch mit Bildideen. Das Video kann dann Zusatzaufgabe werden.</li>
+<li><b>Prüfen (10 Min.):</b> Eine andere Gruppe prüft Ihr Video oder Drehbuch mit der Checkliste unten.</li></ol>
+<div class="box info"><b>Datenschutz:</b> Keine echten Patientendaten, Namen oder Gesichter im Video. Das Video bleibt auf dem iPad, bis Sie gemeinsam entscheiden, es zu zeigen.</div>
+<p class="small">Szenenideen: 1 Situation und Befund · 2 Zimmer und Isolierung · 3 Händedesinfektion · 4 Schutzausrüstung an und aus · 5 Information und Meldung · 6 Flächen und Gegenstände.</p>`),
+      SCR('d3s5_scr',6),
+      T(`<h4>Wenn Sie KI für einen Entwurf nutzen (nur wenn Ihre Lehrkraft das erlaubt)</h4>
+<p>Geben Sie keine Namen oder echten Patientendaten ein. KI-Texte zur Hygiene enthalten leicht überholte oder falsche Angaben. Prüfen Sie jeden Satz gegen dieses Material, den Erregerleitfaden und den Hygieneplan Ihres Hauses.</p>`),
+      CHK('d3s5_ki','Prüfung des Entwurfs (KI oder eigener Text)',['Meldepflicht geprüft: Blut/Liquor namentlich, Ausbruch nach § 6 Abs. 3 IfSG','Reihenfolge Schutzausrüstung mit diesem Pfad und dem Hausstandard verglichen','Fünf Momente der Händedesinfektion geprüft','Sanierungsablauf mit dem Hausstandard verglichen','Keine Namen, Gesichter oder echten Patientendaten']),
+      TA('d3s5_ki_a','Was war im ersten Entwurf falsch, veraltet oder ungenau?',3),
+      CHK('d3s5_pc','Prüfcheckliste für die andere Gruppe',['Unterbringung fachlich richtig (Einzelzimmer mit eigener Nasszelle)','Reihenfolge beim Anlegen und Ablegen stimmt','Händedesinfektion an den richtigen Momenten','Meldepflicht richtig dargestellt: einzelne Wundinfektion nicht meldepflichtig, Blut/Liquor namentlich, Ausbruch namentlich','Keine überholte Angabe','Patient und Angehörige werden informiert','Verständlich für eine neue Kollegin, Länge passt','Keine Patientendaten sichtbar']),
+      TA('d3s5_pc_a','Ein Lob und ein Verbesserungsvorschlag für die andere Gruppe:',2) ] },
+  { id:'d3s6', title:'Abschluss', min:5, form:'Einzel', ziel:'', blocks:[ T('<p>Fragenspeicher durchgehen. Ampel zum Lernstand:</p>'), AMP('d3s6_amp') ] }
+  ] }
+];
+
+/* ============ ZUSTAND ============ */
+let S = {name:'', done:{}, ans:{}, qs:[], amp:{}, vid:{}, checked:{}};
+function load(){ try{ const r=localStorage.getItem(CONFIG.storageKey); if(r){ const o=JSON.parse(r); S=Object.assign(S,o);} }catch(e){} }
+function save(){ try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); }catch(e){} }
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const allStations = ()=>DS.flatMap(d=>d.stations.filter(s=>!s.checkin));
+
+/* ============ RENDER ============ */
+let view = 'start';
+function nav(){
+  const items = [['start','Start']].concat(DS.map(d=>[d.id,d.short])).concat([['qs','Fragenspeicher'],['sum','Übersicht'],['src','Quellen']]);
+  document.getElementById('nav').innerHTML = items.map(([id,l])=>`<button data-nav="${id}" class="${view===id?'on':''}">${l}</button>`).join('');
+}
+function progress(){
+  const st=allStations(); const n=st.filter(s=>S.done[s.id]).length;
+  document.getElementById('progbar').style.width=(100*n/st.length)+'%';
+  document.getElementById('progtxt').textContent=n+' von '+st.length+' Stationen';
+}
+function render(){
+  nav(); progress();
+  const m=document.getElementById('main');
+  const d=DS.find(x=>x.id===view);
+  if(d){ m.innerHTML = renderDS(d); }
+  else if(view==='start') m.innerHTML = renderStart();
+  else if(view==='qs') m.innerHTML = renderQs();
+  else if(view==='sum') m.innerHTML = renderSum();
+  else m.innerHTML = renderSrc();
+  restoreFields();
+}
+
+const ZIELE = [
+ ['Ich unterscheide Kolonisation, Infektion und nosokomiale Infektion und begründe die Zuordnung am Fall.','DS 1 · Station 2 und 4'],
+ ['Ich erkläre, was MRSA ist, und ordne HA-, CA- und LA-MRSA ein.','DS 1 · Station 3'],
+ ['Ich begründe Isolierungs- und Schutzmaßnahmen für Herrn K. und nenne die Handlungsfolge beim Anlegen und Ablegen der Schutzausrüstung.','DS 2 · Station 1 bis 3'],
+ ['Ich unterscheide, was nach Infektionsschutzgesetz meldepflichtig ist.','DS 2 · Station 4'],
+ ['Ich grenze Reinigung, Desinfektion und Sterilisation voneinander ab.','DS 3 · Station 1 und 2'],
+ ['Ich beschreibe den Kreislauf der Instrumentenaufbereitung.','DS 3 · Station 3'],
+ ['Ich erkläre die Versorgung eines Patienten mit MRSA-Wundinfektion in einem kurzen Erklärvideo und prüfe die Fachaussagen anhand der Quellen.','DS 3 · Station 5']
+];
+function renderStart(){
+  let h = `<h2>Ihr Ablaufpfad</h2>
+  <p>Drei Doppelstunden à 90 Minuten. Sie arbeiten die Stationen der Reihe nach ab. Tippen Sie auf eine Station, um dorthin zu springen.</p>`;
+  DS.forEach(d=>{
+    const tot=d.stations.reduce((a,s)=>a+s.min,0);
+    h += `<h3>${esc(d.short)} · ${esc(d.title.replace(/^Doppelstunde \d: /,''))} <span class="tag">${tot} Min.</span></h3>
+    <div class="small">Leitfrage: ${esc(d.leit)}</div>
+    <ol class="path">`+d.stations.map(s=>`<li class="${s.checkin?'ci':(S.done[s.id]?'dn':'')}"><button data-go="${d.id}:${s.id}"><span>${s.checkin?'Check-in Lehrkraft':esc(s.title)}</span><span class="tag m">${s.min} Min. · ${esc(s.form)}</span></button></li>`).join('')+`</ol>`;
+  });
+  h += `<h2>Lernziele</h2><p class="small">Am Ende kann ich:</p>`+ZIELE.map((z,i)=>`<div class="goal"><b class="n">${i+1}</b><div>${esc(z[0])}<div class="small">${esc(z[1])}</div></div></div>`).join('');
+  h += `<div class="box warn">Ziel 3 erreichen Sie mit diesem Pfad nur teilweise: Ohne echtes Material kennen Sie danach die Reihenfolge, haben die Handlung aber nicht geübt. Das echte Üben folgt später im Skills-Lab oder auf Station.</div>
+  <div class="hrow"><button class="pri" data-go="ds1:d1s1">Los geht’s mit Doppelstunde 1</button></div>`;
+  return h;
+}
+
+function renderDS(d){
+  let h = `<h2>${esc(d.title)}</h2><div class="leit">Leitfrage: ${esc(d.leit)}</div>`;
+  h += `<div class="chips">`+d.stations.map(s=>`<button data-go="${d.id}:${s.id}" class="${S.done[s.id]?'dn':''}">${s.checkin?'Check-in':esc(s.title)} · ${s.min}′</button>`).join('')+`</div>`;
+  h += `<p class="small">Pfad in der Reihenfolge bearbeiten. Antworten werden automatisch auf diesem iPad gespeichert. <a href="#" data-nav="start">Zum Gesamtüberblick</a></p>`;
+  d.stations.forEach(s=>{
+    const done=!!S.done[s.id];
+    h += `<details class="card" data-st="${s.id}" ${s.open||openState[s.id]?'open':''}>
+      <summary><span class="ttl">${esc(s.title)}</span><span class="tag">${s.min} Min.</span><span class="tag">${esc(s.form)}</span>${s.checkin?'':`<span class="tag ${done?'done':''}">${done?'erledigt':'offen'}</span>`}</summary>
+      <div class="body">`;
+    if(s.ziel) h += `<p class="ziel">Ziel: ${esc(s.ziel)}</p>`;
+    h += s.blocks.map(b=>renderBlock(b)).join('');
+    if(!s.checkin){
+      h += `<div class="blk hrow"><label class="ck"><input type="checkbox" data-done="${s.id}" ${done?'checked':''}> Station erledigt</label>
+      <button data-timer="${s.id}:${s.min}">Timer ${s.min} Min.</button><span class="timer small" id="tm_${s.id}"></span></div>`;
+    }
+    h += `</div></details>`;
+  });
+  return h;
+}
+const openState={};
+
+function renderBlock(b){
+  switch(b.t){
+    case 'text': return `<div class="blk">${b.html}</div>`;
+    case 'note': return `<div class="box info">${b.html}</div>`;
+    case 'ci': return `<div class="blk ci">${esc(b.text)}</div>`;
+    case 'ta': return `<div class="blk"><h4>${esc(b.label)}</h4><textarea data-ans="${b.id}" rows="${b.rows}"></textarea></div>`;
+    case 'qst': return `<div class="blk"><h4>${esc(b.label)}</h4><div class="hrow"><input type="text" id="in_${b.id}" placeholder="Meine Frage"><button data-addq="${b.id}">In den Fragenspeicher</button></div></div>`;
+    case 'quiz': return renderQuiz(b);
+    case 'match': return renderMatch(b);
+    case 'order': return renderOrder(b);
+    case 'chk': return `<div class="blk"><h4>${esc(b.title)}</h4>${b.items.map((t,i)=>`<label class="ck"><input type="checkbox" data-ans="${b.id}.${i}" data-bool="1"> <span>${esc(t)}</span></label>`).join('')}</div>`;
+    case 'multi': return renderMulti(b);
+    case 'decide': return renderDecide(b);
+    case 'script': return `<div class="blk"><h4>Drehbuch (Vorlage)</h4>${Array.from({length:b.n},(_,i)=>`<div class="row" style="grid-template-columns:1fr"><b>Szene ${i+1}</b><textarea data-ans="${b.id}.${i}.img" rows="2" placeholder="Bildidee"></textarea><textarea data-ans="${b.id}.${i}.txt" rows="2" placeholder="Sprechtext (1 bis 2 Sätze)"></textarea><input type="text" data-ans="${b.id}.${i}.src" placeholder="Quelle (z. B. Skript, Erregerleitfaden, Hygieneplan)"></div>`).join('')}</div>`;
+    case 'ampel': return `<div class="blk ampel" data-amp="${b.id}">${[['g','🟢 sicher'],['y','🟡 unsicher'],['r','🔴 Hilfe nötig']].map(([k,l])=>`<button data-ampk="${b.id}:${k}" class="${S.amp[b.id]===k?'on':''}">${l}</button>`).join('')}</div>`;
+    case 'ref': return `<div class="blk"><button data-ref="${b.id}:${b.matchId}">${esc(b.title)}</button><div id="ref_${b.id}"></div></div>`;
+    case 'lkres': return `<div class="blk"><button class="pri" data-lkres="1">Ergebnis und Fehlerliste anzeigen</button><div id="lkres"></div></div>`;
+  }
+  return '';
+}
+function renderQuiz(b){
+  const a=S.ans[b.id]; const answered = a!==undefined;
+  return `<div class="blk q" data-quiz="${b.id}"><b>${esc(b.q)}</b>${b.opts.map((o,i)=>{
+    let cls=''; if(answered){ if(i===b.c) cls='ok'; else if(i===a) cls='bad'; }
+    return `<button class="opt ${cls}" data-qa="${b.id}:${i}" ${answered?'disabled':''}>${esc(o)}</button>`; }).join('')}
+    ${answered?`<div class="exp">${a===b.c?'✔ Richtig. ':'✘ Nicht ganz. '}${esc(b.exp)}</div>`:''}</div>`;
+}
+function renderMatch(b){
+  const checked=!!S.checked[b.id] && !b.silent;
+  return `<div class="blk" data-match="${b.id}"><h4>${esc(b.title)}</h4>${b.items.map((it,i)=>{
+    const v=S.ans[b.id+'.'+i]||''; let cls='',fb='';
+    if(checked){ const ok=v===it[1]; cls=ok?'ok':'bad'; fb = ok?'':`<div class="fb">Richtig wäre: <b>${esc(it[1])}</b></div>`; }
+    return `<div class="row ${cls}"><span>${esc(it[0])}</span><select data-ans="${b.id}.${i}"><option value="">– wählen –</option>${b.options.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${fb}</div>`; }).join('')}
+    <div class="hrow" style="margin-top:8px"><button class="pri" data-mcheck="${b.id}">${b.silent?'Speichern':'Prüfen'}</button><span class="res" id="mres_${b.id}">${checked?matchScore(b):(b.silent&&S.checked[b.id]?'✔ gespeichert':'')}</span></div></div>`;
+}
+function matchScore(b){ const n=b.items.filter((it,i)=>S.ans[b.id+'.'+i]===it[1]).length; return `${n} von ${b.items.length} richtig`; }
+function orderCur(b){ let o=S.ans[b.id]; if(!Array.isArray(o)||o.length!==b.items.length){ o=shuffled(b.items.length, b.id); S.ans[b.id]=o; } return o; }
+function shuffled(n,seed){ let s=0; for(const c of seed) s=(s*31+c.charCodeAt(0))>>>0; const a=[...Array(n).keys()];
+  for(let i=n-1;i>0;i--){ s=(s*1664525+1013904223)>>>0; const j=s%(i+1); [a[i],a[j]]=[a[j],a[i]]; }
+  if(a.every((v,i)=>v===i)) a.reverse(); return a; }
+function renderOrder(b){
+  const o=orderCur(b); const checked=!!S.checked[b.id];
+  return `<div class="blk" data-order="${b.id}"><h4>${esc(b.prompt)}</h4>${o.map((idx,pos)=>{
+    const cls = checked ? (idx===pos?'ok':'bad') : '';
+    return `<div class="ord ${cls}"><span class="n">${pos+1}.</span><span class="t">${esc(b.items[idx])}</span><button data-mv="${b.id}:${pos}:-1" ${pos===0?'disabled':''} aria-label="nach oben">▲</button><button data-mv="${b.id}:${pos}:1" ${pos===o.length-1?'disabled':''} aria-label="nach unten">▼</button></div>`; }).join('')}
+    <div class="hrow" style="margin-top:8px"><button class="pri" data-ocheck="${b.id}">Reihenfolge prüfen</button><span class="res">${checked?orderMsg(b):''}</span></div>
+    ${checked && !o.every((v,i)=>v===i)?`<details><summary class="small">Richtige Reihenfolge anzeigen</summary><ol>${b.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`:''}</div>`;
+}
+function orderMsg(b){ const o=S.ans[b.id]; return o.every((v,i)=>v===i)?'✔ Richtig!':'✘ Noch nicht ganz. Verschieben Sie die roten Schritte.'; }
+function renderMulti(b){
+  const checked=!!S.checked[b.id];
+  return `<div class="blk" data-multi="${b.id}"><h4>${esc(b.prompt)}</h4>${b.items.map((it,i)=>{
+    const v=!!S.ans[b.id+'.'+i]; let cls=''; if(checked){ cls=(v===it[1])?'ok':'bad'; }
+    return `<div class="row ${cls}" style="grid-template-columns:1fr"><label class="ck"><input type="checkbox" data-ans="${b.id}.${i}" data-bool="1"> <span>${esc(it[0])}</span></label></div>`; }).join('')}
+    <div class="hrow" style="margin-top:8px"><button class="pri" data-xcheck="${b.id}">Prüfen</button></div>${checked?`<div class="exp box info">${esc(b.exp)}</div>`:''}</div>`;
+}
+function renderDecide(b){
+  const checked=!!S.checked[b.id];
+  return `<div class="blk" data-decide="${b.id}"><h4>${esc(b.title)}</h4>${b.rows.map((r,i)=>{
+    const v=S.ans[b.id+'.'+i]; let cls='',fb='';
+    if(checked && v!==undefined && v!==''){ cls = (+v===r.c)?'ok':'bad'; }
+    if(checked) fb=`<div class="fb"><b>Muster:</b> ${esc(r.o[r.c])}. ${esc(r.m)}</div>`;
+    return `<div class="row ${cls}" style="grid-template-columns:1fr"><b>${esc(r.k)}</b>
+      <select data-ans="${b.id}.${i}"><option value="">– wählen –</option>${r.o.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')}</select>
+      <textarea data-ans="${b.id}.${i}.why" rows="2" placeholder="Meine Begründung in einem Satz"></textarea>${fb}</div>`; }).join('')}
+    <div class="hrow" style="margin-top:8px"><button class="pri" data-dcheck="${b.id}">Mit Musterlösung vergleichen</button></div></div>`;
+}
+function renderQs(){
+  return `<h2>Fragenspeicher</h2><p class="small">Offene Fragen sammeln. Wenn etwas geklärt ist, abhaken.</p>
+  <div class="hrow"><input type="text" id="in_qs_free" placeholder="Neue Frage"><button data-addq="free">Hinzufügen</button></div>
+  <div>${S.qs.length?S.qs.map((q,i)=>`<label class="ck"><input type="checkbox" data-qdone="${i}" ${q.d?'checked':''}> <span style="flex:1;${q.d?'text-decoration:line-through;color:var(--mut)':''}">${esc(q.t)}</span> <button data-qdel="${i}" aria-label="löschen">✕</button></label>`).join(''):'<p class="small">Noch keine Fragen.</p>'}</div>`;
+}
+function renderSum(){
+  const st=DS.map(d=>`<h3>${esc(d.title)}</h3><ul>${d.stations.filter(s=>!s.checkin).map(s=>`<li>${S.done[s.id]?'✔':'○'} ${esc(s.title)}</li>`).join('')}</ul>`).join('');
+  return `<h2>Übersicht und Abgabe</h2>${st}
+  <div class="box info">Ihre Antworten bleiben auf diesem iPad. Wenn Sie etwas abgeben sollen, sichern Sie sie als Textdatei oder teilen Sie sie.</div>
+  <div class="hrow"><button class="pri" data-export="share">Teilen / AirDrop</button><button data-export="file">Als Textdatei sichern</button><button data-export="copy">Kopieren</button></div>
+  <p class="small" id="exportmsg"></p>
+  <details><summary class="small">Alles zurücksetzen</summary><p class="small">Löscht alle Antworten auf diesem iPad.</p><button data-reset="1">Zurücksetzen (zweimal tippen)</button></details>`;
+}
+function renderSrc(){
+  return `<h2>Quellen und Hinweise</h2>
+  <h3>Rechtliche und fachliche Grundlagen (Stand der Recherche 24.11.2026)</h3>
+  <ul>
+  <li>Infektionsschutzgesetz (IfSG) i. d. F. des Art. 7 ApoVWG vom 26.06.2026, in Kraft seit 02.07.2026: § 7 Abs. 1 Nr. 52a (MRSA Blut/Liquor, namentlich), § 6 Abs. 3 (Ausbrüche, namentlich), § 2 Nr. 8 (nosokomiale Infektion), § 23 (Kommission, Surveillance).</li>
+  <li>RKI-Falldefinition „MRSA, invasive Infektion“ (Stand 01.01.2019, unverändert in der Sammlung 2026).</li>
+  <li>KRINKO: MRSA-Empfehlung 2014 (mit Erratum 2015); MRGN-Empfehlung 2012 (Ergänzung Epid Bull 6/2026); Händehygiene 2016 (Änderung Epid Bull 32/2026: Kaltwasser genügt); Flächen (Neufassung 2026); KRINKO/BfArM Aufbereitung von Medizinprodukten (2012, Anlage 8 neu 2024).</li>
+  <li>HygMedVO NRW vom 13.03.2012 (risikoadaptiertes Aufnahmescreening, jährliche Unterweisung).</li>
+  <li>KISS-Definitionen (NRZ); KRINKO Surveillance nosokomialer Infektionen 2020.</li>
+  <li>Aktion Saubere Hände / Sax et al. 2007 (5 Momente). Gniadek et al. 2021 (Einreibefehler, Fluoreszenz).</li>
+  <li>Rahmenlehrplan der Fachkommission (2019/2020), CE 05 „Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken“.</li></ul>
+  <h3>Links zum Nachlesen</h3><ul><li><a href="https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/S/Staphylokokken/staphylokokken-node.html" target="_blank" rel="noopener">RKI: MRSA (Themenseite, Falldefinition, KRINKO-Empfehlung)</a></li><li><a href="https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_Staphylokokken_MRSA.html" target="_blank" rel="noopener">RKI-Ratgeber: Staphylokokken-Erkrankungen, insbesondere Infektionen durch MRSA</a></li><li><a href="https://www.gesetze-im-internet.de/ifsg/__7.html" target="_blank" rel="noopener">Infektionsschutzgesetz § 7 (Meldepflicht Nachweise)</a></li><li><a href="https://www.gesetze-im-internet.de/ifsg/__6.html" target="_blank" rel="noopener">Infektionsschutzgesetz § 6 (Meldepflicht Krankheiten, Ausbrüche)</a></li></ul>
+`;
+}
+
+/* ============ FELDER WIEDERHERSTELLEN ============ */
+function restoreFields(){
+  document.querySelectorAll('[data-ans]').forEach(el=>{
+    const k=el.getAttribute('data-ans'); const v=S.ans[k];
+    if(el.type==='checkbox') el.checked=!!v;
+    else if(v!==undefined && v!==null) el.value=v;
+  });
+  document.getElementById('name').value=S.name||'';
+}
+
+/* ============ EVENTS ============ */
+const main=document.getElementById('main');
+document.getElementById('name').addEventListener('input',e=>{S.name=e.target.value;save();});
+document.getElementById('nav').addEventListener('click',e=>{ const b=e.target.closest('[data-nav]'); if(b){ view=b.dataset.nav; render(); window.scrollTo(0,0);} });
+main.addEventListener('toggle',e=>{ const d=e.target; if(d.dataset&&d.dataset.st){ openState[d.dataset.st]=d.open; } },true);
+main.addEventListener('input',e=>{
+  const el=e.target; if(el.hasAttribute('data-ans')){ const k=el.getAttribute('data-ans'); S.ans[k]= el.type==='checkbox'?el.checked:el.value; save(); }
+});
+main.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.hasAttribute('data-ans')){ const k=el.getAttribute('data-ans'); S.ans[k]= el.type==='checkbox'?el.checked:el.value; save(); }
+  if(el.dataset.done){ S.done[el.dataset.done]=el.checked; save(); progress(); const tg=el.closest('details').querySelector('summary .tag:last-child'); if(tg){ tg.textContent=el.checked?'erledigt':'offen'; tg.classList.toggle('done',el.checked);} }
+  if(el.dataset.qdone!==undefined){ S.qs[+el.dataset.qdone].d=el.checked; save(); render(); }
+});
+const timers={};
+function findBlock(id){ for(const d of DS) for(const s of d.stations) for(const b of s.blocks) if(b.id===id) return b; }
+function rerenderBlock(id){ const sel = main.querySelector(`[data-match="${id}"],[data-order="${id}"],[data-multi="${id}"],[data-decide="${id}"],[data-quiz="${id}"]`); if(!sel){ return; }
+  const b=findBlock(id); const tmp=document.createElement('div'); tmp.innerHTML=renderBlock(b); sel.replaceWith(tmp.firstElementChild); restoreFields(); }
+main.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-nav]'); if(a){ e.preventDefault(); view=a.dataset.nav; render(); window.scrollTo(0,0); return; }
+  const t=e.target.closest('button'); if(!t) return;
+  const d=t.dataset;
+  if(d.go){ const [dv,st]=d.go.split(':'); view=dv; openState[st]=true; render(); const el=main.querySelector(`[data-st="${st}"]`); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  if(d.qa){ const [id,i]=d.qa.split(':'); S.ans[id]=+i; save(); rerenderBlock(id); return; }
+  if(d.mcheck){ S.checked[d.mcheck]=true; save(); rerenderBlock(d.mcheck); return; }
+  if(d.xcheck){ S.checked[d.xcheck]=true; save(); rerenderBlock(d.xcheck); return; }
+  if(d.dcheck){ S.checked[d.dcheck]=true; save(); rerenderBlock(d.dcheck); return; }
+  if(d.ocheck){ S.checked[d.ocheck]=true; save(); rerenderBlock(d.ocheck); return; }
+  if(d.mv){ const [id,pos,dir]=d.mv.split(':'); const o=S.ans[id]; const p=+pos,q=p+(+dir); if(q>=0&&q<o.length){ [o[p],o[q]]=[o[q],o[p]]; S.checked[id]=false; save(); rerenderBlock(id);} return; }
+  if(d.ampk){ const [id,k]=d.ampk.split(':'); S.amp[id]=k; save(); main.querySelectorAll(`[data-amp="${id}"] button`).forEach(b=>b.classList.toggle('on',b.dataset.ampk===d.ampk)); return; }
+  if(d.addq){ const inp=document.getElementById(d.addq==='free'?'in_qs_free':'in_'+d.addq); const v=inp.value.trim(); if(v){ S.qs.push({t:v,d:false}); save(); inp.value=''; if(view==='qs') render(); else t.textContent='✔ gespeichert'; } return; }
+  if(d.qdel!==undefined){ S.qs.splice(+d.qdel,1); save(); render(); return; }
+  if(d.timer){ const [id,min]=d.timer.split(':'); startTimer(id,+min); return; }
+  if(d.ref){ const [rid,mid]=d.ref.split(':'); const b=findBlock(mid); const out=document.getElementById('ref_'+rid);
+    out.innerHTML = '<table><tr><th>Gegenstand</th><th>Meine Wahl</th><th>Richtig</th></tr>'+b.items.map((it,i)=>{ const v=S.ans[mid+'.'+i]||'–'; const ok=v===it[1]; return `<tr><td>${esc(it[0])}</td><td>${esc(v)} ${ok?'✔':'✘'}</td><td>${esc(it[1])}</td></tr>`; }).join('')+'</table><p class="small">Hinweis: Die Zuordnung bestimmt der Hygieneplan Ihres Hauses (z. B. Desinfektionsplan, Aufbereitungsrichtlinie). Das ist eine Lernzuordnung.</p>'; return; }
+  if(d.lkres){ document.getElementById('lkres').innerHTML=lkHtml(); return; }
+  if(d.export){ doExport(d.export); return; }
+  if(d.reset){ if(t.dataset.armed){ S={name:'',done:{},ans:{},qs:[],amp:{},vid:S.vid,checked:{}}; save(); render(); } else { t.dataset.armed='1'; t.textContent='Wirklich löschen? Nochmal tippen'; } return; }
+});
+function startTimer(id,min){
+  clearInterval(timers[id]); let sec=min*60; const el=document.getElementById('tm_'+id);
+  const tick=()=>{ const e=document.getElementById('tm_'+id); if(!e){ clearInterval(timers[id]); return; } const m=Math.floor(sec/60), s=sec%60; e.textContent=(sec>=0?'':'+')+String(Math.abs(m)).padStart(2,'0')+':'+String(Math.abs(s)).padStart(2,'0'); sec--; };
+  tick(); timers[id]=setInterval(tick,1000);
+}
+function lkHtml(){
+  const qs=[]; DS.forEach(d=>d.stations.forEach(s=>s.blocks.forEach(b=>{ if(b.t==='quiz' && b.id.startsWith('lk')) qs.push(b); })));
+  const answered=qs.filter(q=>S.ans[q.id]!==undefined);
+  const right=qs.filter(q=>S.ans[q.id]===q.c).length;
+  const wrong=qs.filter(q=>S.ans[q.id]!==undefined && S.ans[q.id]!==q.c);
+  let h=`<div class="res">${right} von ${qs.length} richtig (${answered.length} beantwortet)</div>`;
+  if(answered.length<qs.length) h+='<p class="small">Sie haben noch nicht alle Fragen beantwortet.</p>';
+  if(wrong.length){ h+='<p><b>Meine Fehlerliste:</b></p><ul>'+wrong.map(q=>`<li><span class="pill">${esc(q.topic)}</span> ${esc(q.q)}<br><span class="small">${esc(q.exp)}</span></li>`).join('')+'</ul>'; }
+  else if(answered.length===qs.length) h+='<p>Keine Fehler. Gut!</p>';
+  return h;
+}
+function exportText(){
+  const L=[]; L.push('Lernpfad CE05.4 Hygiene und Infektionsprävention'); L.push('Name: '+(S.name||'(nicht angegeben)')); L.push('Datum: '+new Date().toLocaleDateString('de-DE')); L.push('');
+  DS.forEach(d=>{ L.push('=== '+d.title+' ===');
+    d.stations.forEach(s=>{ if(s.checkin) return; L.push(''); L.push('# '+s.title+(S.done[s.id]?' [erledigt]':' [offen]'));
+      s.blocks.forEach(b=>{
+        if(b.t==='ta'){ L.push('- '+b.label+' '+(S.ans[b.id]||'–')); }
+        if(b.t==='match'){ b.items.forEach((it,i)=>L.push('- '+it[0]+' -> '+(S.ans[b.id+'.'+i]||'–'))); }
+        if(b.t==='quiz'){ const a=S.ans[b.id]; L.push('- '+b.q+' -> '+(a===undefined?'–':(b.opts[a]+(a===b.c?' (richtig)':' (falsch)')))); }
+        if(b.t==='decide'){ b.rows.forEach((r,i)=>{ const v=S.ans[b.id+'.'+i]; L.push('- '+r.k+': '+(v===undefined||v===''?'–':r.o[+v])+' | Begründung: '+(S.ans[b.id+'.'+i+'.why']||'–')); }); }
+        if(b.t==='chk'){ L.push('- Checkliste: '+b.items.map((t,i)=>(S.ans[b.id+'.'+i]?'[x] ':'[ ] ')+t).join('; ')); }
+        if(b.t==='multi'){ L.push('- '+b.prompt+' '+b.items.filter((it,i)=>S.ans[b.id+'.'+i]).map(it=>it[0]).join('; ')); }
+        if(b.t==='order'){ const o=S.ans[b.id]; if(o) L.push('- Reihenfolge: '+o.map(i=>b.items[i]).join(' > ')); }
+        if(b.t==='script'){ for(let i=0;i<b.n;i++){ const g=k=>S.ans[b.id+'.'+i+'.'+k]||'–'; L.push('- Szene '+(i+1)+': Bild: '+g('img')+' | Text: '+g('txt')+' | Quelle: '+g('src')); } }
+        if(b.t==='ampel'){ L.push('- Lernstand: '+({g:'sicher',y:'unsicher',r:'Hilfe nötig'}[S.amp[b.id]]||'–')); }
+      }); }); L.push(''); });
+  L.push('=== Fragenspeicher ==='); S.qs.forEach(q=>L.push((q.d?'[geklärt] ':'[offen] ')+q.t));
+  return L.join('\n');
+}
+async function doExport(kind){
+  const txt=exportText(); const msg=document.getElementById('exportmsg');
+  if(kind==='file'){ const blob=new Blob([txt],{type:'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Lernpfad_Hygiene_'+(S.name||'Antworten').replace(/[^\wäöüÄÖÜß-]+/g,'_')+'.txt'; document.body.appendChild(a); a.click(); a.remove(); msg.textContent='Datei erzeugt (Ordner „Downloads“).'; }
+  else if(kind==='share'){ if(navigator.share){ try{ await navigator.share({title:'Lernpfad Hygiene',text:txt}); msg.textContent='Geteilt.'; }catch(e){ msg.textContent='Teilen abgebrochen.'; } } else { msg.textContent='Teilen wird hier nicht unterstützt. Nutze „Als Textdatei sichern“.'; } }
+  else { try{ await navigator.clipboard.writeText(txt); msg.textContent='In die Zwischenablage kopiert.'; }catch(e){ msg.textContent='Kopieren nicht möglich. Nutze „Als Textdatei sichern“.'; } }
+}
+
+load(); render();
+</script>
+</body>
+</html>

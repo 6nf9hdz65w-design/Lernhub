@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfad Akuter Schmerz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: ruhige Lesespalte mit fester Sprungleiste; Etappen als aufklappbare Karten, 90-Minuten-Plan als Zeitleiste */
+:root{
+  --ink:#14232e;
+  --paper:#f1f5f7;
+  --card:#ffffff;
+  --line:#d3dde4;
+  --accent:#0d7c70;
+  --accent-soft:#e0f0ed;
+  --alarm:#c93d1f;
+  --alarm-soft:#fbe9e4;
+  --muted:#52646f;
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 72px}
+header.hero{padding:36px 0 18px}
+.eyebrow{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero h1{font-size:clamp(2rem,6vw,3.1rem);margin:6px 0 10px}
+.hero p{max-width:62ch;color:var(--muted)}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:8px;overflow-x:auto}
+nav.jump a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-top:34px}
+section>h2{font-size:1.7rem;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.facts{display:grid;gap:10px 18px;grid-template-columns:max-content 1fr;margin:0}
+.facts dt{font-weight:600}
+.facts dd{margin:0;color:var(--muted)}
+.goals{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 18px;min-height:48px}
+.cta:hover{background:#0a655b}
+
+/* Zeitleiste */
+.tl{display:flex;gap:3px;margin:14px 0 6px}
+.tl span{display:block;min-width:0;border-radius:8px;padding:8px 2px;text-align:center;color:#fff;font-size:.82rem;font-weight:600;line-height:1.2;overflow:hidden;background:var(--accent)}
+.tl span.b{background:var(--alarm)}
+.tl span.n{background:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.96rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.note{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin-top:12px}
+
+/* Etappen */
+details.et{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.et[open]{border-color:var(--accent)}
+details.et summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:60px}
+details.et summary::-webkit-details-marker{display:none}
+.no{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:700}
+.no.b{background:var(--alarm)}
+.ti{font-family:var(--font-display);font-weight:600;font-size:1.12rem}
+.su{display:block;font-size:.9rem;color:var(--muted);font-family:var(--font-body);font-weight:400}
+.chev{margin-left:auto;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+.body{padding:0 16px 16px 66px;display:grid;gap:8px 16px;grid-template-columns:max-content 1fr}
+.body dt{font-weight:600;color:var(--accent)}
+.body dd{margin:0}
+.body .badge{display:inline-block;background:var(--accent-soft);color:#08574f;border-radius:99px;padding:2px 10px;font-size:.88rem;font-weight:600}
+.tools{display:flex;gap:10px;margin-bottom:12px}
+.tools button{font:inherit;font-weight:600;background:transparent;border:2px solid var(--accent);color:var(--accent);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.tools button:hover{background:var(--accent-soft)}
+.case{border-left:5px solid var(--alarm);background:var(--alarm-soft);border-radius:8px;padding:12px 14px;margin:0 0 12px}
+/* Kern / Zusatz / Impuls */
+:root{--kern:#2e7d4f;--kern-soft:#e1f1e8;--zus:#c8721a;--zus-soft:#fbeedc;--imp:#2c5aa0;--imp-soft:#e3ebf7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;font-size:.92rem}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px}
+.tag{display:inline-block;font-family:var(--font-body);font-size:.78rem;font-weight:600;border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+details.et.kern{border-left:8px solid var(--kern)}
+details.et.zus{border-left:8px solid var(--zus)}
+.tag.kern{background:var(--kern-soft);color:#1d5a37}
+.tag.zus{background:var(--zus-soft);color:#8a4b0c}
+.tag.imp{background:var(--imp-soft);color:#1f4580}
+.tl span.i{background:var(--imp)}
+.tl span.k{background:var(--kern)}
+tr.i td{background:var(--imp-soft)}
+tr.k td{background:var(--kern-soft)}
+tr.n td{background:#fff}
+.tl-cap{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+@media (max-width:560px){
+  .body{grid-template-columns:1fr;padding-left:16px}
+  .facts{grid-template-columns:1fr}
+  .tl span{font-size:0;padding:8px 0}
+}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="eyebrow">Lernpfad für die Pflegeausbildung</div>
+  <h1>Akuter Schmerz</h1>
+  <p>Sieben Etappen und ein Endgegner führen von der Definition bis zum Expertenstandard. Grundlage sind der Expertenvortrag und die PowerPoint „Akuter Schmerz“ (M. Jurek, Mai 2025). Alles ist als Detektivspiel gerahmt. Für 90 Minuten gibt es einen Kern mit drei Expertenimpulsen, der Rest ist Zusatz in Eigenarbeit.</p>
+ </header>
+ <nav class="jump" aria-label="Abschnitte">
+  <a href="#ueberblick">Überblick</a><a href="#kompakt">90 Minuten</a><a href="#impulse">Impulse</a><a href="#spiel">Spielrahmen</a><a href="#etappen">Etappen</a><a href="#elemente">Spielelemente</a><a href="#hinweise">Hinweise</a>
+ </nav>
+
+ <section id="ueberblick">
+  <h2>Überblick</h2>
+  <div class="grid">
+   <div class="panel"><dl class="facts">
+     <dt>Zielgruppe</dt><dd>Auszubildende Pflege</dd>
+     <dt>Umfang</dt><dd>Kern: 90 Minuten mit drei Expertenimpulsen. Zusatz: Eigenarbeit, vollständig etwa 8 bis 10 Unterrichtsstunden (Annahme)</dd>
+     <dt>Form</dt><dd>Aufgaben in Teams von drei bis vier Personen, jede Person mit eigenem iPad zum Nachschlagen und Spielen</dd>
+     <dt>Aufbau</dt><dd>Pro Etappe Lernziel, Input, Aktivität, Spielelement und Check</dd>
+   </dl></div>
+   <div class="panel"><h3 style="margin-bottom:8px;font-size:1.05rem">Lernziele</h3><ol class="goals">
+     <li>Schmerz definieren und Merkmale beschreiben</li>
+     <li>Die vier Phasen der Schmerzentstehung verstehen</li>
+     <li>Schmerzarten, Qualitäten und Lokalisation benennen</li>
+     <li>Akuten und chronischen Schmerz unterscheiden</li>
+     <li>Schmerzerfassung: Instrumente kennen und einsetzen</li>
+     <li>Koanalgetika und ergänzende Maßnahmen einordnen</li>
+     <li>Bedeutung des Expertenstandards Schmerz verstehen</li>
+   </ol></div>
+  </div>
+  <p style="margin-top:14px"><a class="cta" href="https://claude.ai/artifact/8zKUenyYzuRPPLfeBaBzvF">Zum Browserspiel „Schmerzdetektive“</a></p>
+ </section>
+
+ <section id="kompakt">
+  <h2>Ablauf in 90 Minuten</h2>
+  <p>Der Expertenvortrag bleibt als Rahmen: drei Impulse von je zehn Minuten, dazwischen die passenden Spielblöcke. Alle weiteren Etappen sind Zusatz in Eigenarbeit.</p>
+  <div class="legend" aria-label="Legende">
+   <span><i style="background:var(--imp)"></i>Expertenimpuls (30 min)</span>
+   <span><i style="background:var(--kern)"></i>Kern-Spielblock (40 min)</span>
+   <span><i style="background:var(--alarm)"></i>Endgegner</span>
+   <span><i style="background:var(--ink)"></i>Rahmen (10 min)</span>
+  </div>
+  <div class="tl" role="img" aria-label="Zeitleiste der 90 Minuten">
+   <span class="n" style="flex:5" title="Einstieg">5</span><span class="i" style="flex:10" title="Impuls 1">10</span><span class="k" style="flex:10" title="Schmerzreise">10</span><span class="i" style="flex:10" title="Impuls 2">10</span><span class="k" style="flex:10" title="Messen">10</span><span class="i" style="flex:10" title="Impuls 3">10</span><span class="k" style="flex:15" title="Therapie-Leiter">15</span><span class="b" style="flex:15" title="Fall Frau K.">15</span><span class="n" style="flex:5" title="Abschluss">5</span>
+  </div>
+  <p class="tl-cap">Minuten je Block, von links nach rechts wie in der Tabelle.</p>
+  <div class="panel scroll" style="padding:6px 8px">
+   <table>
+    <thead><tr><th>Zeit</th><th>Block</th><th>Inhalt</th><th>Material</th></tr></thead>
+    <tbody>
+     <tr class="n"><td class="t">0–5 min</td><td>Einstieg</td><td>Story und Teams. Fallfrage: Patient nennt NRS 8, wirkt entspannt, was tun? Schmerz ist immer subjektiv.</td><td>Teamkarten, Laufzettel</td></tr>
+     <tr class="i"><td class="t">5–15 min</td><td><b>Impuls 1</b></td><td>Was ist Schmerz und wie entsteht er? Definition, vier Phasen am Schnitt in den Finger.</td><td>Folien, Tafel</td></tr>
+     <tr class="k"><td class="t">15–25 min</td><td>Schmerzreise (Etappe 2)</td><td>Rollenstaffel „Schnitt in den Finger“, danach Zuordnung: wo greifen Ibuprofen und Opioide an?</td><td>Rollenkarten, Wirkstoffkarten</td></tr>
+     <tr class="i"><td class="t">25–35 min</td><td><b>Impuls 2</b></td><td>Welche Schmerzen gibt es und wie erfasse ich sie? Arten, akut und chronisch, Skalen.</td><td>Folien, Tafel</td></tr>
+     <tr class="k"><td class="t">35–45 min</td><td>Messen (Etappe 5)</td><td>„Welches Instrument für wen?“ mit vier Personenkarten, dann Partnerübung Schmerzgespräch</td><td>Personenkarten, Skalenvorlagen</td></tr>
+     <tr class="i"><td class="t">45–55 min</td><td><b>Impuls 3</b></td><td>Wie behandle ich Schmerz? WHO-Stufenschema, Koanalgetika, Expertenstandard.</td><td>Folien, Tafel</td></tr>
+     <tr class="k"><td class="t">55–70 min</td><td>Therapie-Leiter (Etappe 6)</td><td>Leiter bauen (Stufen I bis III, Koanalgetika, Supportiva), dann Lückentext zum DNA-Merksatz</td><td>Wirkstoffkarten, Leiter-Plakat</td></tr>
+     <tr class="k"><td class="t">70–85 min</td><td>Endgegner: Fall Frau K.</td><td>Einschätzen, Bewerten gegen die Zielwerte 3 (Ruhe) und 5 (Belastung), Handeln und Rückmelden</td><td>Fallkarte</td></tr>
+     <tr class="n"><td class="t">85–90 min</td><td>Abschluss</td><td>Sterne zählen, Rangverleihung, eine Mitnahme-Frage pro Team</td><td>Laufzettel</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="note" style="border-left-color:var(--zus);background:var(--zus-soft)"><b>Zusatz in Eigenarbeit:</b> Alarmanlage (Etappe 1), Schmerzarten-Safari (Etappe 3), Akut oder chronisch (Etappe 4), Expertenstandard im Detail (Etappe 7) und das vollständige Browserspiel. Wer schneller fertig ist oder zuhause weiterüben möchte, spielt diese Fälle selbst.</div>
+ </section>
+
+ <section id="impulse">
+  <h2>Die drei Expertenimpulse</h2>
+  <p>Je etwa zehn Minuten, mit insgesamt 15 bis 18 Folien (fünf bis sechs pro Impuls). Die Folien sind für die digitale Tafel gebaut: große Bilder, wenig Text, schrittweises Einblenden.</p>
+  <p style="margin-top:10px"><a class="cta" href="https://claude.ai/artifact/WuchPeCNgRfoGiR6nv9Jvu">Zu den Folien (18 Folien)</a></p>
+  <div class="panel scroll" style="margin-top:10px;padding:6px 8px">
+   <table>
+    <thead><tr><th>Impuls</th><th>Inhalt und Zeit</th><th>Bleibt draußen</th></tr></thead>
+    <tbody>
+     <tr><td><b>1</b> Was ist Schmerz und wie entsteht er?</td><td>Definition: subjektiv, Alarmgeber (2 min). Historie in einem Satz. Vier Phasen am Beispiel des Schnitts in den Finger: Transduktion, Transmission, Wahrnehmung, Modulation (7 min), mit Hinweis, wo Ibuprofen und Opioide angreifen.</td><td>Schmerztheorien, ausführliche Historie</td></tr>
+     <tr><td><b>2</b> Welche Schmerzen gibt es und wie erfasse ich sie?</td><td>Wichtigste Arten: nozizeptiv, neuropathisch, viszeral, Phantomschmerz (3 min). Akut und chronisch mit Schmerzgedächtnis (2 min). Skalen: NRS, Gesichterskala, Schmerztagebuch und wer welches Instrument bekommt (5 min).</td><td>Liste der vielen Sonderformen, experimentelle Algesimetrie</td></tr>
+     <tr><td><b>3</b> Wie behandle ich Schmerz?</td><td>WHO-Stufenschema mit DNA-Merksatz (4 min). Koanalgetika und Supportiva (2 min). Zusatztherapien, nur die bekanntesten (1 min). Expertenstandard mit den Zielwerten 3 in Ruhe und 5 bei Belastung (3 min).</td><td>Seltene Verfahren der Zusatztherapie</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <section id="spiel">
+  <h2>Spielrahmen: Die Schmerzdetektive</h2>
+  <div class="grid">
+   <div class="panel"><b>Story</b><p class="muted">Die Lernenden sind ein Team neu eingestellter Schmerzdetektive auf Station. Jede Etappe ist ein Fall. Am Ende wartet ein komplexer Patientenfall als Endgegner.</p></div>
+   <div class="panel"><b>Sterne und Punkte</b><p class="muted">Lange Fassung: Pro Etappe bis zu 100 Punkte, Endgegner bis zu 200, gesamt maximal 900. Kern mit vier Spielblöcken: pro Block 0 bis 3 Sterne je Team, maximal 12. Das Browserspiel mit allen sechs Fällen rechnet mit maximal 18.</p></div>
+   <div class="panel"><b>Abzeichen</b><p class="muted">Eins je Etappe, dazu Teamabzeichen wie „Gutes Nachfragen“ oder „Erklärt es verständlich“. So zählt nicht nur Faktenwissen.</p></div>
+  </div>
+  <div class="panel scroll" style="margin-top:12px;padding:6px 8px">
+   <table style="min-width:520px">
+    <thead><tr><th>Rang</th><th>Lange Fassung (Punkte)</th><th>Kern, vier Blöcke (Sterne)</th></tr></thead>
+    <tbody>
+     <tr><td>Schmerzlehrling</td><td>ab 0</td><td>bis 3</td></tr>
+     <tr><td>Schmerzdetektiv</td><td>ab 250</td><td>4 bis 7</td></tr>
+     <tr><td>Schmerzprofi</td><td>ab 500</td><td>8 bis 10</td></tr>
+     <tr><td>Pain Nurse Junior</td><td>ab 750</td><td>ab 11</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="note"><b>Regeln, die Druck herausnehmen:</b> Fehler kosten keine Punkte, sondern führen zu einem Hinweis und einem zweiten Versuch mit halber Punktzahl. Gespielt wird in festen Teams, die Rangliste zeigt nur Teams. Jedes Team hat pro Etappe einen Joker („Skript einsehen“).</div>
+ </section>
+
+ <section id="etappen">
+  <h2>Die Etappen</h2>
+  <div class="legend"><span><i style="background:var(--kern)"></i>Kern, 90 Minuten</span><span><i style="background:var(--zus)"></i>Zusatz, Eigenarbeit</span></div>
+  <div class="tools"><button id="openAll" type="button">Alle öffnen</button><button id="closeAll" type="button">Alle schließen</button></div>
+  <div id="list"></div>
+  <p class="note"><b>Hinweis für die Praxisbezüge:</b> Medikamente und Dosierungen sind ärztliche Anordnung. Im Lernpfad geht es um Einordnen, Beobachten und Rückmelden. Die BtM-Richtlinie ist jeweils zu beachten.</p>
+ </section>
+
+ <section id="elemente">
+  <h2>Spielelemente im Überblick</h2>
+  <p>Die meisten Elemente kommen mit Papierkarten aus. Digitale Varianten laufen auf dem iPad im Browser.</p>
+  <div class="panel scroll" style="margin-top:10px;padding:6px 8px">
+   <table>
+    <thead><tr><th>Spielelement</th><th>Etappe</th><th>Umsetzung</th><th>Vorbereitung</th></tr></thead>
+    <tbody>
+     <tr><td>Sortier-Rennen, Zeitstrahl</td><td>1, 4</td><td>Wortkarten und Plakate, Zeit stoppen</td><td>gering</td></tr>
+     <tr><td>Rollenstaffel „Schmerzreise“</td><td>2</td><td>Rollenkarten, Körper als Nervenbahn</td><td>gering</td></tr>
+     <tr><td>Karten- und Memory-Spiele</td><td>3, 6</td><td>Karten mit Aussagen, Wirkstoffen, Schmerzarten</td><td>mittel</td></tr>
+     <tr><td>Entscheidungsweiche</td><td>4, Endgegner</td><td>Mini-Geschichte mit Wahlmöglichkeiten</td><td>mittel</td></tr>
+     <tr><td>Escape-Rätsel mit Zahlenschloss</td><td>5</td><td>Aufgaben liefern Ziffern für einen Code</td><td>mittel</td></tr>
+     <tr><td>Quiz-Duell</td><td>1, 6, 7</td><td>Browser-Quiz auf dem iPad oder Handzeichen</td><td>gering bis mittel</td></tr>
+     <tr><td>Punkte, Ränge, Abzeichen</td><td>alle</td><td>Laufzettel pro Team, Urkunde am Ende</td><td>gering</td></tr>
+     <tr><td>Fallsimulation „Endgegner“</td><td>Abschluss</td><td>Rollenspiel mit Beobachtung und Feedback</td><td>mittel</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="note"><b>Worauf zu achten ist:</b> Wettbewerb nur zwischen Teams, nie über Einzelne. Nach jeder Etappe kurz auswerten, was fachlich hängen geblieben ist. Teamabzeichen für Gesprächsführung und Begründung gleichen aus, dass ein Punktesystem sonst nur Faktenwissen belohnt.</div>
+ </section>
+
+ <section id="hinweise">
+  <h2>Fachliche Hinweise zu den Unterlagen</h2>
+  <p>Diese Stellen würde ich vor dem Einsatz prüfen. Ich habe sie nicht mit Quellen abgeglichen, es sind Hinweise zum Gegenprüfen.</p>
+  <div class="panel scroll" style="margin-top:10px;padding:6px 8px">
+   <table>
+    <thead><tr><th>Stelle in den Unterlagen</th><th>Hinweis</th></tr></thead>
+    <tbody>
+     <tr><td>Glutamat meiden bei chronischen Schmerzen („laut einer Studie“)</td><td>Ohne Quellenangabe und wirkt überzogen. Beleg prüfen oder weglassen.</td></tr>
+     <tr><td>Substanz P: „Gegenspieler Antidepressiva“; NMDA-Antagonisten als „Koanalgetika Antidepressiva“</td><td>Mechanismen werden vermischt. Antidepressiva und NMDA-Antagonisten sind verschiedene Wirkgruppen.</td></tr>
+     <tr><td>Zentraler Schmerz: periphere Analgetika wirkungslos „wegen Blut-Hirn-Schranke“</td><td>Die Begründung wirkt verkürzt. Koanalgetika sind bei zentralen Schmerzen oft wichtiger.</td></tr>
+     <tr><td>Regionalanästhesie bei Phantomschmerz als „WHO Stufe IV“</td><td>Das Stufenschema der Unterlagen kennt nur drei Stufen. Begriff klären.</td></tr>
+     <tr><td>Stufenwechsel „bei NRS über 3“ und Zielwerte im Expertenstandard (3 in Ruhe, 5 bei Belastung)</td><td>Beide Schwellen nebeneinander stellen und erklären, sonst entstehen Missverständnisse.</td></tr>
+     <tr><td>Namen und Tippfehler: Decartes, Sauncers, Huches, Noncirezeptoren, „Araichische Kulturen“, „Numerische Rangskala“</td><td>Richtig: Descartes, Saunders, Hughes, Nozizeptoren, archaische Kulturen, Numerische Rating-Skala.</td></tr>
+     <tr><td>Liste der Schmerzarten (Folie 18)</td><td>Mischt Einteilungen nach Mechanismus, Ort und Ursache. Im Lernpfad nach diesen drei Dimensionen sortieren.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+</div>
+
+<script>
+var ET = [
+ {n:"1", k:"z", t:"Die Alarmanlage", s:"Definition und Geschichte",
+  d:[["Lernziel","Schmerz nach IASP definieren; erklären, warum Schmerz immer subjektiv ist und ernst genommen wird."],
+     ["Input","Definition, Schutzfunktion, gestörte Wahrnehmung (z. B. Neuropathie), Historie von der Antike bis 1809."],
+     ["Aktivität","Die Definition liegt als Wortkarten vor und wird im Team zusammengesetzt. Danach legt das Team Karten zur Geschichte (Mohn/Opium, „Buße tun“, Descartes 1664, Morphium 1809, Headsche Zonen, Frey) auf einen Zeitstrahl."],
+     ["Spielelement","Sortier-Rennen gegen die Uhr, danach Wahr/Falsch-Runde (z. B. „Was ich nicht messen kann, gibt es nicht“)."],
+     ["Check","Ein Patient nennt NRS 8, wirkt aber entspannt. Wie reagiert das Team? Erwartung: Angabe ernst nehmen, nachfragen."],
+     ["Abzeichen","Ich glaube dem Schmerz"]]},
+ {n:"2", k:"k", t:"Die Schmerzreise", s:"Vier Phasen der Schmerzentstehung",
+  d:[["Lernziel","Transduktion, Transmission, Wahrnehmung und Modulation in der richtigen Reihenfolge erklären."],
+     ["Input","Nozizeptoren, Mediatoren (Histamin, Serotonin, Prostaglandine, Kinine), A-delta- und C-Fasern, Rückenmark, Thalamus, Kortex, Endorphine. Erklärvideo aus der PowerPoint."],
+     ["Aktivität","Staffel im Klassenraum: Ein Schnitt in den Finger wird als Reiz „weitergegeben“. Teammitglieder spielen Nozizeptor, Rückenmark, Thalamus, Kortex und Endorphine, jeweils mit einer Rollenkarte."],
+     ["Spielelement","Reihenfolge-Puzzle plus Zuordnung „Wo greift was an?“ (Ibuprofen/ASS hemmen die Prostaglandinsynthese, Opioide wirken über Opioidrezeptoren in der Transmission)."],
+     ["Check","Beschriftete Skizze der vier Phasen aus dem Kopf."],
+     ["Abzeichen","Reiseleiter durchs Nervensystem"]]},
+ {n:"3", k:"z", t:"Die Schmerzarten-Safari", s:"Arten, Qualitäten, Lokalisation",
+  d:[["Lernziel","Schmerzarten, Qualitäten und Lokalisation unterscheiden und beschreiben."],
+     ["Input","Nozizeptiv, neuropathisch, viszeral, somatisch, reflektorisch, Deafferenzierung/Phantomschmerz, dysfunktional, Mixed Pain. Sensorische und affektive Qualitäten, Lokalisation, Umstände, Auslöser, übertragener und projizierter Schmerz, Schmerzäußerungen."],
+     ["Aktivität","„Wer bin ich?“-Kartenspiel: Jede Karte trägt eine Patientenaussage („Brennen und Kribbeln in den Füßen, Diabetes seit Jahren“), das Team ordnet die Schmerzart zu und begründet. Dazu eine Beobachtungsaufgabe: Welche Mimik, Gestik und Körperreaktionen deuten auf Schmerz hin?"],
+     ["Spielelement","Memory (Schmerzart und typisches Merkmal) und Begriffsduell „sensorisch oder affektiv?“."],
+     ["Check","Drei kurze Patientenaussagen selbst einordnen."],
+     ["Abzeichen","Schmerzarten-Kenner"]]},
+ {n:"4", k:"z", t:"Akut oder chronisch?", s:"Schmerzgedächtnis",
+  d:[["Lernziel","Akuten und chronischen Schmerz mit Ursachen und Auswirkungen unterscheiden; das Schmerzgedächtnis erklären."],
+     ["Input","Akut: Symptom mit Schutzfunktion, unter 3 Monaten. Chronisch: eigenes Krankheitsbild, über 3 Monate, Chronifizierung als mehrdimensionales Geschehen. Schmerzgedächtnis, präventive Analgesie, Phantomschmerz und Spiegeltherapie."],
+     ["Aktivität","Sortier-Challenge mit Aussagenkarten („Dient dem Schutz“, „Zeitliche Grenze nicht absehbar“, „Fördert Wundheilung durch Schonhaltung“) auf zwei Plakaten. Danach eine Entscheidungsweiche als Mini-Geschichte: Was passiert, wenn starke Schmerzreize unzureichend behandelt werden?"],
+     ["Spielelement","Story-Verzweigung in Kleingruppen, jede Gruppe wählt einen Weg und begründet ihn."],
+     ["Check","Drei Sätze: Warum ist rechtzeitige Schmerzbehandlung auch Vorbeugung?"],
+     ["Abzeichen","Dem Schmerzgedächtnis zuvorkommen"]]},
+ {n:"5", k:"k", t:"Schmerz messbar machen", s:"Assessment",
+  d:[["Lernziel","Eindimensionale und mehrdimensionale Instrumente nennen und passend zur Person auswählen."],
+     ["Input","NRS, VAS, VRS, Smiley-Analogskala, FPS-R. Schmerztagebuch, Schmerzgespräch, körperliche Untersuchung. Expertenstandard als Rahmen."],
+     ["Aktivität","„Welches Instrument für wen?“: Personenkarten (Kind ab vier Jahren, Mensch mit Demenz, Mensch mit geringen Deutschkenntnissen, Erwachsener nach Operation). Danach Partnerübung: Schmerzgespräch mit offenen Fragen führen (Ort, Qualität, Verlauf, Auslöser) und ein Schmerztagebuch-Blatt ausfüllen."],
+     ["Spielelement","Escape-Rätsel: Die Lösung des Zahlenschlosses ergibt sich aus den Zielwerten der Schmerzskala (Ruhe und Belastung, siehe Etappe 7)."],
+     ["Check","Eine Person im Team stellt die Schmerzfragen, die andere beobachtet und gibt Rückmeldung."],
+     ["Abzeichen","Gutes Nachfragen"]]},
+ {n:"6", k:"k", t:"Die Therapie-Leiter", s:"WHO-Stufenschema und Begleitmaßnahmen",
+  d:[["Lernziel","WHO-Stufenschema und Prinzipien der Schmerztherapie erklären; Koanalgetika, Supportiva und ergänzende Maßnahmen einordnen."],
+     ["Input","DNA-Merksatz (Durch den Mund, Nach der Uhr, Auf der Leiter), Basis- und Bedarfsmedikation, Stufen I bis III, Koanalgetika, Supportiva und Adjuvanzien, nicht-medikamentöse Verfahren (Kälte/Wärme, Entspannung, Physiotherapie, Edukation, Selbsthilfegruppen)."],
+     ["Aktivität","Das Team baut die Leiter: Wirkstoffkarten (Nicht-Opioide, niedrig- und hochpotente Opioide) kommen auf die richtige Stufe, Koanalgetika und Supportiva als Begleitkarten daneben. Zweite Runde: ein „Werkzeugkoffer“ nicht-medikamentöser Maßnahmen, den das Team nach Situation (Verspannung, Angst, Phantomschmerz) bestückt."],
+     ["Spielelement","Lückentext-Duell zum DNA-Merksatz und Kartenspiel „Stufe rauf oder bleiben?“ mit kurzen Situationen."],
+     ["Check","Jede Person erklärt in zwei Sätzen, warum ein Opioid allein nicht die ausbalancierte Lösung ist."],
+     ["Abzeichen","Leiter-Baumeister"]]},
+ {n:"7", k:"z", t:"Der Expertenstandard als Landkarte", s:"E1 bis E5. Im Kern steckt er in Impuls 3 und im Fall Frau K.",
+  d:[["Lernziel","Bedeutung des Expertenstandards Schmerz (2020) für die Schmerzbehandlung verstehen."],
+     ["Input","Ziel und Ergebnisse E1 bis E5. Zielwerte: schmerzfrei oder höchstens 3/10 in Ruhe und 5/10 bei Belastung (NRS). Stufenwechsel erwägen, wenn der Wert über 3 liegt."],
+     ["Aktivität","Fünf Fallschnipsel („Die Dokumentation der Nebenwirkungen fehlt“, „Die Angehörige weiß nicht, wie sie Schmerz mitteilen kann“) werden E1 bis E5 zugeordnet."],
+     ["Spielelement","Zuordnungs-Sprint im Team, anschließend Quiz mit Kurzantworten."],
+     ["Abzeichen","Standard-Kenner"]]},
+ {n:"!", b:1, k:"k", t:"Endgegner: Der Fall Frau K.", s:"Fallsimulation mit fünf Stationen",
+  case:"Frau K., 72 Jahre, 2. Tag nach Hüft-Operation: In Ruhe NRS 2, bei der Mobilisation NRS 6. Sie sagt: „Das geht schon, ich will nicht jammern.“ Sie ist seit gestern verstopft und mag nicht essen. (Frei erfundener Beispielfall.)",
+  d:[["Station 1","Einschätzen: Welches Instrument, welche Fragen? Was fällt an Mimik und Verhalten auf?"],
+     ["Station 2","Bewerten: Wie ist NRS 6 bei Belastung gegenüber den Zielwerten des Expertenstandards einzuordnen?"],
+     ["Station 3","Handeln: Was meldet das Team wem? Welche Bedarfsmedikation und welche nicht-medikamentösen Maßnahmen sind denkbar? Die Anordnung bleibt ärztlich."],
+     ["Station 4","Nebenwirkungen: Welche Beobachtungen und welche unterstützenden Maßnahmen gehören dazu?"],
+     ["Station 5","Beraten: Wie erklärt das Team Frau K. und ihrer Tochter, warum sie Schmerzen mitteilen soll?"],
+     ["Abschluss","Rangverleihung („Pain Nurse Junior“ ab 750 Punkten) und eine kurze Reflexion: Was nehme ich für die nächste Schicht mit?"]]}
+];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var out="";
+ET.forEach(function(e,i){
+  out += '<details class="et '+(e.k==="k"?"kern":"zus")+'"'+(i===1?' open':'')+'><summary><span class="no'+(e.b?' b':'')+'">'+e.n+'</span><span class="ti">'+esc(e.t)+'<span class="tag '+(e.k==="k"?"kern":"zus")+'">'+(e.k==="k"?"Kern":"Zusatz")+'</span><span class="su">'+esc(e.s)+'</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>';
+  if (e.case) out += '<div style="padding:0 16px 0 66px"><p class="case">'+esc(e.case)+'</p></div>';
+  out += '<dl class="body">';
+  e.d.forEach(function(r){
+    out += '<dt>'+esc(r[0])+'</dt><dd>'+(r[0]==="Abzeichen"?'<span class="badge">'+esc(r[1])+'</span>':esc(r[1]))+'</dd>';
+  });
+  out += '</dl></details>';
+});
+document.getElementById("list").innerHTML = out;
+function setAll(v){ Array.prototype.forEach.call(document.querySelectorAll("details.et"), function(d){ d.open = v; }); }
+document.getElementById("openAll").onclick = function(){ setAll(true); };
+document.getElementById("closeAll").onclick = function(){ setAll(false); };
+</script>
+</body>
+</html>

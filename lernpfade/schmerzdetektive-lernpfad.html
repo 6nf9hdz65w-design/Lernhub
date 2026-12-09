@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schmerzdetektive Lernpfad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: eine ruhige Spalte für das iPad; Ablauf als Tabelle, Etappen als aufklappbare Karten mit Abhak-Feld */
+:root{
+  --ink:#14232e;--paper:#f1f5f7;--card:#ffffff;--line:#d3dde4;
+  --accent:#0d7c70;--accent-soft:#e0f0ed;--alarm:#c93d1f;--alarm-soft:#fbe9e4;--muted:#52646f;
+  --kern:#2e7d4f;--kern-soft:#e1f1e8;--zus:#c8721a;--zus-soft:#fbeedc;--imp:#2c5aa0;--imp-soft:#e3ebf7;
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:18px;line-height:1.55}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 72px}
+header.hero{padding:34px 0 16px}
+.eyebrow{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero h1{font-size:clamp(2rem,6vw,3rem);margin:6px 0 10px}
+.hero p{max-width:60ch;color:var(--muted)}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:8px;overflow-x:auto}
+nav.jump a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-top:32px}
+section>h2{font-size:1.65rem;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cta{display:inline-flex;align-items:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 20px;min-height:48px}
+.cta:hover{background:#0a655b}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0;font-size:.92rem}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.98rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+tr.i td{background:var(--imp-soft)}tr.k td{background:var(--kern-soft)}tr.b td{background:var(--alarm-soft)}
+.note{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin-top:12px}
+.rank{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:12px}
+.rank div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.rank b{display:block;font-family:var(--font-display);font-size:1.05rem}
+.rank span{color:var(--muted);font-size:.92rem}
+
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bar{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.tools{display:flex;gap:10px;margin-bottom:12px}
+.tools button{font:inherit;font-weight:600;background:transparent;border:2px solid var(--accent);color:var(--accent);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.tools button:hover{background:var(--accent-soft)}
+details.et{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.et.kern{border-left:8px solid var(--kern)}
+details.et.zus{border-left:8px solid var(--zus)}
+details.et[open]{border-color:var(--accent)}
+details.et.kern[open]{border-left-color:var(--kern)}details.et.zus[open]{border-left-color:var(--zus)}
+details.et summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:60px}
+details.et summary::-webkit-details-marker{display:none}
+.no{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:700}
+.no.b{background:var(--alarm)}
+.ti{font-family:var(--font-display);font-weight:600;font-size:1.1rem}
+.su{display:block;font-size:.9rem;color:var(--muted);font-family:var(--font-body);font-weight:400}
+.tag{display:inline-block;font-family:var(--font-body);font-size:.78rem;font-weight:600;border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.tag.kern{background:var(--kern-soft);color:#1d5a37}.tag.zus{background:var(--zus-soft);color:#8a4b0c}
+.chev{margin-left:auto;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+.body{padding:0 16px 16px 66px;display:grid;gap:8px 16px;grid-template-columns:max-content 1fr}
+.body dt{font-weight:600;color:var(--accent)}
+.body dd{margin:0}
+.body ul{margin:0;padding-left:1.2em}
+.done{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:6px;font-weight:600;min-height:44px}
+.done input{width:26px;height:26px;accent-color:var(--accent)}
+.badge{display:inline-block;background:var(--accent-soft);color:#08574f;border-radius:99px;padding:2px 10px;font-size:.88rem;font-weight:600}
+.lead{max-width:62ch;color:var(--muted);margin-bottom:12px}
+details.imp{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--imp);border-radius:14px;margin-bottom:12px}
+details.imp>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:64px}
+details.imp>summary::-webkit-details-marker{display:none}
+details.imp[open]>summary .chev{transform:rotate(90deg)}
+.no.imp1,.no.imp2,.no.imp3{background:var(--imp)}
+.ib{padding:0 18px 18px}
+.ib h3{font-size:1.15rem;margin:22px 0 8px;color:var(--ink)}
+.ib p{margin:6px 0}
+.ib ul,.ib ol{margin:6px 0;padding-left:1.3em;display:grid;gap:6px}
+.small{font-size:.92rem;color:var(--muted)}
+.merke{background:var(--imp-soft);border-left:5px solid var(--imp);border-radius:8px;padding:12px 14px;margin:12px 0}
+table.mini{min-width:520px;font-size:.95rem}
+table.mini th{background:transparent}
+table.mini td:first-child{white-space:nowrap}
+ol.phasen{list-style:none;padding:0;counter-reset:ph;display:grid;gap:8px}
+ol.phasen li{counter-increment:ph;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 54px}
+ol.phasen li::before{content:counter(ph);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--imp);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:700}
+details.plus{border:1px dashed var(--zus);background:var(--zus-soft);border-radius:10px;margin:12px 0;padding:0}
+details.plus>summary{cursor:pointer;font-weight:600;color:#8a4b0c;padding:10px 14px;min-height:44px;display:flex;align-items:center}
+details.plus>*:not(summary){margin-left:14px;margin-right:14px}
+details.plus>ul,details.plus>p{margin-bottom:12px}
+.treppe{display:grid;gap:6px;margin:12px 0}
+.treppe .st{display:grid;grid-template-columns:90px 1fr;gap:2px 12px;align-items:center;border-radius:10px;padding:10px 14px;color:#fff}
+.treppe .st b{font-family:var(--font-display);grid-row:span 2}
+.treppe .st span{font-weight:600}
+.treppe .st em{font-style:normal;opacity:.92;font-size:.92rem}
+.treppe .st1{background:#2c5aa0;margin-right:40px}
+.treppe .st2{background:#1f4580;margin-right:20px}
+.treppe .st3{background:#14305c}
+.dna{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:12px 0}
+.dna div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.dna b{display:block;font-family:var(--font-display);font-size:2.4rem;color:var(--imp);line-height:1}
+.dna span{font-weight:600}
+.dna p{font-size:.92rem;color:var(--muted)}
+ul.cols{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.zielwerte{display:flex;gap:12px;margin:12px 0}
+.zielwerte div{flex:1;text-align:center;background:var(--accent-soft);border-radius:12px;padding:12px}
+.zielwerte b{display:block;font-family:var(--font-display);font-size:3rem;color:var(--accent);line-height:1}
+@media (max-width:560px){.treppe .st{grid-template-columns:1fr}.treppe .st b{grid-row:auto}.treppe .st1,.treppe .st2{margin-right:0}}
+@media (max-width:560px){.body{grid-template-columns:1fr;padding-left:16px}}
+@media (prefers-reduced-motion:reduce){.chev,.bar i{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="eyebrow">Pflegeausbildung · Lernpfad</div>
+  <h1>Ihr seid die Schmerzdetektive</h1>
+  <p>Ihr löst Fälle rund um akuten Schmerz: Wie entsteht er, welche Arten gibt es, wie messen wir ihn und wie behandeln wir ihn? Ihr arbeitet in Teams, sammelt Sterne und Abzeichen und löst zum Schluss einen Patientenfall.</p>
+  <p style="margin-top:14px"><a class="cta" href="https://claude.ai/artifact/8zKUenyYzuRPPLfeBaBzvF">Zum Browserspiel</a></p>
+ </header>
+ <nav class="jump" aria-label="Abschnitte">
+  <a href="#kann">Das lernt ihr</a><a href="#ablauf">Ablauf</a><a href="#input">Input</a><a href="#regeln">Spielregeln</a><a href="#etappen">Etappen</a>
+ </nav>
+
+ <section id="kann">
+  <h2>Das lernt ihr</h2>
+  <div class="panel"><ul style="margin:0;padding-left:1.3em;display:grid;gap:6px">
+   <li>Ich kann Schmerz erklären und sagen, warum er immer subjektiv ist.</li>
+   <li>Ich kann die vier Phasen der Schmerzentstehung in der richtigen Reihenfolge beschreiben.</li>
+   <li>Ich kann Schmerzarten, Qualitäten und Orte benennen.</li>
+   <li>Ich kann akuten und chronischen Schmerz unterscheiden.</li>
+   <li>Ich kann Schmerzen mit einem passenden Instrument erfassen.</li>
+   <li>Ich kann das WHO-Stufenschema und die Begleitmaßnahmen einordnen.</li>
+   <li>Ich weiß, was der Expertenstandard Schmerz von uns verlangt.</li>
+  </ul></div>
+ </section>
+
+ <section id="ablauf">
+  <h2>Ablauf in 90 Minuten</h2>
+  <div class="legend">
+   <span><i style="background:var(--imp)"></i>Impuls (Vortrag)</span>
+   <span><i style="background:var(--kern)"></i>Spielblock im Team</span>
+   <span><i style="background:var(--alarm)"></i>Endgegner</span>
+  </div>
+  <div class="panel scroll" style="padding:6px 8px">
+   <table>
+    <thead><tr><th>Zeit</th><th>Block</th><th>Was ihr tut</th></tr></thead>
+    <tbody>
+     <tr><td class="t">0–5 min</td><td>Einstieg</td><td>Team bilden, Teamname festlegen, erste Fallfrage</td></tr>
+     <tr class="i"><td class="t">5–15 min</td><td><b>Impuls 1</b></td><td>Zuhören und mitdenken: Was ist Schmerz und wie entsteht er?</td></tr>
+     <tr class="k"><td class="t">15–25 min</td><td>Die Schmerzreise</td><td>Staffel im Team, Schmerzmittel den Phasen zuordnen</td></tr>
+     <tr class="i"><td class="t">25–35 min</td><td><b>Impuls 2</b></td><td>Welche Schmerzen gibt es und wie erfasse ich sie?</td></tr>
+     <tr class="k"><td class="t">35–45 min</td><td>Schmerz messbar machen</td><td>Das passende Instrument für jede Person finden, Schmerzgespräch üben</td></tr>
+     <tr class="i"><td class="t">45–55 min</td><td><b>Impuls 3</b></td><td>Wie behandle ich Schmerz?</td></tr>
+     <tr class="k"><td class="t">55–70 min</td><td>Die Therapie-Leiter</td><td>Leiter bauen, Merksatz DNA ergänzen</td></tr>
+     <tr class="b"><td class="t">70–85 min</td><td>Endgegner: Fall Frau K.</td><td>Einen Patientenfall in fünf Stationen lösen</td></tr>
+     <tr><td class="t">85–90 min</td><td>Abschluss</td><td>Sterne zählen, Rang erhalten, eine Frage mitnehmen</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="note"><b>Zusatz in Eigenarbeit:</b> Vier Etappen sind freiwillig für die Zeit nach der Stunde oder wenn ihr schneller fertig seid. Dazu gehört das ganze Browserspiel mit allen sechs Fällen.</div>
+ </section>
+
+ <section id="input">
+  <h2>Der Input zum Nachlesen</h2>
+  <p class="lead">Hier steht der Inhalt der drei Expertenimpulse ausführlich. Nutzt ihn zum Mitlesen, zum Nacharbeiten und als „Skript“ für den Joker. Die blauen Kästen sind das, was ihr euch merken sollt.</p>
+  <div class="tools"><button id="openImp" type="button">Alle Impulse öffnen</button><button id="closeImp" type="button">Alle schließen</button></div>
+
+  <details class="imp" open>
+   <summary><span class="no imp1">1</span><span class="ti">Impuls 1: Was ist Schmerz und wie entsteht er?<span class="su">Definition, Alarmfunktion, vier Phasen, Angriffspunkte der Schmerzmittel</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+   <div class="ib">
+    <h3>Die Definition</h3>
+    <p>Die IASP (International Association for the Study of Pain) beschreibt Schmerz als ein unangenehmes Sinnes- und Gefühlserlebnis, das mit einer echten oder möglichen Gewebeschädigung einhergeht oder so empfunden wird. Schmerz ist also nicht nur die Wahrnehmung eines Reizes. Er hat immer auch eine emotionale Seite.</p>
+    <div class="merke"><b>Merke:</b> Schmerz ist immer subjektiv. Die Angabe der betroffenen Person zählt. Darum nehmen wir Schmerz immer ernst und behandeln ihn angemessen.</div>
+
+    <h3>Warum wir Schmerz brauchen</h3>
+    <p>Schmerz ist ein lebensnotwendiger Alarmgeber. Er meldet, dass der Körper Schaden nimmt oder zu nehmen droht, und schützt uns so vor größerem Schaden. Ist die Schmerzwahrnehmung gestört, zum Beispiel bei einer Neuropathie, können harmlose Verletzungen unbemerkt bleiben und sich zu lebensbedrohlichen Entzündungen entwickeln.</p>
+
+    <h3>Ein kurzer Blick zurück</h3>
+    <ul>
+     <li><b>Antike:</b> Behandlung mit Mohn, Opium, Alkohol und Pflanzen wie Bilsenkraut oder Alraune.</li>
+     <li><b>Mittelalter:</b> Gebete und Aushalten, Schmerz galt als Buße.</li>
+     <li><b>Neuzeit:</b> opiumgetränkte Schwämme, ab 1809 Morphium, erste Gedanken zur Schmerzmessung bei Descartes (1664).</li>
+     <li><b>Früher</b> galt Schmerz oft als dämonisch oder mystisch. Galen, Platon und Hippokrates erfassten ihn dagegen schon als Krankheitszeichen.</li>
+    </ul>
+
+    <h3>So entsteht Schmerz: die vier Phasen</h3>
+    <p>Beispiel: Ihr schneidet euch in den Finger. Der Schmerz nimmt diesen Weg:</p>
+    <ol class="phasen">
+     <li><b>Transduktion (Entstehung).</b> Der Gewebeschaden setzt Botenstoffe frei: Histamin, Serotonin, Prostaglandine und Kinine. Die Schmerzrezeptoren (Nozizeptoren) in Haut, Muskeln, Organen und Gefäßen werden empfindlicher. Ist der Reiz stark genug, entsteht in ihnen ein Aktionspotenzial, nach dem Alles-oder-nichts-Prinzip. Ein physikalischer Reiz wird so in ein elektrisches Signal umgewandelt.</li>
+     <li><b>Transmission (Weiterleitung).</b> Das Signal läuft über Nervenfasern zum Rückenmark. Dort springt es im Hinterhorn auf die nächste Nervenzelle über. Als Überträgerstoffe dienen unter anderem Substanz P und Glutamat. Von hier läuft die Erregung weiter zum Thalamus, der als Verteilerstation arbeitet, und dann zu verschiedenen Bereichen der Großhirnrinde.</li>
+     <li><b>Wahrnehmung.</b> Der Schmerz erreicht das Bewusstsein. Es gibt kein einzelnes Schmerzzentrum, sondern ein Netzwerk vieler Hirnareale. Die Großhirnrinde bewertet den Schmerz („nicht so schlimm“ oder „sehr bedrohlich“) und steuert Gefühle wie Angst oder Aufregung.</li>
+     <li><b>Modulation (Dämpfung).</b> Der Körper schüttet Endorphine aus. Sie wirken an Opioidrezeptoren und dämpfen die Weiterleitung. Das ist sinnvoll, damit Schmerz lebensnotwendige Handlungen wie die Flucht nicht blockiert.</li>
+    </ol>
+    <div class="merke"><b>Für die Pflege:</b> Angst und Anspannung verändern die Bewertung in Phase 3. Gespräch, Beruhigung und Zuwendung gehören deshalb zur Schmerzbehandlung.</div>
+
+    <h3>Zwei Fasertypen</h3>
+    <div class="scroll"><table class="mini">
+     <thead><tr><th>Faser</th><th>Leitung</th><th>Schmerzgefühl</th></tr></thead>
+     <tbody>
+      <tr><td><b>A-delta-Fasern</b></td><td>isoliert (myelinisiert), schnell</td><td>hell, gut zu lokalisieren, „Sofortschmerz“, löst den Fluchtreflex aus</td></tr>
+      <tr><td><b>C-Fasern</b></td><td>nicht isoliert, langsam</td><td>dumpf, schlecht zu lokalisieren, „Zweitschmerz“</td></tr>
+     </tbody>
+    </table></div>
+    <p class="small">Die Nozizeptoren sitzen zu etwa 90 Prozent in der Haut. Es gibt Rezeptoren für mechanische Reize, für Hitze oder Kälte und polymodale Rezeptoren, die auf mechanische, thermische und chemische Reize reagieren. Entscheidend: Die Sinnesempfindung „Schmerz“ entsteht erst durch die Verarbeitung in der Großhirnrinde.</p>
+
+    <h3>Die Brücke zur Therapie: Wo greifen Schmerzmittel an?</h3>
+    <div class="scroll"><table class="mini">
+     <thead><tr><th>Phase</th><th>Wirkstoffe</th><th>Was sie tun</th></tr></thead>
+     <tbody>
+      <tr><td><b>1 Transduktion</b></td><td>Ibuprofen, ASS, Metamizol</td><td>Sie hemmen die Bildung von Prostaglandinen. Die Nozizeptoren werden weniger empfindlich, der Reiz wirkt schwächer.</td></tr>
+      <tr><td><b>2 Transmission</b></td><td>Opioide</td><td>Sie wirken an Opioidrezeptoren und dämpfen die Weiterleitung im Rückenmark.</td></tr>
+      <tr><td><b>4 Modulation</b></td><td>Endorphine (körpereigen)</td><td>Der Körper nutzt dieselben Rezeptoren selbst, um den Schmerz zu dämpfen.</td></tr>
+     </tbody>
+    </table></div>
+    <div class="merke"><b>Prostaglandine</b> erhöhen die Empfindlichkeit der Nozizeptoren und fördern Entzündungen. Zu viele davon senken die Reizschwelle, und es kommt zur Hyperalgesie, also zur Überempfindlichkeit für Schmerz. Wer sie hemmt, dämpft den Schmerz an der Quelle.</div>
+   </div>
+  </details>
+
+  <details class="imp">
+   <summary><span class="no imp2">2</span><span class="ti">Impuls 2: Welche Schmerzen gibt es und wie erfasse ich sie?<span class="su">Schmerzarten, akut oder chronisch, Schmerzgedächtnis, Instrumente</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+   <div class="ib">
+    <h3>Vier Schmerzarten, die ihr kennen müsst</h3>
+    <div class="scroll"><table class="mini">
+     <thead><tr><th>Art</th><th>Woher kommt er?</th><th>Typisch</th></tr></thead>
+     <tbody>
+      <tr><td><b>Nozizeptiv</b></td><td>Reizung von Nozizeptoren durch mechanische, thermische oder chemische Reize, zum Beispiel ein Schnitt oder eine Entzündung</td><td>hell, stechend, gut zu lokalisieren; als Oberflächen- oder Tiefenschmerz</td></tr>
+      <tr><td><b>Neuropathisch</b></td><td>Schädigung oder Funktionsstörung im Nervensystem, zum Beispiel durch erhöhten Blutzucker bei Diabetes oder durch Viren</td><td>meist brennend, wird oft chronisch</td></tr>
+      <tr><td><b>Viszeral</b></td><td>innere Organe, Reizung des Bauchfells</td><td>dumpf, schlecht zu lokalisieren (C-Fasern)</td></tr>
+      <tr><td><b>Phantomschmerz</b></td><td>Schmerz in einer amputierten Gliedmaße, die nicht mehr da ist; es fehlen schmerzhemmende Nervenfasern</td><td>wechselnd: brennend, kribbelnd, juckend, quetschend</td></tr>
+     </tbody>
+    </table></div>
+    <p class="small">Vom Phantomschmerz zu unterscheiden ist der Stumpfschmerz, der direkt am Amputationsstumpf entsteht und eine körperliche Ursache hat.</p>
+    <details class="plus"><summary>Zusatz: Weitere Formen</summary>
+     <ul>
+      <li><b>Reflektorischer Schmerz:</b> Muskelschmerz durch Verspannungen, etwa durch Stress oder dauerhafte Fehlhaltung.</li>
+      <li><b>Dysfunktionaler (psychogener) Schmerz:</b> psychische, seelische oder soziale Faktoren stehen im Vordergrund. Starke Gefühle aktivieren ähnliche Hirnareale wie körperliche Schmerzen.</li>
+      <li><b>Mixed Pain:</b> mehrere Mechanismen gleichzeitig, mit wechselnder Stärke.</li>
+      <li><b>Hyperalgesie und Hypalgesie:</b> gesteigerte oder verminderte Schmerzempfindung. Eine Hypalgesie entsteht zum Beispiel bei Polyneuropathie durch Diabetes.</li>
+     </ul>
+    </details>
+
+    <h3>Schmerz erkennen und beschreiben</h3>
+    <ul>
+     <li><b>Qualitäten:</b> brennend, stechend, bohrend, quetschend, kribbelnd, juckend. Wie jemand Schmerz erlebt, ist individuell, kulturell und durch Lebenserfahrung geprägt.</li>
+     <li><b>Äußerungen:</b> Mimik (verzerrtes Gesicht), Gestik (Körperteile festhalten, Zittern), körperliche Reaktionen (Schwitzen, veränderte Vitalwerte), Laute (Stöhnen, Schreien, Hilferufe) und psychische Veränderungen wie Aggression oder Rückzug.</li>
+    </ul>
+
+    <h3>Akut oder chronisch?</h3>
+    <div class="scroll"><table class="mini">
+     <thead><tr><th></th><th>Akut</th><th>Chronisch</th></tr></thead>
+     <tbody>
+      <tr><td><b>Bedeutung</b></td><td>Symptom mit Schutzfunktion</td><td>eigenes Krankheitsbild, Schutzfunktion tritt zurück</td></tr>
+      <tr><td><b>Dauer</b></td><td>unter 3 Monaten</td><td>über 3 Monate, Ende nicht absehbar („sinnloser Dauerschmerz“)</td></tr>
+      <tr><td><b>Verlauf</b></td><td>Schonhaltung fördert die Wundheilung, der Heilungsverlauf ist nachvollziehbar</td><td>mehrdimensionales Geschehen, man spricht von Chronifizierung</td></tr>
+      <tr><td><b>Umfeld</b></td><td>leicht nachvollziehbar</td><td>für das Umfeld schwerer nachvollziehbar</td></tr>
+     </tbody>
+    </table></div>
+
+    <h3>Das Schmerzgedächtnis</h3>
+    <p>Wiederholte starke Schmerzreize können das zentrale Nervensystem verändern. Der Schmerz wird sozusagen „erlernt“ und entsteht schneller, fast automatisch. Bei unzureichender Behandlung hinterlässt starker Schmerz Spuren und erhöht die Empfindlichkeit für Schmerzreize.</p>
+    <div class="merke"><b>Merke:</b> Darum behandeln wir Schmerz früh und ausreichend. Eine vorbeugende (präventive) Analgesie ist vor allem bei vorhersehbaren Schmerzereignissen möglich, etwa vor einer Operation. Schmerzmittel schaffen außerdem die Grundlage für Bewegungs- und Verhaltenstherapie, damit Betroffene schnell wieder aktiv werden.</div>
+
+    <h3>Schmerz messbar machen</h3>
+    <p>Skalen machen subjektiven Schmerz vergleichbar. Verschiedene Personen im Team können Verlauf und Therapieerfolg so besser beurteilen.</p>
+    <div class="scroll"><table class="mini">
+     <thead><tr><th>Instrument</th><th>So geht es</th><th>Wann passt es?</th></tr></thead>
+     <tbody>
+      <tr><td><b>NRS</b> (numerische Rangskala)</td><td>Zahl von 0 (kein Schmerz) bis 10 (stärkste vorstellbare Schmerzen)</td><td>Erwachsene, schnelle Verlaufskontrolle im Alltag</td></tr>
+      <tr><td><b>VAS</b> (visuelle Analogskala)</td><td>Die Person markiert auf einer Strecke ihre Schmerzstärke</td><td>wenn eine feine, orientierende Einschätzung gebraucht wird</td></tr>
+      <tr><td><b>VRS</b> (verbale Rangskala)</td><td>Wörter: kein, leichte, mäßige, starke, sehr starke, stärkste vorstellbare Schmerzen</td><td>wenn Zahlen schwerfallen</td></tr>
+      <tr><td><b>Gesichterskala</b> (Smiley-Skala, FPS-R)</td><td>sechs Gesichter zur Auswahl</td><td>Kinder ab etwa vier Jahren, Sprachbarriere, Demenz</td></tr>
+      <tr><td><b>Schmerztagebuch</b></td><td>Verlauf über Tage und Wochen aufschreiben</td><td>Schmerzspitzen und Auslöser erkennen, Therapie anpassen</td></tr>
+     </tbody>
+    </table></div>
+    <div class="merke"><b>Praxis:</b> Fragt zu jedem Zeitpunkt dieselbe Frage, und zwar in Ruhe und bei Bewegung. Die FPS-R verzichtet auf weinende Gesichter, weil manche Menschen sie als Schwäche oder Verzweiflung deuten und dadurch niedrigere Werte angeben könnten. Bei fortgeschrittener Demenz reicht die Selbstauskunft oft nicht, dann kommen Beobachtungsverfahren dazu.</div>
+    <h3>Das Schmerzgespräch</h3>
+    <p>Beim Schmerzgespräch stellt ihr offene Fragen: Wo tut es weh? Wie fühlt es sich an? Wann hat es angefangen, und was löst es aus oder lindert es? Das Gespräch wird mit dem Verlauf dokumentiert. Dazu gehören je nach Situation auch eine Beobachtung des Körpers und die Frage, wie zufrieden die Person mit der Schmerztherapie ist.</p>
+    <details class="plus"><summary>Zusatz: Weitere Verfahren</summary>
+     <p>Neben den Skalen gibt es mehrdimensionale Verfahren, die auch Pain Nurses und Schmerztherapeutinnen nutzen: ausführliche Schmerzanamnese, körperliche Untersuchung und Messmethoden der Schmerzschwelle (Algesimetrie). Ambulant gibt es digitale Systeme wie den Dolosys Paintracker zur Schmerzerfassung.</p>
+    </details>
+   </div>
+  </details>
+
+  <details class="imp">
+   <summary><span class="no imp3">3</span><span class="ti">Impuls 3: Wie behandle ich Schmerz?<span class="su">WHO-Stufenschema, DNA, Begleitmedikation, Expertenstandard</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+   <div class="ib">
+    <div class="merke"><b>Wichtig vorweg:</b> Auswahl, Dosierung und Anordnung von Schmerzmitteln sind ärztlich. Eure Aufgabe ist: Schmerz einschätzen, Wirkung und Nebenwirkungen beobachten, dokumentieren und melden. Für Opioide gilt die BtM-Richtlinie.</div>
+
+    <h3>Das WHO-Stufenschema</h3>
+    <p>Die WHO hat das Schema zuerst für Tumorschmerzen entwickelt. Heute orientiert man sich daran auch bei akuten und chronischen Schmerzen. Nicht-Opioide und Opioide werden kombiniert, das Ziel ist Schmerzfreiheit.</p>
+    <div class="treppe">
+     <div class="st st3"><b>Stufe III</b><span>Plus hochpotente Opioide</span><em>Morphin, Oxycodon, Fentanyl</em></div>
+     <div class="st st2"><b>Stufe II</b><span>Plus niedrigpotente Opioide</span><em>Tramadol, Tilidin</em></div>
+     <div class="st st1"><b>Stufe I</b><span>Nicht-Opioide</span><em>Ibuprofen, Paracetamol, Metamizol</em></div>
+    </div>
+    <p>Reicht die Wirkung nicht aus, geht die Therapie eine Stufe nach oben. Nach dem Expertenstandard 2020 ist das zum Beispiel der Fall, wenn die betroffene Person ihren Schmerz mit über 3 auf der NRS angibt. Koanalgetika sind auf jeder Stufe möglich. Die Stufe wechselt die ärztliche Person, ihr gebt die Rückmeldung.</p>
+
+    <h3>Merksatz DNA</h3>
+    <div class="dna">
+     <div><b>D</b><span>Durch den Mund</span><p>Orale Gabe bevorzugen, möglichst mit langwirksamen Präparaten.</p></div>
+     <div><b>N</b><span>Nach der Uhr</span><p>Regelmäßig nach festem Zeitschema, als Basismedikation.</p></div>
+     <div><b>A</b><span>Auf der Leiter</span><p>Auswahl nach dem WHO-Stufenschema.</p></div>
+    </div>
+    <div class="merke"><b>Häufiger Fehler:</b> Ein Opioid allein zu geben. Für eine ausbalancierte Wirkung kommt auf jeder Stufe ein Nicht-Opioid dazu, bei Bedarf auch ein Koanalgetikum. So vermeidet man Schmerzspitzen und Einbrüche.</div>
+
+    <h3>Basis und Bedarf</h3>
+    <p>Die Therapie besteht aus einer <b>Basismedikation</b> (retardierte Präparate, die nach festem Schema gegeben werden) und einer <b>Bedarfsmedikation</b> für Schmerzspitzen und Durchbruchschmerzen. Dafür ist ein schnell wirksames, nicht retardiertes Mittel zu bevorzugen. Jede Person mit Schmerzen sollte eine Bedarfsmedikation bereitgestellt bekommen. Wird sie dreimal am Tag oder öfter gebraucht oder hilft sie nicht genug, muss die ärztliche Person die Basismedikation überprüfen.</p>
+
+    <h3>Was die Therapie unterstützt</h3>
+    <div class="scroll"><table class="mini">
+     <thead><tr><th>Gruppe</th><th>Aufgabe</th><th>Beispiele</th></tr></thead>
+     <tbody>
+      <tr><td><b>Koanalgetika</b></td><td>sind selbst keine Schmerzmittel, verstärken aber deren Wirkung; besonders wichtig bei neuropathischen Schmerzen</td><td>Antikonvulsiva (Gabapentin, Pregabalin), trizyklische Antidepressiva (Amitriptylin), Glucocorticoide, Bisphosphonate</td></tr>
+      <tr><td><b>Supportiva</b> und <b>Adjuvanzien</b></td><td>beugen Nebenwirkungen der Schmerzmittel vor oder behandeln sie</td><td>Antiemetika bei Übelkeit (Metoclopramid, Ondansetron), Laxantien bei Verstopfung (Macrogol, Lactulose, Natrium-Picosulfat), Magenschutz (Protonenpumpenhemmer)</td></tr>
+     </tbody>
+    </table></div>
+    <div class="merke"><b>Praxis:</b> Opioide verursachen häufig Verstopfung und Übelkeit. Fragt deshalb regelmäßig nach Stuhlgang und Übelkeit und dokumentiert das. Beide Punkte kommen im Fall Frau K. wieder.</div>
+
+    <h3>Weitere Hilfen ohne Tablette</h3>
+    <ul class="cols">
+     <li>Kälte- und Wärmeanwendungen</li>
+     <li>Massage und Physiotherapie</li>
+     <li>Entspannung: progressive Muskelrelaxation nach Jacobson, autogenes Training</li>
+     <li>Ablenkung, Musik, Lagerung</li>
+     <li>Edukation: Betroffene und Angehörige anleiten</li>
+     <li>Selbsthilfegruppen, zum Beispiel über die Deutsche Schmerzliga</li>
+    </ul>
+    <details class="plus"><summary>Zusatz: Spezielle Verfahren</summary>
+     <p>Je nach Schmerzform kommen weitere Verfahren in Frage, die ärztlich oder durch Spezialistinnen durchgeführt werden: periphere Lokalanästhetika, rückenmarksnahe Verfahren und Schmerzpumpen, Nervenblockaden, Neuromodulation wie Spinal Cord Stimulation (der sogenannte Schmerzschrittmacher), bei Phantomschmerz auch Spiegeltherapie, Kompressionstherapie und Prothesenversorgung sowie Psychotherapie, Hypnose und Akupunktur.</p>
+    </details>
+
+    <h3>Der Expertenstandard Schmerzmanagement (2020)</h3>
+    <p><b>Ziel:</b> Jede Person mit akuten oder zu erwartenden Schmerzen erhält ein angemessenes Schmerzmanagement. Es soll Schmerzen vorbeugen, sie auf ein erträgliches Maß senken oder beseitigen.</p>
+    <ol class="std">
+     <li><b>E1 Einschätzen.</b> Eine aktuelle, systematische und zur Person passende Schmerzeinschätzung und Verlaufskontrolle liegt vor.</li>
+     <li><b>E2 Zielwerte.</b> Die Person ist schmerzfrei oder hat höchstens 3 von 10 in Ruhe und 5 von 10 bei Belastung oder Bewegung (NRS).</li>
+     <li><b>E3 Nebenwirkungen.</b> Schmerzmittelbedingte Nebenwirkungen sind dokumentiert und wurden verhindert oder erfolgreich behandelt.</li>
+     <li><b>E4 Wirkung.</b> Die Maßnahmen haben Schmerzsituation oder Eigenaktivität positiv beeinflusst.</li>
+     <li><b>E5 Beraten.</b> Betroffene und Angehörige wissen, warum die Einschätzung wichtig ist, können Schmerzen mitteilen und kennen passende Maßnahmen.</li>
+    </ol>
+    <div class="zielwerte"><div><b>3</b><span>in Ruhe</span></div><div><b>5</b><span>bei Belastung und Bewegung</span></div></div>
+    <p class="small">Liegt der Wert darüber, muss die Therapie überprüft werden. Genau diese Zahlen braucht ihr im Endgegner.</p>
+   </div>
+  </details>
+  <div class="note"><b>Quellen im Unterricht:</b> Expertenvortrag Schmerz, Expertenstandard Schmerzmanagement in der Pflege (DNQP, 2020), Fachweiterbildung Pain Nurse (DGGP).</div>
+ </section>
+
+ <section id="regeln">
+  <h2>Spielregeln</h2>
+  <div class="grid">
+   <div class="panel"><b>Zweiter Versuch</b><p style="color:var(--muted)">Eine falsche Antwort kostet nichts. Ihr bekommt einen Hinweis und einen zweiten Versuch, der halb zählt.</p></div>
+   <div class="panel"><b>Sterne</b><p style="color:var(--muted)">Pro Spielblock gibt es bis zu drei Sterne für das Team. Ab zwei Sternen gibt es ein Abzeichen.</p></div>
+   <div class="panel"><b>Team und Joker</b><p style="color:var(--muted)">Ihr spielt im Team und besprecht jede Antwort. Einmal pro Etappe dürft ihr den Joker „Skript einsehen“ ziehen.</p></div>
+  </div>
+  <div class="rank" aria-label="Ränge">
+   <div><b>Schmerzlehrling</b><span>0 bis 3 Sterne</span></div>
+   <div><b>Schmerzdetektiv</b><span>4 bis 7 Sterne</span></div>
+   <div><b>Schmerzprofi</b><span>8 bis 10 Sterne</span></div>
+   <div><b>Pain Nurse Junior</b><span>ab 11 Sternen</span></div>
+  </div>
+  <p class="muted" style="margin-top:8px">Die Ränge gelten für die vier Spielblöcke der Stunde (höchstens 12 Sterne). Im Browserspiel mit allen sechs Fällen gibt es höchstens 18 Sterne.</p>
+ </section>
+
+ <section id="etappen">
+  <h2>Die Etappen</h2>
+  <div class="legend"><span><i style="background:var(--kern)"></i>Kern, 90 Minuten</span><span><i style="background:var(--zus)"></i>Zusatz, Eigenarbeit</span></div>
+  <div class="prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="bar"><i id="barfill"></i></div><b id="count">0 von 8 geschafft</b></div>
+  <div class="tools"><button id="openAll" type="button">Alle öffnen</button><button id="closeAll" type="button">Alle schließen</button></div>
+  <div id="list"></div>
+  <div class="note"><b>Wichtig für die Praxis:</b> Medikamente und Dosierungen sind ärztliche Anordnung. Eure Aufgabe ist einschätzen, beobachten, dokumentieren und melden.</div>
+ </section>
+</div>
+
+<script>
+var ET = [
+ {n:"1", k:"z", t:"Die Alarmanlage", s:"Was ist Schmerz?", a:"Ich glaube dem Schmerz",
+  d:[["Ihr lernt","Schmerz nach der IASP-Definition zu erklären und warum er immer subjektiv ist und ernst genommen wird."],
+     ["Ihr tut","Die Definition aus Wortkarten zusammensetzen, Karten zur Geschichte der Schmerztherapie auf einen Zeitstrahl legen und eine Wahr/Falsch-Runde spielen."],
+     ["Danach","Eine Fallfrage: Ein Patient nennt NRS 8, wirkt aber entspannt. Wie reagiert ihr?"]]},
+ {n:"2", k:"k", t:"Die Schmerzreise", s:"Vier Phasen der Schmerzentstehung", a:"Reiseleiter durchs Nervensystem",
+  d:[["Ihr lernt","Transduktion, Transmission, Wahrnehmung und Modulation in der richtigen Reihenfolge zu erklären."],
+     ["Ihr tut","Eine Staffel: Ein Schnitt in den Finger wird als Reiz weitergegeben, jede Person im Team spielt eine Station. Danach ordnet ihr zu, wo Schmerzmittel angreifen."],
+     ["Danach","Zeichnet die vier Phasen beschriftet aus dem Kopf."]]},
+ {n:"3", k:"z", t:"Die Schmerzarten-Safari", s:"Arten, Qualitäten, Lokalisation", a:"Schmerzarten-Kenner",
+  d:[["Ihr lernt","Schmerzarten, Schmerzqualitäten und Schmerzorte zu unterscheiden und zu beschreiben."],
+     ["Ihr tut","Karten mit Patientenaussagen den Schmerzarten zuordnen und begründen. Beobachtet außerdem, an welcher Mimik, Gestik und Körperreaktion man Schmerz erkennt."],
+     ["Danach","Ordnet drei neue Patientenaussagen selbst ein."]]},
+ {n:"4", k:"z", t:"Akut oder chronisch?", s:"Schmerzgedächtnis", a:"Dem Schmerzgedächtnis zuvorkommen",
+  d:[["Ihr lernt","Akuten und chronischen Schmerz zu unterscheiden und das Schmerzgedächtnis zu erklären."],
+     ["Ihr tut","Aussagenkarten auf zwei Plakate sortieren und eine Mini-Geschichte mit Entscheidungen durchspielen: Was passiert, wenn starker Schmerz nicht ausreichend behandelt wird?"],
+     ["Danach","Schreibt drei Sätze: Warum ist rechtzeitige Schmerzbehandlung auch Vorbeugung?"]]},
+ {n:"5", k:"k", t:"Schmerz messbar machen", s:"Die passende Skala", a:"Gutes Nachfragen",
+  d:[["Ihr lernt","Schmerzen mit NRS, VAS, VRS, Gesichterskala und Schmerztagebuch zu erfassen und das passende Instrument zu wählen."],
+     ["Ihr tut","Personenkarten lesen und für jede Person ein Instrument begründen. Danach übt ihr zu zweit ein Schmerzgespräch mit offenen Fragen zu Ort, Qualität, Verlauf und Auslöser."],
+     ["Danach","Eine Person fragt, die andere beobachtet und gibt Rückmeldung."]]},
+ {n:"6", k:"k", t:"Die Therapie-Leiter", s:"WHO-Stufenschema und Begleitmaßnahmen", a:"Leiter-Baumeister",
+  d:[["Ihr lernt","Das WHO-Stufenschema, den Merksatz DNA, Koanalgetika, Supportiva und nicht-medikamentöse Maßnahmen einzuordnen."],
+     ["Ihr tut","Wirkstoffkarten auf die richtige Stufe der Leiter legen, Begleitkarten daneben. Dann füllt ihr einen Werkzeugkoffer mit nicht-medikamentösen Maßnahmen für verschiedene Situationen."],
+     ["Danach","Erklärt in zwei Sätzen, warum ein Opioid allein nicht die ausbalancierte Lösung ist."]]},
+ {n:"7", k:"z", t:"Der Expertenstandard", s:"E1 bis E5 im Detail", a:"Standard-Kenner",
+  d:[["Ihr lernt","Wozu der Expertenstandard Schmerz (2020) dient und was seine fünf Ergebnisse verlangen."],
+     ["Ihr tut","Fünf kurze Fallschnipsel den Ergebnissen E1 bis E5 zuordnen und ein Quiz mit Kurzantworten lösen."],
+     ["Hinweis","Die wichtigsten Zielwerte hört ihr schon im dritten Impuls."]]},
+ {n:"!", b:1, k:"k", t:"Endgegner: Der Fall Frau K.", s:"Ein Patientenfall mit fünf Stationen", a:"Fall gelöst",
+  d:[["Ihr lernt","Das Gelernte an einer Patientin anzuwenden."],
+     ["Ihr tut","Ihr bekommt eine Fallkarte und löst fünf Stationen im Team, jede mit einer Begründung:"],
+     ["Stationen","<ol><li>Einschätzen</li><li>Bewerten</li><li>Handeln</li><li>Nebenwirkungen</li><li>Beraten</li></ol>"],
+     ["Danach","Rangverleihung und eine Frage für die nächste Schicht."]]}
+];
+var KEY="schmerzdetektive-lernpfad-v1", done={};
+try{ var r=localStorage.getItem(KEY); if(r) done=JSON.parse(r)||{}; }catch(e){ done={}; }
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var out="";
+ET.forEach(function(e,i){
+  var kern=e.k==="k";
+  out+='<details class="et '+(kern?'kern':'zus')+'"'+(i===1?' open':'')+'><summary><span class="no'+(e.b?' b':'')+'">'+e.n+'</span><span class="ti">'+esc(e.t)+'<span class="tag '+(kern?'kern':'zus')+'">'+(kern?'Kern':'Zusatz')+'</span><span class="su">'+esc(e.s)+'</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><dl class="body">';
+  e.d.forEach(function(r){ out+='<dt>'+esc(r[0])+'</dt><dd>'+(r[0]==="Stationen"?r[1]:esc(r[1]))+'</dd>'; });
+  out+='<dt>Abzeichen</dt><dd><span class="badge">'+esc(e.a)+'</span></dd>';
+  out+='<label class="done"><input type="checkbox" data-i="'+i+'"'+(done[i]?' checked':'')+'>Geschafft</label></dl></details>';
+});
+document.getElementById("list").innerHTML=out;
+function upd(){
+  var n=0; for(var k in done) if(done[k]) n++;
+  document.getElementById("count").textContent=n+" von "+ET.length+" geschafft";
+  document.getElementById("barfill").style.width=(n/ET.length*100)+"%";
+  document.getElementById("bar").setAttribute("aria-valuenow",n);
+}
+Array.prototype.forEach.call(document.querySelectorAll(".done input"),function(c){
+  c.onchange=function(){ done[c.getAttribute("data-i")]=c.checked; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(e){} upd(); };
+});
+upd();
+function setAll(v){ Array.prototype.forEach.call(document.querySelectorAll("details.et"),function(d){ d.open=v; }); }
+document.getElementById("openAll").onclick=function(){ setAll(true); };
+document.getElementById("closeAll").onclick=function(){ setAll(false); };
+function setImp(v){ Array.prototype.forEach.call(document.querySelectorAll("details.imp"),function(d){ d.open=v; }); }
+document.getElementById("openImp").onclick=function(){ setImp(true); };
+document.getElementById("closeImp").onclick=function(){ setImp(false); };
+</script>
+</body>
+</html>
