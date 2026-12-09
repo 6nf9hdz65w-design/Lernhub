@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfade – Startseite</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1d2733;
+    --muted: #5b6878;
+    --accent: #2b6cb0;
+    --border: #dfe5ec;
+    --shadow: 0 1px 3px rgba(16, 24, 40, .08), 0 4px 12px rgba(16, 24, 40, .05);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    padding: 48px 24px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 24px 64px;
+  }
+  h2.group {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin: 32px 0 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  a.tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  a.tile:hover, a.tile:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    outline: none;
+  }
+  .tile .title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .tile .topic {
+    color: var(--muted);
+    font-size: .95rem;
+  }
+  .tile .meta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: .8rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lernpfade</h1>
+  <p>Wählen Sie einen Lernpfad aus. Jede Kachel führt direkt zum Lernpfad.</p>
+</header>
+
+<main>
+
+  <h2 class="group">Dekubitus und Haut</h2>
+  <div class="grid">
+    <a class="tile" href="dekubitus-1.html">
+      <span class="title">Dekubitus 1</span>
+      <span class="topic">Dekubitusprophylaxe: Risiken erkennen, Maßnahmen ableiten, Fälle bearbeiten.</span>
+      <span class="meta">Lernpfad · 90 Min.</span>
+    </a>
+    <a class="tile" href="dekubitus-2.html">
+      <span class="title">Dekubitus 2</span>
+      <span class="topic">Dekubitusprophylaxe, zweiter Teil mit Stationen, Fällen und Exit-Ticket.</span>
+      <span class="meta">Lernpfad · 90 Min.</span>
+    </a>
+  </div>
+
+  <h2 class="group">Mund- und Intimpflege</h2>
+  <div class="grid">
+    <a class="tile" href="mundpflege-1.html">
+      <span class="title">Mundpflege 1</span>
+      <span class="topic">Mund- und Zahnpflege bei pflegebedürftigen Menschen, Teil 1.</span>
+      <span class="meta">Lernpfad · 90 Min.</span>
+    </a>
+    <a class="tile" href="mundpflege-2.html">
+      <span class="title">Mundpflege 2</span>
+      <span class="topic">Mund- und Zahnpflege bei pflegebedürftigen Menschen, Teil 2.</span>
+      <span class="meta">Lernpfad · 90 Min.</span>
+    </a>
+    <a class="tile" href="intimpflege/index.html">
+      <span class="title">Intimpflege</span>
+      <span class="topic">Intimpflege respektvoll und sicher durchführen, mit Ampel-Übung und Fällen.</span>
+      <span class="meta">Lernpfad · 90 Min.</span>
+    </a>
+  </div>
+
+  <h2 class="group">Schmerz</h2>
+  <div class="grid">
+    <a class="tile" href="akuter-schmerz.html">
+      <span class="title">Akuter Schmerz</span>
+      <span class="topic">Akuten Schmerz erkennen, einschätzen und behandeln, im Rahmen der Schmerzdetektive.</span>
+      <span class="meta">Lernpfad · 90 Min.</span>
+    </a>
+    <a class="tile" href="schmerzdetektive-lernpfad.html">
+      <span class="title">Schmerzdetektive Lernpfad</span>
+      <span class="topic">Schmerz im Stationsalltag: Input zum Nachlesen, Etappen und Spielregeln.</span>
+      <span class="meta">Lernpfad · 90 Min.</span>
+    </a>
+    <a class="tile" href="schmerzdetektive-spiel.html">
+      <span class="title">Schmerzdetektive – Spiel</span>
+      <span class="topic">Fallspiel: Schmerzfälle auf Station lösen und eine Urkunde erhalten.</span>
+      <span class="meta">Spiel</span>
+    </a>
+  </div>
+
+  <h2 class="group">Hygiene und Fallbegleitung</h2>
+  <div class="grid">
+    <a class="tile" href="ce05-4-hygiene-infektionspraevention.html">
+      <span class="title">CE05.4 Hygiene und Infektionsprävention</span>
+      <span class="topic">Hygiene und Infektionsprävention im Pflegealltag, mit Ablaufpfad und Lernzielen.</span>
+      <span class="meta">Lernpfad</span>
+    </a>
+    <a class="tile" href="herr-oster.html">
+      <span class="title">Herr Oster</span>
+      <span class="topic">Ein Fall, der Mundpflege und Dekubitusprophylaxe miteinander verbindet.</span>
+      <span class="meta">Lernpfad</span>
+    </a>
+  </div>
+
+  <h2 class="group">Public Health</h2>
+  <div class="grid">
+    <a class="tile" href="public-health.html">
+      <span class="title">Public Health</span>
+      <span class="topic">Klausurvorbereitung Public Health mit Klausurformat, Übungen und Probeklausur.</span>
+      <span class="meta">Lernpfad</span>
+    </a>
+  </div>
+
+</main>
+</body>
+</html>
