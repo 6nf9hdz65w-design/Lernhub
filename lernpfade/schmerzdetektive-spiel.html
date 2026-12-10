@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="hl hl-a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schmerzdetektive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: eine Spalte, Karten-Karte der sechs Fälle, ein Fall pro Bildschirm; große Tippflächen für iPad */
 :root{
@@ -117,6 +114,7 @@ label{font-weight:600;display:block;margin-bottom:6px}
 .linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;padding:8px;min-height:44px}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
+<link rel="stylesheet" href="helios.css">
 </head>
 <body>
 <div class="wrap">
@@ -334,7 +332,7 @@ function viewMap(){
     '<div class="status"><div><div class="kicker">Kern-Rang (90 Minuten)</div><div class="rank">'+esc(cr.name)+'</div></div>'+
     '<div class="totals">'+cn+' / '+CORE_MAX+' Sterne</div>'+
     '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+CORE_MAX+'" aria-valuenow="'+cn+'"><i style="width:'+cpct+'%"></i></div></div>'+
-    '<p class="muted">'+(cnx ? 'Noch '+(cnx.min-cn)+' Sterne bis „'+esc(cnx.name)+'“.' : 'Höchster Kern-Rang erreicht.')+' Grün markierte Fälle gehören zum Kern der 90 Minuten, orange sind Zusatz für die Eigenarbeit.</p>'+
+    '<p class="muted">'+(cnx ? 'Noch '+(cnx.min-cn)+' Sterne bis „'+esc(cnx.name)+'“.' : 'Höchster Kern-Rang erreicht.')+' Grün markierte Fälle gehören zum Kern der 90 Minuten, türkis markierte sind Zusatz für die Eigenarbeit.</p>'+
     '<p class="muted"><b>Gesamt:</b> '+n+' / '+MAX_STARS+' Sterne, Rang „'+esc(r.name)+'“'+(nx ? ' (noch '+(nx.min-n)+' bis „'+esc(nx.name)+'“)' : '')+'.</p>'+
    '</div><div class="levels">';
   LEVELS.forEach(function(l){
