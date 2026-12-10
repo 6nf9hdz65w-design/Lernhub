@@ -121,7 +121,216 @@ ul.cols{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 @media (max-width:560px){.body{grid-template-columns:1fr;padding-left:16px}}
 @media (prefers-reduced-motion:reduce){.chev,.bar i{transition:none}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="helios.css">
+<!--helios:start--><style>
+/* ==========================================================================
+   Helios-Design für die Lernpfade
+   Einbindung: <html class="hl hl-a|hl-b|hl-c|hl-d|hl-e"> und
+   <link rel="stylesheet" href="helios.css"> als LETZTES Element im <head>.
+   Die Datei überschreibt nur Farb- und Schrift-Variablen und gibt den Kopfbereichen,
+   Karten und Hinweisen die Helios-Formensprache. Inhalt und Skripte bleiben unberührt.
+
+   Farben aus dem Theme der Helios-PowerPoint-Vorlage:
+   Dunkelgrün 216B4A · Hellgrün 4FAE3B · Türkis 23A3AE · Gelb FFF14B ·
+   Violett 5000CD · Rot FF0045 (nur Akzent) · Call-to-Action 004FFF (nur Links) ·
+   Hellgrau CDCDCD · Schiefergrau 31333F (nur auf gelben Störern).
+   Schrift: Verdana.
+   Familien:  a = Schmerz-Lernpfade · b = Dekubitus/Mundpflege/Intimpflege ·
+              c = Herr Oster · d = Public Health · e = CE05.4 Hygiene
+   ========================================================================== */
+
+html.hl {
+  --hl-dunkelgruen: #216B4A;
+  --hl-gruen: #4FAE3B;
+  --hl-tuerkis: #23A3AE;
+  --hl-gelb: #FFF14B;
+  --hl-violett: #5000CD;
+  --hl-rot: #FF0045;
+  --hl-cta: #004FFF;
+  --hl-grau: #CDCDCD;
+  --hl-font: Verdana, Geneva, "DejaVu Sans", sans-serif;
+}
+
+/* ---------- Farb- und Schrift-Variablen (alle Familien, Hellmodus) ---------- */
+html.hl:root {
+  --bg: #FFFFFF; --paper: #FFFFFF; --surface: #FFFFFF; --card: #FFFFFF;
+  --ink: #000000; --muted: #4D4D4D; --mut: #4D4D4D; --line: #CDCDCD;
+
+  --accent: #216B4A; --acc: #216B4A; --accent-ink: #FFFFFF;
+  --accent-soft: #E7F0EB; --acc2: #E7F0EB;
+  --hl-hover: #17503A;
+
+  /* Bedeutungsfarben (Richtig / Warnung / Fehler) */
+  --ok: #216B4A; --okbg: #E7F0EB; --ok-soft: #E7F0EB;
+  --green: #216B4A; --green-soft: #E7F0EB; --kern: #216B4A; --kern-soft: #E7F0EB;
+  --yellow: #6B5A00; --yellow-soft: #FFF9BF; --warn: #6B5A00; --warnbg: #FFF9BF;
+  --zus: #23A3AE; --zus-soft: #DDF1F3; --gold: #FFF14B;
+  --red: #CC0037; --red-soft: #FFE5EC; --bad: #CC0037; --badbg: #FFE5EC; --bad-soft: #FFE5EC;
+  --alarm: #CC0037; --alarm-soft: #FFE5EC; --signal: #CC0037; --signal-soft: #FFE5EC;
+
+  /* Themenfarben (Herr Oster) und Impulse */
+  --mund: #216B4A; --mund-soft: #E7F0EB;
+  --dek: #5000CD; --dek-soft: #EEE6FB;
+  --imp: #5000CD; --imp-soft: #EEE6FB;
+
+  --font-display: var(--hl-font); --font-body: var(--hl-font);
+  --f-display: var(--hl-font); --f-body: var(--hl-font); --f-mono: var(--hl-font);
+  color-scheme: light;
+}
+
+/* ---------- Dunkelmodus (nur über die Systemeinstellung, wie bisher) ---------- */
+@media (prefers-color-scheme: dark) {
+  html.hl:root {
+    --bg: #0E2A1F; --paper: #0E2A1F; --surface: #143A2B; --card: #143A2B;
+    --ink: #FFFFFF; --muted: #C9D6CF; --mut: #C9D6CF; --line: #2F5A46;
+    --accent: #4FAE3B; --acc: #4FAE3B; --accent-ink: #000000;
+    --accent-soft: #1C4A37; --acc2: #1C4A37; --hl-hover: #6BC258;
+    --ok: #6BC258; --okbg: #1C4A37; --ok-soft: #1C4A37;
+    --green: #6BC258; --green-soft: #1C4A37; --kern: #6BC258; --kern-soft: #1C4A37;
+    --yellow: #FFF14B; --yellow-soft: #3C3A12; --warn: #FFF14B; --warnbg: #3C3A12;
+    --zus: #5CC4CD; --zus-soft: #12414A;
+    --red: #FF7A9A; --red-soft: #4A1423; --bad: #FF7A9A; --badbg: #4A1423; --bad-soft: #4A1423;
+    --alarm: #FF7A9A; --alarm-soft: #4A1423; --signal: #FF7A9A; --signal-soft: #4A1423;
+    --mund: #6BC258; --mund-soft: #1C4A37;
+    --dek: #B79CFF; --dek-soft: #2B1B57; --imp: #B79CFF; --imp-soft: #2B1B57;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Grundschrift ---------- */
+html.hl body, html.hl button, html.hl input, html.hl select, html.hl textarea {
+  font-family: var(--hl-font);
+}
+html.hl body { font-size: 16px; line-height: 1.6; }
+html.hl h1, html.hl h2, html.hl h3 { font-weight: 700; letter-spacing: 0; }
+
+/* Links: Call-to-Action-Blau ist ausschließlich Links vorbehalten */
+:where(html.hl) a { color: var(--hl-cta); }
+@media (prefers-color-scheme: dark) { :where(html.hl) a { color: #8FB0FF; } }
+html.hl a.cta, html.hl .cta a {
+  background: var(--hl-cta); color: #fff; border-radius: 999px;
+}
+
+/* ---------- Schaltflächen ---------- */
+html.hl .btn:not(.ghost), html.hl button.pri {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  border-radius: 999px;
+}
+html.hl .btn:not(.ghost):hover:not(:disabled) { background: var(--hl-hover); }
+html.hl .btn.ghost { border-radius: 999px; }
+html.hl .btn { border-radius: 999px; }
+
+/* ---------- Karten, Panels, Hinweise: weiche, runde Formen ---------- */
+html.hl .panel, html.hl .card, html.hl details.et, html.hl .case {
+  border-radius: 22px;
+}
+html.hl .panel { border: 1px solid var(--line); box-shadow: none; }
+
+/* Hinweise wie die Infobox der Vorlage: Farbfläche statt Randlinie */
+html.hl .note, html.hl .case, html.hl .know, html.hl .kann {
+  border-left: 0; border-radius: 22px;
+}
+html.hl .note { background: var(--accent-soft); padding: 16px 20px; }
+
+/* Nummern-Kreise */
+html.hl .no { background: var(--hl-violett); color: #fff; }
+html.hl .no.b { background: var(--hl-violett); }
+
+/* ---------- Kopfbereich (Titelfolie): dunkelgrüne Fläche mit hellgrünem Blob ---------- */
+html.hl-a header.hero,
+html.hl-a .panel.hero,
+html.hl-b header,
+html.hl-c .top,
+html.hl-e header,
+html.hl-d header.top {
+  background: var(--hl-dunkelgruen); color: #fff;
+  position: relative; overflow: hidden; isolation: isolate;
+}
+html.hl-a header.hero::before, html.hl-a .panel.hero::before,
+html.hl-b header::before, html.hl-c .top::before,
+html.hl-e header::before, html.hl-d header.top::before {
+  content: ""; position: absolute; z-index: -1;
+  right: -70px; top: -90px; width: 300px; height: 300px;
+  background: var(--hl-gruen);
+  border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
+}
+html.hl-a header.hero h1, html.hl-a .panel.hero h1,
+html.hl-b header h1, html.hl-c .top h1, html.hl-e header h1 { color: #fff; }
+html.hl-a header.hero, html.hl-a .panel.hero {
+  margin-top: 16px; padding: 32px 28px 28px;
+  border-radius: 28px 28px 110px 28px; border: 0;
+}
+html.hl-a .hero .eyebrow, html.hl-c .top .eyebrow { color: rgba(255,255,255,.9); }
+html.hl-a .hero p { color: #fff; }
+html.hl-a .hero .btn:not(.ghost), html.hl-c .top .btn:not(.ghost) {
+  background: var(--hl-gelb); color: #000; border-color: var(--hl-gelb);
+}
+
+html.hl-b header {
+  margin: 16px 0 0; padding: 22px 24px 20px; border-radius: 28px 28px 64px 28px;
+}
+html.hl-b .brand b, html.hl-b .brand span { color: #fff; }
+html.hl-b .brand span { opacity: .9; }
+html.hl-b nav.chips button {
+  background: #fff; color: #000; border-color: #fff; border-radius: 999px;
+}
+html.hl-b nav.chips button small { color: #4D4D4D; }
+html.hl-b nav.chips button[aria-current="page"] {
+  background: var(--hl-gelb); color: #000; border-color: var(--hl-gelb);
+}
+html.hl-b nav.chips button[aria-current="page"] small { color: #000; opacity: 1; }
+html.hl-b .bar i { background: rgba(255,255,255,.35); }
+html.hl-b .bar i.on { background: var(--hl-gelb); }
+html.hl-b .barlab { color: rgba(255,255,255,.9); }
+
+html.hl-c .top { padding: 28px 26px 24px; border-radius: 28px 28px 110px 28px; }
+html.hl-c .top .case { color: var(--ink); }
+
+html.hl-e header, html.hl-e header .small, html.hl-e header .prog+span { color: #fff; }
+html.hl-e header { padding: 14px 16px 12px; border-bottom: 0; border-radius: 0 0 28px 28px; }
+html.hl-e header nav button { background: #fff; color: #000; border-color: #fff; border-radius: 999px; }
+html.hl-e header nav button.on { background: var(--hl-gelb); color: #000; border-color: var(--hl-gelb); }
+
+html.hl-d header.top { border-bottom: 0; border-radius: 0 0 28px 28px; }
+html.hl-d header.top .brand { color: #fff; }
+
+/* Dezenter Blob dort, wo Text über die ganze Breite läuft (Kontrast bleibt AA) */
+html.hl-b header::before, html.hl-d header.top::before, html.hl-e header::before {
+  background: #2A7847; opacity: 1;
+}
+html.hl-d header.top .tab { color: #fff; background: transparent; border-color: rgba(255,255,255,.55); }
+html.hl-d header.top .tab[aria-selected="true"] {
+  background: var(--hl-gelb); color: #000; border-color: var(--hl-gelb);
+}
+html.hl-d header.top .prog, html.hl-d header.top .prog span, html.hl-d header.top .reset { color: #fff; }
+html.hl-c .top .progress { color: #fff; padding-right: 48px; }
+/* Regelkarten im dunkelgrünen Kopf (Schmerzdetektive-Spiel) */
+html.hl-a .hero .rules li { color: var(--ink); }
+html.hl-a .hero .rules b { color: var(--hl-dunkelgruen); }
+
+/* ---------- Störer (gelb, Text in Schiefergrau) für Zeit- und Hinweis-Etiketten ---------- */
+html.hl .badge, html.hl .tag:not(.kern):not(.zus):not(.imp) {
+  background: var(--hl-gelb); color: #31333F; border-radius: 999px; font-weight: 700;
+}
+
+/* ---------- Kern / Zusatz / Impuls: Dunkelgrün / Türkis / Violett ---------- */
+html.hl .tag.kern, html.hl .kz.core { background: #E7F0EB; color: #14472F; border-radius: 999px; font-weight: 700; }
+html.hl .tag.zus,  html.hl .kz.plus { background: #DDF1F3; color: #0E5760; border-radius: 999px; font-weight: 700; }
+html.hl .tag.imp { background: #EEE6FB; color: #3D009C; border-radius: 999px; font-weight: 700; }
+html.hl .lv.core { border-left-color: var(--hl-dunkelgruen); }
+html.hl .lv.plus { border-left-color: var(--hl-tuerkis); }
+html.hl .brand svg circle { fill: var(--hl-dunkelgruen); }
+@media (prefers-color-scheme: dark) {
+  html.hl .tag.kern, html.hl .kz.core { background: #1C4A37; color: #BFE8CB; }
+  html.hl .tag.zus,  html.hl .kz.plus { background: #12414A; color: #BDE9ED; }
+  html.hl .tag.imp { background: #2B1B57; color: #D6C8FF; }
+}
+
+/* ---------- Fokus ---------- */
+html.hl :focus-visible { outline: 3px solid var(--hl-violett); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  html.hl :focus-visible { outline-color: var(--hl-gelb); }
+}
+</style><!--helios:end-->
 </head>
 <body>
 <div class="wrap">
